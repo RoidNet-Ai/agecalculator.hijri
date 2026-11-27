@@ -39,7 +39,7 @@ class ResultView extends StatelessWidget {
             children: [
               Text(s.t('gregorianAge'),
                   style: theme.textTheme.labelLarge
-                      ?.copyWith(color: scheme.onPrimary.withValues(alpha: 0.8))),
+                      ?.copyWith(color: scheme.onPrimary)),
               const SizedBox(height: 4),
               Text(
                 s.count('year', g.years),
@@ -65,7 +65,7 @@ class ResultView extends StatelessWidget {
                   children: [
                     Text(s.t('hijriAge'),
                         style: theme.textTheme.labelLarge?.copyWith(
-                            color: scheme.onPrimary.withValues(alpha: 0.8))),
+                            color: scheme.onPrimary)),
                     const SizedBox(height: 4),
                     Text(
                       s.ageText(h.years, h.months, h.days),
