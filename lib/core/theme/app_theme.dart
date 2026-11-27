@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// App-wide Material 3 theme. All colors and text styles come from here,
 /// never hardcoded inline (RoidNet standard).
 ThemeData appTheme(Brightness brightness, Color seedColor,
-    {bool arabic = false}) {
+    {bool arabic = false, String lang = 'en'}) {
   final dark = brightness == Brightness.dark;
   // Seed scheme, then pin secondary text, borders and containers to
   // WCAG AA contrast (verified in test/contrast_test.dart).
@@ -27,7 +27,8 @@ ThemeData appTheme(Brightness brightness, Color seedColor,
   );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
   // Almarai (OFL) is the brand font in both languages.
-  final textTheme = base.textTheme.apply(fontFamily: 'Almarai');
+  final textTheme = base.textTheme
+      .apply(fontFamily: (lang == 'tr' || lang == 'fr') ? 'NotoSans' : 'Almarai');
 
   return base.copyWith(
     textTheme: textTheme,

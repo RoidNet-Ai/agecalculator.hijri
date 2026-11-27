@@ -1,0 +1,8 @@
+Yeni sürüm
+
+✅ Hicri ve Miladi yaş hesaplama
+✅ Saniye sayacıyla kaç yaşındayım
+✅ Doğum günü geri sayımı ve hatırlatıcılar
+✅ Hicri Miladi tarih çevirme, dini günler
+✅ İki tarih arası gün hesaplama, yaş kartı paylaşma
+✅ Türkçe dahil 6 dil

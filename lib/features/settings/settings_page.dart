@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,8 +8,12 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/backup/backup.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/purchases/paywall.dart';
+import '../../core/purchases/purchase_service.dart';
+import '../../core/notifications/reminder_service.dart';
 import '../../core/state/app_store.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -14,6 +21,74 @@ class SettingsPage extends ConsumerWidget {
 
   Future<void> _open(String url) async {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> _backup(BuildContext context, AppState app) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final bad = context.tr('restoreBad');
+    if (app.people.isEmpty) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(context.tr('peopleEmptyTitle'))));
+      return;
+    }
+    try {
+      final file = File(
+          '${Directory.systemTemp.path}/birthdays-backup-${DateTime.now().toIso8601String().substring(0, 10)}.json');
+      await file.writeAsString(exportBackup(app));
+      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(bad)));
+    }
+  }
+
+  Future<void> _restore(BuildContext context, AppController ctrl) async {
+    final text = TextEditingController();
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = context.tr('restoreOk');
+    final bad = context.tr('restoreBad');
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.tr('restoreAction')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: text,
+              maxLines: 6,
+              decoration: InputDecoration(hintText: ctx.tr('restoreHint')),
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton(
+                onPressed: () async {
+                  final data = await Clipboard.getData(Clipboard.kTextPlain);
+                  if (data?.text != null) text.text = data!.text!;
+                },
+                child: Text(ctx.tr('pasteAction')),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(ctx.tr('cancel'))),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(ctx.tr('ok'))),
+        ],
+      ),
+    );
+    if (go != true) return;
+    try {
+      final people = parseBackup(text.text);
+      final n = ctrl.mergePeople(people);
+      messenger.showSnackBar(
+          SnackBar(content: Text(ok.replaceAll('{n}', '$n'))));
+    } on FormatException {
+      messenger.showSnackBar(SnackBar(content: Text(bad)));
+    }
   }
 
   @override
@@ -67,14 +142,31 @@ class SettingsPage extends ConsumerWidget {
                       ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             ),
             header(context.tr('sectionGeneral')),
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_active_outlined),
+              title: Text(context.tr('remindersTitle')),
+              subtitle: Text(context.tr('remindersOn')),
+              value: app.reminders,
+              onChanged: (on) async {
+                if (!on) {
+                  ctrl.setReminders(false);
+                  return;
+                }
+                final messenger = ScaffoldMessenger.of(context);
+                final denied = context.tr('remindersDenied');
+                final ok = await ReminderService.instance.requestPermission();
+                if (ok) {
+                  ctrl.setReminders(true);
+                } else {
+                  messenger.showSnackBar(SnackBar(content: Text(denied)));
+                }
+              },
+            ),
             ListTile(
               leading: const Icon(Icons.language_rounded),
               title: Text(context.tr('language')),
-              subtitle: Text(switch (app.localeCode) {
-                'en' => context.tr('langEn'),
-                'ar' => context.tr('langAr'),
-                _ => context.tr('langSystem'),
-              }),
+              subtitle: Text(Strings.nativeNames[app.localeCode] ??
+                  context.tr('langSystem')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () {
                 showModalBottomSheet(
@@ -93,10 +185,10 @@ class SettingsPage extends ConsumerWidget {
                           RadioListTile<String>(
                               value: 'system',
                               title: Text(context.tr('langSystem'))),
-                          RadioListTile<String>(
-                              value: 'en', title: Text(context.tr('langEn'))),
-                          RadioListTile<String>(
-                              value: 'ar', title: Text(context.tr('langAr'))),
+                          for (final c in Strings.supportedCodes)
+                            RadioListTile<String>(
+                                value: c,
+                                title: Text(Strings.nativeNames[c]!)),
                         ],
                       ),
                     ),
@@ -143,7 +235,44 @@ class SettingsPage extends ConsumerWidget {
                 );
               },
             ),
+            header(context.tr('backupTitle')),
+            ListTile(
+              leading: const Icon(Icons.upload_file_rounded),
+              title: Text(context.tr('backupAction')),
+              subtitle: Text(context.tr('backupSub')),
+              onTap: () => _backup(context, app),
+            ),
+            ListTile(
+              leading: const Icon(Icons.download_rounded),
+              title: Text(context.tr('restoreAction')),
+              subtitle: Text(context.tr('restoreSub')),
+              onTap: () => _restore(context, ctrl),
+            ),
             header(context.tr('sectionSupport')),
+            ValueListenableBuilder<bool>(
+              valueListenable: PurchaseService.instance.isPro,
+              builder: (context, pro, _) => pro
+                  ? const SizedBox.shrink()
+                  : Column(children: [
+                      ListTile(
+                        leading: const Icon(Icons.workspace_premium_outlined),
+                        title: Text(context.tr('removeAds')),
+                        onTap: () => showPaywall(context),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.restore_rounded),
+                        title: Text(context.tr('restorePurchases')),
+                        onTap: () async {
+                          final messenger = ScaffoldMessenger.of(context);
+                          final done = context.tr('restoreDone');
+                          final none = context.tr('restoreNone');
+                          final ok = await PurchaseService.instance.restore();
+                          messenger.showSnackBar(
+                              SnackBar(content: Text(ok ? done : none)));
+                        },
+                      ),
+                    ]),
+            ),
             ListTile(
               leading: const Icon(Icons.star_outline_rounded),
               title: Text(context.tr('rateApp')),

@@ -10,6 +10,8 @@ import '../../core/widgets/calendar_toggle.dart';
 import '../../core/widgets/date_field.dart';
 import '../../core/widgets/date_pickers.dart';
 import '../../core/widgets/date_text.dart';
+import 'difference_card.dart';
+import 'events_card.dart';
 
 class ConvertPage extends ConsumerStatefulWidget {
   const ConvertPage({super.key});
@@ -139,6 +141,10 @@ class _ConvertPageState extends ConsumerState<ConvertPage> {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+            EventsCard(adjust: adjust),
+            const SizedBox(height: 16),
+            const DifferenceCard(),
           ],
         ),
       ),

@@ -1,10 +1,16 @@
 import 'package:age_calculator_hijri/core/state/app_store.dart';
 
 /// Demo data for store screenshots and widget tests.
-AppState seedState({required bool arabic}) {
-  final names = arabic
-      ? ['سارة', 'عمر', 'ليلى', 'يوسف', 'نور', 'مريم', 'حسن', 'آدم']
-      : ['Sara', 'Omar', 'Layla', 'Yusuf', 'Noor', 'Mariam', 'Hassan', 'Adam'];
+AppState seedState({String lang = 'en'}) {
+  const namesByLang = {
+    'ar': ['سارة', 'عمر', 'ليلى', 'يوسف', 'نور', 'مريم', 'حسن', 'آدم'],
+    'ur': ['سارہ', 'عمر', 'لیلیٰ', 'یوسف', 'نور', 'مریم', 'حسن', 'آدم'],
+    'tr': ['Ayşe', 'Mehmet', 'Zeynep', 'Yusuf', 'Elif', 'Ahmet', 'Hasan', 'Ali'],
+    'id': ['Siti', 'Budi', 'Aisyah', 'Rizki', 'Dewi', 'Fajar', 'Hasan', 'Adam'],
+    'fr': ['Sara', 'Omar', 'Léa', 'Youssef', 'Nour', 'Camille', 'Hassan', 'Adam'],
+    'en': ['Sara', 'Omar', 'Layla', 'Yusuf', 'Noor', 'Mariam', 'Hassan', 'Adam'],
+  };
+  final names = namesByLang[lang] ?? namesByLang['en']!;
   final births = [
     DateTime.utc(1994, 12, 3),
     DateTime.utc(1988, 2, 19),
@@ -20,7 +26,7 @@ AppState seedState({required bool arabic}) {
       for (var i = 0; i < names.length; i++)
         Person(id: 'p$i', name: names[i], birth: births[i], hijriInput: i == 3),
     ],
-    localeCode: arabic ? 'ar' : 'en',
+    localeCode: lang,
     lastBirth: DateTime.utc(1993, 6, 14),
   );
 }

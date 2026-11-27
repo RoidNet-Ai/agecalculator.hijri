@@ -7,6 +7,7 @@ import 'core/l10n/strings.dart';
 import 'core/state/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/calculator/calculator_page.dart';
+import 'core/notifications/reminder_service.dart';
 import 'features/convert/convert_page.dart';
 import 'features/people/people_page.dart';
 import 'features/people/person_page.dart';
@@ -51,12 +52,23 @@ class AgeCalculatorApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final app = ref.watch(appProvider);
+    ref.listen(appProvider, (prev, next) {
+      if (prev == null ||
+          prev.people != next.people ||
+          prev.reminders != next.reminders ||
+          prev.localeCode != next.localeCode) {
+        ReminderService.instance.sync(next);
+      }
+    });
     final systemLocale = View.of(context).platformDispatcher.locale;
     final effectiveCode = app.localeCode == 'system'
         ? systemLocale.languageCode
         : app.localeCode;
     final locale = app.localeCode == 'system' ? null : Locale(app.localeCode);
-    final arabic = effectiveCode == 'ar';
+    final lang = Strings.supportedCodes.contains(effectiveCode)
+        ? effectiveCode
+        : 'en';
+    final arabic = lang == 'ar' || lang == 'ur';
     final mode = switch (app.themeCode) {
       'light' => ThemeMode.light,
       'dark' => ThemeMode.dark,
@@ -67,15 +79,17 @@ class AgeCalculatorApp extends ConsumerWidget {
       routerConfig: _router,
       onGenerateTitle: (context) => context.tr('appName'),
       locale: locale,
-      supportedLocales: const [Locale('en'), Locale('ar')],
+      supportedLocales: [for (final c in Strings.supportedCodes) Locale(c)],
       localeResolutionCallback: (l, supported) {
-        if (l != null && l.languageCode == 'ar') return const Locale('ar');
+        if (l != null && Strings.supportedCodes.contains(l.languageCode)) {
+          return Locale(l.languageCode);
+        }
         return const Locale('en');
       },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       themeMode: mode,
-      theme: appTheme(Brightness.light, _accent, arabic: arabic),
-      darkTheme: appTheme(Brightness.dark, _accent, arabic: arabic),
+      theme: appTheme(Brightness.light, _accent, arabic: arabic, lang: lang),
+      darkTheme: appTheme(Brightness.dark, _accent, arabic: arabic, lang: lang),
     );
   }
 }

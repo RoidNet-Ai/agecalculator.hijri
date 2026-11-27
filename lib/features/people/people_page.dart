@@ -7,11 +7,20 @@ import '../../core/calendar/ymd.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_store.dart';
 
-class PeoplePage extends ConsumerWidget {
+enum _Sort { next, name, age }
+
+class PeoplePage extends ConsumerStatefulWidget {
   const PeoplePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PeoplePage> createState() => _PeoplePageState();
+}
+
+class _PeoplePageState extends ConsumerState<PeoplePage> {
+  _Sort _sort = _Sort.next;
+
+  @override
+  Widget build(BuildContext context) {
     final s = context.s;
     final app = ref.watch(appProvider);
     final today = todayDate();
@@ -21,11 +30,31 @@ class PeoplePage extends ConsumerWidget {
       final r = AgeReport.compute(p.birth, today, hijriAdjust: app.hijriAdjust);
       if (r != null) entries.add((person: p, report: r));
     }
-    entries.sort((a, b) =>
-        a.report.nextGregorian.daysUntil.compareTo(b.report.nextGregorian.daysUntil));
+    entries.sort((a, b) => switch (_sort) {
+          _Sort.next => a.report.nextGregorian.daysUntil
+              .compareTo(b.report.nextGregorian.daysUntil),
+          _Sort.name =>
+            a.person.name.toLowerCase().compareTo(b.person.name.toLowerCase()),
+          _Sort.age => a.person.birth.compareTo(b.person.birth),
+        });
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.t('peopleTitle'))),
+      appBar: AppBar(
+        title: Text(s.t('peopleTitle')),
+        actions: [
+          PopupMenuButton<_Sort>(
+            tooltip: s.t('sortBy'),
+            icon: const Icon(Icons.sort_rounded),
+            initialValue: _sort,
+            onSelected: (v) => setState(() => _sort = v),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: _Sort.next, child: Text(s.t('sortNext'))),
+              PopupMenuItem(value: _Sort.name, child: Text(s.t('sortName'))),
+              PopupMenuItem(value: _Sort.age, child: Text(s.t('sortAge'))),
+            ],
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         focusElevation: 0,
         focusColor: Colors.transparent,

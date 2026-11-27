@@ -2,6 +2,7 @@ import 'package:age_calculator_hijri/core/l10n/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  localizationTests();
   final ar = Strings('ar');
   final en = Strings('en');
 
@@ -34,6 +35,54 @@ void main() {
     for (final key in ['appName', 'dateOfBirth', 'nextBirthdays', 'privacyNote']) {
       expect(ar.t(key), isNot(key));
       expect(en.t(key), isNot(key));
+    }
+  });
+}
+
+void localizationTests() {
+  const codes = ['en', 'ar', 'tr', 'ur', 'id', 'fr'];
+
+  test('every language defines every English key with the same placeholders', () {
+    final en = Strings('en');
+    final keys = Strings.keysFor('en')
+        .where((k) => k != 'langEn' && k != 'langAr'); // picker uses native names
+    final ph = RegExp(r'\{[a-zA-Z]+\}');
+    for (final c in codes) {
+      final s = Strings(c);
+      for (final k in keys) {
+        final v = s.t(k);
+        expect(Strings.hasKey(c, k), isTrue, reason: '$c missing $k');
+        final a = ph.allMatches(en.t(k)).map((m) => m.group(0)).toSet();
+        final b = ph.allMatches(v).map((m) => m.group(0)).toSet();
+        expect(b, a, reason: '$c placeholders differ for $k');
+      }
+    }
+  });
+
+  test('plural forms and separators per language', () {
+    expect(Strings('fr').count('day', 0), '0 jour');
+    expect(Strings('fr').count('day', 2), '2 jours');
+    expect(Strings('tr').count('year', 5), '5 yıl');
+    expect(Strings('id').count('day', 1234), '1.234 hari');
+    expect(Strings('ur').count('month', 1), '1 مہینہ');
+    expect(Strings('ur').count('month', 3), '3 مہینے');
+    expect(Strings('ur').isRtl, isTrue);
+    expect(Strings('tr').isRtl, isFalse);
+  });
+
+  test('month, weekday and zodiac tables are complete', () {
+    for (final c in codes) {
+      final s = Strings(c);
+      for (var m = 1; m <= 12; m++) {
+        expect(s.gregorianMonth(m), isNotEmpty);
+        expect(s.hijriMonth(m), isNotEmpty);
+      }
+      for (var d = 1; d <= 7; d++) {
+        expect(s.weekday(d), isNotEmpty);
+      }
+      for (var z = 0; z < 12; z++) {
+        expect(s.zodiac(z), isNotEmpty);
+      }
     }
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:age_calculator_hijri/core/l10n/strings.dart';
 import 'package:age_calculator_hijri/core/state/app_store.dart';
 import 'package:age_calculator_hijri/core/theme/app_theme.dart';
 import 'package:age_calculator_hijri/features/calculator/calculator_page.dart';
@@ -8,6 +9,7 @@ import 'package:age_calculator_hijri/features/people/people_page.dart';
 import 'package:age_calculator_hijri/features/people/person_page.dart';
 import 'package:age_calculator_hijri/features/settings/settings_page.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +27,12 @@ void main() {
   }
 
   setUpAll(() async {
+    PackageInfo.setMockInitialValues(
+        appName: 'Age',
+        packageName: 'com.roidnet.agecalculator.hijri',
+        version: '1.0.0',
+        buildNumber: '1',
+        buildSignature: '');
     for (final f in [
       'Almarai-Regular.ttf',
       'Almarai-Bold.ttf',
@@ -36,6 +44,16 @@ void main() {
         ..addFont(Future.value(ByteData.view(data.buffer)));
       await loader.load();
     }
+    final noto = [
+      'assets/fonts/notosans/NotoSans-Regular.ttf',
+      'assets/fonts/notosans/NotoSans-Bold.ttf',
+    ];
+    final nl = FontLoader('NotoSans');
+    for (final f in noto) {
+      final data = File(f).readAsBytesSync();
+      nl.addFont(Future.value(ByteData.view(data.buffer)));
+    }
+    await nl.load();
     final flutterRoot = Platform.environment['FLUTTER_ROOT'];
     if (flutterRoot != null) {
       final icons = File(
@@ -51,8 +69,10 @@ void main() {
     WidgetTester tester,
     String name,
     Widget page, {
-    required bool arabic,
+    required String lang,
     double scroll = 0,
+    bool dark = false,
+    String? suffix,
   }) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3.0;
@@ -61,15 +81,17 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          initialStateProvider.overrideWithValue(seedState(arabic: arabic)),
+          initialStateProvider.overrideWithValue(seedState(lang: lang)),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          locale: Locale(arabic ? 'ar' : 'en'),
-          supportedLocales: const [Locale('en'), Locale('ar')],
+          locale: Locale(lang),
+          supportedLocales: [for (final c in Strings.supportedCodes) Locale(c)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          theme: appTheme(Brightness.light, const Color(0xFF0F766E),
-              arabic: arabic),
+          theme: appTheme(dark ? Brightness.dark : Brightness.light,
+              const Color(0xFF0F766E),
+              arabic: lang == 'ar' || lang == 'ur',
+              lang: lang),
           home: page,
         ),
       ),
@@ -80,28 +102,44 @@ void main() {
       await tester.pumpAndSettle();
     }
     await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('goldens/${name}_${arabic ? 'ar' : 'en'}.png'));
+        matchesGoldenFile('goldens/${name}_$lang.png'));
   }
 
   group('screenshots', () {
-    for (final arabic in [false, true]) {
-      final l = arabic ? 'AR' : 'EN';
+    for (final lang in Strings.supportedCodes) {
+      final l = lang.toUpperCase();
       testWidgets('calculator $l',
-          (t) => shot(t, 'calculator', const CalculatorPage(), arabic: arabic));
+          (t) => shot(t, 'calculator', const CalculatorPage(), lang: lang));
       testWidgets(
           'calculator lower $l',
           (t) => shot(t, 'calculator_lower', const CalculatorPage(),
-              arabic: arabic, scroll: 1100));
+              lang: lang, scroll: 1100));
       testWidgets('people $l',
-          (t) => shot(t, 'people', const PeoplePage(), arabic: arabic));
+          (t) => shot(t, 'people', const PeoplePage(), lang: lang));
       testWidgets('convert $l',
-          (t) => shot(t, 'convert', const ConvertPage(), arabic: arabic));
+          (t) => shot(t, 'convert', const ConvertPage(), lang: lang));
+      testWidgets(
+          'convert lower $l',
+          (t) => shot(t, 'convert_lower', const ConvertPage(),
+              lang: lang, scroll: 800));
+      testWidgets(
+          'convert events $l',
+          (t) => shot(t, 'convert_events', const ConvertPage(),
+              lang: lang, scroll: 1600));
+      testWidgets(
+          'calculator dark $l',
+          (t) => shot(t, 'calculator_dark', const CalculatorPage(),
+              lang: lang, dark: true));
+      testWidgets(
+          'people dark $l',
+          (t) => shot(t, 'people_dark', const PeoplePage(),
+              lang: lang, dark: true));
       testWidgets('settings $l',
-          (t) => shot(t, 'settings', const SettingsPage(), arabic: arabic));
+          (t) => shot(t, 'settings', const SettingsPage(), lang: lang));
       testWidgets(
           'person $l',
           (t) => shot(t, 'person', const PersonPage(personId: 'p0'),
-              arabic: arabic));
+              lang: lang));
     }
   });
 }

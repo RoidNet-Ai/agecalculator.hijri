@@ -53,7 +53,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Google sample AdMob app id: never serve real ads in debug builds.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        }
         release {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~1436694886"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

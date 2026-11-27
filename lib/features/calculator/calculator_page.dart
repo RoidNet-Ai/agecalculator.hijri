@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../core/calendar/age_calculator.dart';
+import '../../core/purchases/paywall.dart';
+import '../../core/purchases/purchase_service.dart';
 import '../../core/calendar/ymd.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/share/age_card.dart';
 import '../../core/state/app_store.dart';
 import '../../core/widgets/ad_slot.dart';
 import '../../core/widgets/calendar_toggle.dart';
@@ -38,6 +40,10 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     if (picked == null) return;
     setState(() => _birth = picked);
     ref.read(appProvider.notifier).rememberBirth(picked, _hijri);
+    // Soft "Remove ads" offer once, after the 3rd calculation.
+    if (await PurchaseService.instance.countCalculation() && mounted) {
+      await showPaywall(context);
+    }
   }
 
   Future<void> _pickTarget() async {
@@ -81,9 +87,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
       'birth': s.gregorianDate(report.birth),
       'app': s.t('appShort'),
     });
-    SharePlus.instance.share(ShareParams(
-      text: '$text\n${AppConfig.playStoreUrl}',
-    ));
+    shareAgeCard(s, report, '$text\n${AppConfig.playStoreUrl}');
   }
 
   @override

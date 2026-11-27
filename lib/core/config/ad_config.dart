@@ -1,24 +1,32 @@
-/// Ad slot placeholders for a future AdMob integration.
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+
+/// AdMob configuration. Only the banner format is used by the app.
 ///
-/// Ads are intentionally NOT wired: no SDK, no unit ids, nothing renders.
-/// `AdSlot` widgets in the UI read `adsEnabled` and collapse to zero size,
-/// so enabling ads later is a config change, not a layout change.
+/// Debug and profile builds always use Google's public sample unit ids, so
+/// development never serves or clicks real ads. Release builds use the real
+/// ids. The AdMob app ids live in the Android manifest placeholders
+/// (android/app/build.gradle.kts) and ios/Flutter/*.xcconfig.
 class AdConfig {
-  static const bool adsEnabled = false;
+  static const bool adsEnabled = true;
 
-  static const String admobAppIdAndroid = '';
-  static const String admobAppIdIos = '';
+  static const String _bannerAndroidReal =
+      'ca-app-pub-1953373847953177/2338713015';
+  static const String _bannerIosReal = 'ca-app-pub-1953373847953177/4812348482';
 
-  static const String bannerAndroid = '';
-  static const String interstitialAndroid = '';
-  static const String rewardedAndroid = '';
-  static const String appOpenAndroid = '';
+  // Google sample banner ids (public, for testing).
+  static const String _bannerAndroidTest =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String _bannerIosTest = 'ca-app-pub-3940256099942544/2934735716';
 
-  static const String bannerIos = '';
-  static const String interstitialIos = '';
-  static const String rewardedIos = '';
-  static const String appOpenIos = '';
+  static String get bannerUnitId {
+    if (Platform.isIOS) return kReleaseMode ? _bannerIosReal : _bannerIosTest;
+    return kReleaseMode ? _bannerAndroidReal : _bannerAndroidTest;
+  }
 
-  static const bool tagForChildDirectedTreatment = false;
   static const String maxAdContentRating = 'G';
+
+  /// Set true once the Mobile Ads SDK finished initialising (see main.dart).
+  static final ValueNotifier<bool> ready = ValueNotifier(false);
 }

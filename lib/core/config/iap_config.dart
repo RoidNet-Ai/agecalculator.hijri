@@ -1,16 +1,22 @@
-/// Subscription placeholders for a future RevenueCat integration.
+/// In-app purchase configuration (RevenueCat).
 ///
-/// Payments are intentionally NOT wired: no SDK, no keys, no entitlements
-/// checks. Product ids live here so wiring a paywall later is a
-/// one-file change.
+/// One non-consumable: "Remove ads". The store product is
+/// [removeAdsId] ($2.99 US, regional prices and the price set in the stores, never in code).
+/// Prices and the product itself are read from the RevenueCat offering at
+/// runtime, so ids and prices can change without an app update.
+///
+/// RevenueCat public SDK keys are NOT stored in the repo. Pass them at build
+/// time: --dart-define=RC_ANDROID_KEY=... --dart-define=RC_IOS_KEY=...
+/// Without a key purchases are simply unavailable and ads show as normal.
 class IAPConfig {
-  static const String monthlyId = 'agecalculator.hijri.monthly';
-  static const String yearlyId = 'agecalculator.hijri.yearly';
+  static const String removeAdsId = 'com.roidnet.agecalculator.remove_ads';
+  static const String entitlement = 'pro';
 
-  static const Set<String> allProductIds = {monthlyId, yearlyId};
+  static const String androidKey =
+      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
+  static const String iosKey =
+      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
 
-  static const String premiumStatusKey = 'is_premium';
-
-  /// Until payments are wired by the owner, every feature is free.
-  static const bool paymentsEnabled = false;
+  /// Paywall is offered once, after this many calculations.
+  static const int paywallAfterCalculations = 3;
 }

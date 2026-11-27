@@ -1,0 +1,8 @@
+🎉 Our First Release
+
+✅ Age calculator in Hijri and Gregorian
+✅ How old am I, with a live seconds counter
+✅ Birthday countdown and reminder notifications
+✅ Hijri date converter and Islamic occasions
+✅ Days between two dates, share your age card
+⭐ Enjoying the age calculator? Your rating helps us grow!

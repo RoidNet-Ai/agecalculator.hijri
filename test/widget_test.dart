@@ -13,7 +13,7 @@ Widget host(Widget page, {required bool arabic, AppState? state}) {
   return ProviderScope(
     overrides: [
       initialStateProvider
-          .overrideWithValue(state ?? seedState(arabic: arabic)),
+          .overrideWithValue(state ?? seedState(lang: arabic ? 'ar' : 'en')),
     ],
     child: MaterialApp(
       locale: Locale(arabic ? 'ar' : 'en'),

@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/calendar/age_calculator.dart';
+import '../../core/calendar/milestones.dart';
+import '../../core/calendar/ymd.dart';
+import '../../core/famous/famous_birthdays.dart';
 import '../../core/l10n/strings.dart';
 
 /// Shared age result body, used by the calculator and the birthday detail.
@@ -16,6 +21,7 @@ class ResultView extends StatelessWidget {
     final scheme = theme.colorScheme;
     final g = report.gregorian;
     final h = report.hijri;
+    final ms = milestonesAround(report.birth, report.target);
 
     final birthdayToday =
         report.nextGregorian.isToday || report.nextHijri.isToday;
@@ -110,7 +116,10 @@ class ResultView extends StatelessWidget {
         const SizedBox(height: 16),
         _Section(
           title: s.t('totalLived'),
-          child: GridView.count(
+          child: Column(children: [
+            if (report.target == todayDate())
+              _LiveSeconds(birth: report.birth, label: s.t('secondsLived')),
+            GridView.count(
             crossAxisCount: 2,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -127,6 +136,7 @@ class ResultView extends StatelessWidget {
                   s.group(report.totalMonthsHijri)),
             ],
           ),
+          ]),
         ),
         const SizedBox(height: 16),
         _Section(
@@ -140,22 +150,58 @@ class ResultView extends StatelessWidget {
                   s.hijriDate(report.birthHijri.y, report.birthHijri.m,
                       report.birthHijri.d)),
               _Fact(s.t('zodiacSign'), s.zodiac(report.zodiacIndex)),
-              _Fact(
-                s.t('tenThousandDay'),
-                report.daysToTenThousand < 0
-                    ? s.t('tenThousandPassed',
-                        {'date': s.gregorianDate(report.tenThousandthDay)})
-                    : s.t('tenThousandSoon', {
-                        'date': s.gregorianDate(report.tenThousandthDay),
-                        'days': s.count('day', report.daysToTenThousand),
-                      }),
-              ),
             ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        _Section(
+          title: s.t('milestonesTitle'),
+          child: Column(
+            children: [
+              for (final m in [...ms.past, ...ms.upcoming])
+                _Fact(
+                  '${s.group(m.amount)} ${s.t(_unitKey(m.unit))}',
+                  m.date.isBefore(report.target)
+                      ? s.t('tenThousandPassed',
+                          {'date': s.gregorianDate(m.date)})
+                      : s.t('tenThousandSoon', {
+                          'date': s.gregorianDate(m.date),
+                          'days': s.count('day', daysBetween(report.target, m.date)),
+                        }),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        _Section(
+          title: s.t('famousTitle'),
+          child: FutureBuilder<List<Famous>>(
+            future: famousOn(report.birth.month, report.birth.day),
+            builder: (context, snap) {
+              final list = (snap.data ?? const <Famous>[]).take(6).toList();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final f in list)
+                    _Fact('${f.year}', f.name(s.code)),
+                  const SizedBox(height: 6),
+                  Text(s.t('famousSource'),
+                      style: Theme.of(context).textTheme.bodySmall),
+                ],
+              );
+            },
           ),
         ),
       ],
     );
   }
+
+  static String _unitKey(MilestoneUnit u) => switch (u) {
+        MilestoneUnit.days => 'days',
+        MilestoneUnit.weeks => 'weeks',
+        MilestoneUnit.hours => 'hours',
+        MilestoneUnit.seconds => 'seconds',
+      };
 }
 
 class _Banner extends StatelessWidget {
@@ -331,6 +377,70 @@ class _Fact extends StatelessWidget {
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(fontWeight: FontWeight.w700)),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Seconds since birth, ticking once a second.
+class _LiveSeconds extends StatefulWidget {
+  const _LiveSeconds({required this.birth, required this.label});
+  final DateTime birth;
+  final String label;
+
+  @override
+  State<_LiveSeconds> createState() => _LiveSecondsState();
+}
+
+class _LiveSecondsState extends State<_LiveSeconds> {
+  Timer? _timer;
+  late int _seconds = _compute();
+
+  int _compute() => DateTime.now()
+      .difference(DateTime(
+          widget.birth.year, widget.birth.month, widget.birth.day))
+      .inSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _seconds = _compute());
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.label,
+              style: theme.textTheme.labelMedium
+                  ?.copyWith(color: scheme.onPrimaryContainer)),
+          const SizedBox(height: 2),
+          Text(s.group(_seconds),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                  color: scheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: const [FontFeature.tabularFigures()])),
         ],
       ),
     );

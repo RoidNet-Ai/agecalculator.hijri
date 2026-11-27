@@ -53,6 +53,7 @@ class AppState {
     this.hijriAdjust = 0,
     this.lastBirth,
     this.lastHijriInput = false,
+    this.reminders = false,
   });
 
   final List<Person> people;
@@ -66,6 +67,9 @@ class AppState {
   final DateTime? lastBirth;
   final bool lastHijriInput;
 
+  /// Birthday notifications on or off.
+  final bool reminders;
+
   AppState copyWith({
     List<Person>? people,
     String? localeCode,
@@ -73,6 +77,7 @@ class AppState {
     int? hijriAdjust,
     DateTime? lastBirth,
     bool? lastHijriInput,
+    bool? reminders,
   }) =>
       AppState(
         people: people ?? this.people,
@@ -81,6 +86,7 @@ class AppState {
         hijriAdjust: hijriAdjust ?? this.hijriAdjust,
         lastBirth: lastBirth ?? this.lastBirth,
         lastHijriInput: lastHijriInput ?? this.lastHijriInput,
+        reminders: reminders ?? this.reminders,
       );
 
   Map<String, dynamic> toJson() => {
@@ -91,6 +97,7 @@ class AppState {
         'hijriAdjust': hijriAdjust,
         'lastBirth': lastBirth == null ? null : _isoDate(lastBirth!),
         'lastHijriInput': lastHijriInput,
+        'reminders': reminders,
       };
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
@@ -104,6 +111,7 @@ class AppState {
             ? null
             : DateTime.parse('${j['lastBirth']}T00:00:00Z'),
         lastHijriInput: (j['lastHijriInput'] as bool?) ?? false,
+        reminders: (j['reminders'] as bool?) ?? false,
       );
 }
 
@@ -152,6 +160,8 @@ class AppController extends Notifier<AppState> {
   void setHijriAdjust(int days) =>
       _set(state.copyWith(hijriAdjust: days.clamp(-2, 2)));
 
+  void setReminders(bool on) => _set(state.copyWith(reminders: on));
+
   void rememberBirth(DateTime birth, bool hijriInput) => _set(
       state.copyWith(lastBirth: birth, lastHijriInput: hijriInput));
 
@@ -162,6 +172,24 @@ class AppController extends Notifier<AppState> {
           ? [for (final p in state.people) p.id == person.id ? person : p]
           : [...state.people, person],
     ));
+  }
+
+  /// Adds or replaces people by id. Returns how many were added or changed.
+  int mergePeople(List<Person> incoming) {
+    final byId = {for (final p in state.people) p.id: p};
+    var changed = 0;
+    for (final p in incoming) {
+      final old = byId[p.id];
+      if (old == null ||
+          old.name != p.name ||
+          old.birth != p.birth ||
+          old.hijriInput != p.hijriInput) {
+        changed++;
+      }
+      byId[p.id] = p;
+    }
+    _set(state.copyWith(people: byId.values.toList()));
+    return changed;
   }
 
   void deletePerson(String id) =>

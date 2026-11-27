@@ -1,0 +1,8 @@
+Première version
+
+✅ Calcul d'âge hégirien et grégorien
+✅ Quel âge ai-je, avec compteur de secondes en direct
+✅ Compte à rebours et rappels d'anniversaire
+✅ Convertisseur de dates hégirien grégorien, fêtes islamiques
+✅ Jours entre deux dates, carte d'âge à partager
+✅ Disponible en français
