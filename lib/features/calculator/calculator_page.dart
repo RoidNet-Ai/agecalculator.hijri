@@ -87,7 +87,9 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
       'birth': s.gregorianDate(report.birth),
       'app': s.t('appShort'),
     });
-    shareAgeCard(s, report, '$text\n${AppConfig.playStoreUrl}');
+    final box = context.findRenderObject() as RenderBox?;
+    shareAgeCard(s, report, '$text\n${AppConfig.playStoreUrl}',
+        origin: box == null ? null : box.localToGlobal(Offset.zero) & box.size);
   }
 
   @override

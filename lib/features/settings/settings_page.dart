@@ -26,6 +26,7 @@ class SettingsPage extends ConsumerWidget {
   Future<void> _backup(BuildContext context, AppState app) async {
     final messenger = ScaffoldMessenger.of(context);
     final bad = context.tr('restoreBad');
+    final box = context.findRenderObject() as RenderBox?;
     if (app.people.isEmpty) {
       messenger.showSnackBar(
           SnackBar(content: Text(context.tr('peopleEmptyTitle'))));
@@ -35,7 +36,11 @@ class SettingsPage extends ConsumerWidget {
       final file = File(
           '${Directory.systemTemp.path}/birthdays-backup-${DateTime.now().toIso8601String().substring(0, 10)}.json');
       await file.writeAsString(exportBackup(app));
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(file.path)],
+        sharePositionOrigin:
+            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+      ));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(bad)));
     }

@@ -38,7 +38,7 @@ Future<void> _startMonetisation() async {
       try {
         var status = await AppTrackingTransparency.trackingAuthorizationStatus;
         if (status == TrackingStatus.notDetermined) {
-          await Future<void>.delayed(const Duration(milliseconds: 600));
+          await Future<void>.delayed(const Duration(milliseconds: 1300));
           status = await AppTrackingTransparency.requestTrackingAuthorization();
         }
         AdConfig.nonPersonalized = status != TrackingStatus.authorized;

@@ -69,11 +69,13 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
   return data!.buffer.asUint8List();
 }
 
-Future<void> shareAgeCard(Strings s, AgeReport report, String message) async {
+Future<void> shareAgeCard(Strings s, AgeReport report, String message,
+    {Rect? origin}) async {
   final bytes = await renderAgeCard(s, report);
   await SharePlus.instance.share(ShareParams(
     files: [XFile.fromData(bytes, mimeType: 'image/png', name: 'age.png')],
     fileNameOverrides: const ['age.png'],
     text: message,
+    sharePositionOrigin: origin,
   ));
 }
