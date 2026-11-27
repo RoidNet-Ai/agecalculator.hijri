@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">عمر کیلکولیٹر</string>
+    <string name="widget_name">اگلی سالگرہ</string>
+    <string name="widget_empty">ایپ میں سالگرہ شامل کریں</string>
+    <string name="widget_days_left">دن باقی</string>
+    <string name="widget_today">آج سالگرہ ہے</string>
+    <string name="widget_you">آپ</string>
 </resources>

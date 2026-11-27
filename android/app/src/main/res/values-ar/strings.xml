@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">حساب العمر</string>
+    <string name="widget_name">أقرب عيد ميلاد</string>
+    <string name="widget_empty">أضف عيد ميلاد في التطبيق</string>
+    <string name="widget_days_left">يوم متبقٍ</string>
+    <string name="widget_today">عيد ميلاد اليوم</string>
+    <string name="widget_you">أنت</string>
 </resources>

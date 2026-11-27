@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Calcul d\'âge</string>
+    <string name="widget_name">Prochain anniversaire</string>
+    <string name="widget_empty">Ajoutez un anniversaire dans l\'application</string>
+    <string name="widget_days_left">jours restants</string>
+    <string name="widget_today">Anniversaire aujourd\'hui</string>
+    <string name="widget_you">Vous</string>
 </resources>

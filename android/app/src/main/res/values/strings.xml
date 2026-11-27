@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Age Calculator: Hijri &amp; Date</string>
+    <string name="widget_name">Next birthday</string>
+    <string name="widget_empty">Add a birthday in the app</string>
+    <string name="widget_days_left">days left</string>
+    <string name="widget_today">Birthday today</string>
+    <string name="widget_you">You</string>
 </resources>

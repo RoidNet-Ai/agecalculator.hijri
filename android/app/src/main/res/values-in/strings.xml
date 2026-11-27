@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kalkulator Umur</string>
+    <string name="widget_name">Ulang tahun berikutnya</string>
+    <string name="widget_empty">Tambahkan ulang tahun di aplikasi</string>
+    <string name="widget_days_left">hari lagi</string>
+    <string name="widget_today">Ulang tahun hari ini</string>
+    <string name="widget_you">Anda</string>
 </resources>

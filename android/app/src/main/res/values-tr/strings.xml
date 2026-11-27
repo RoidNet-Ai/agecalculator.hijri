@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Yaş Hesaplama</string>
+    <string name="widget_name">Sonraki doğum günü</string>
+    <string name="widget_empty">Uygulamada doğum günü ekleyin</string>
+    <string name="widget_days_left">gün kaldı</string>
+    <string name="widget_today">Bugün doğum günü</string>
+    <string name="widget_you">Siz</string>
 </resources>
