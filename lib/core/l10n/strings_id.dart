@@ -153,6 +153,10 @@ const Map<String, String> stringsId = {
   'restoreBad': 'Ini bukan cadangan yang valid',
   'famousTitle': 'Tokoh terkenal yang lahir pada tanggal ini',
   'famousSource': 'Sumber: Wikidata. Hanya nama dan tahun lahir.',
+  'updateTitle': 'Pembaruan baru tersedia',
+  'updateMsg': 'Versi {v} tersedia dengan peningkatan. Silakan perbarui.',
+  'updateLater': 'Nanti',
+  'updateNow': 'Perbarui sekarang',
   'removeAds': 'Hapus iklan',
   'removeAdsBody':
       'Hapus iklan selamanya dengan sekali bayar. Tanpa akun.',

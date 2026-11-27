@@ -1,3 +1,4 @@
+import '../../core/firebase/firebase_boot.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,6 +42,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     setState(() => _birth = picked);
     ref.read(appProvider.notifier).rememberBirth(picked, _hijri);
     // Soft "Remove ads" offer once, after the 3rd calculation.
+    FirebaseBoot.log('age_calculated');
     if (await PurchaseService.instance.countCalculation() && mounted) {
       await showPaywall(context);
     }

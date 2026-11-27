@@ -153,6 +153,10 @@ const Map<String, String> stringsFr = {
   'restoreBad': 'Cette sauvegarde n\'est pas valide',
   'famousTitle': 'Personnalités nées ce jour-là',
   'famousSource': 'Source : Wikidata. Noms et années de naissance uniquement.',
+  'updateTitle': 'Nouvelle mise à jour',
+  'updateMsg': 'La version {v} est disponible avec des améliorations. Veuillez mettre à jour.',
+  'updateLater': 'Plus tard',
+  'updateNow': 'Mettre à jour',
   'removeAds': 'Supprimer les publicités',
   'removeAdsBody':
       'Supprimez les publicités pour toujours avec un achat unique. Aucun compte requis.',

@@ -153,6 +153,10 @@ const Map<String, String> stringsTr = {
   'restoreBad': 'Bu geçerli bir yedek değil',
   'famousTitle': 'Bu tarihte doğan ünlüler',
   'famousSource': 'Kaynak: Wikidata. Yalnızca adlar ve doğum yılları.',
+  'updateTitle': 'Yeni güncelleme var',
+  'updateMsg': '{v} sürümü iyileştirmelerle yayında. Lütfen güncelleyin.',
+  'updateLater': 'Sonra',
+  'updateNow': 'Şimdi güncelle',
   'removeAds': 'Reklamları kaldır',
   'removeAdsBody':
       'Tek seferlik satın alma ile reklamları kalıcı olarak kaldırın. Hesap gerekmez.',

@@ -22,5 +22,10 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Fetch Firebase config (not committed)
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: bash tool/fetch_firebase_config.sh
+
       - run: flutter pub get
       - run: flutter build apk --debug --target-platform android-arm64 --no-pub

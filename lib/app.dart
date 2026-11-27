@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'core/update/app_update_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/strings.dart';
@@ -104,6 +105,15 @@ class _Shell extends ConsumerStatefulWidget {
 
 class _ShellState extends ConsumerState<_Shell> {
   DateTime? _lastBackPress;
+
+  @override
+  void initState() {
+    super.initState();
+    // Version check runs from the home shell once it is mounted, never from splash.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppUpdateService.instance.checkForUpdates(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -115,6 +115,11 @@ jobs:
           cat android/app/build.gradle.kts
           echo "✅ Inspection Complete"
 
+      - name: Fetch Firebase config (not committed)
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: bash tool/fetch_firebase_config.sh
+
       - name: Install Dependencies
         run: |
           flutter clean
