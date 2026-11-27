@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'app.dart';
@@ -30,6 +32,20 @@ Future<void> _startMonetisation() async {
     );
     await completer.future;
     if (!await ConsentInformation.instance.canRequestAds()) return;
+    // iOS: ask for tracking permission before ads start. When it is not
+    // granted, ads are requested as non-personalized.
+    if (Platform.isIOS) {
+      try {
+        var status = await AppTrackingTransparency.trackingAuthorizationStatus;
+        if (status == TrackingStatus.notDetermined) {
+          await Future<void>.delayed(const Duration(milliseconds: 600));
+          status = await AppTrackingTransparency.requestTrackingAuthorization();
+        }
+        AdConfig.nonPersonalized = status != TrackingStatus.authorized;
+      } catch (_) {
+        AdConfig.nonPersonalized = true;
+      }
+    }
     await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(maxAdContentRating: AdConfig.maxAdContentRating));
     await MobileAds.instance.initialize();
