@@ -88,6 +88,7 @@ class SettingsPage extends ConsumerWidget {
     if (go != true) return;
     try {
       final people = parseBackup(text.text);
+      if (people.isEmpty) throw const FormatException('empty backup');
       final n = ctrl.mergePeople(people);
       messenger.showSnackBar(
           SnackBar(content: Text(ok.replaceAll('{n}', '$n'))));

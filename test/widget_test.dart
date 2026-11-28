@@ -3,6 +3,7 @@ import 'package:age_calculator_hijri/core/theme/app_theme.dart';
 import 'package:age_calculator_hijri/features/calculator/calculator_page.dart';
 import 'package:age_calculator_hijri/features/convert/convert_page.dart';
 import 'package:age_calculator_hijri/features/people/people_page.dart';
+import 'package:age_calculator_hijri/features/settings/settings_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,5 +80,30 @@ void main() {
     await t.pumpWidget(host(const ConvertPage(), arabic: false));
     expect(find.text('Today'), findsOneWidget);
     expect(find.textContaining(' AH'), findsWidgets);
+  });
+
+  testWidgets('restore rejects empty and invalid backups', (t) async {
+    t.view.physicalSize = const Size(1080, 2280);
+    t.view.devicePixelRatio = 2.0;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(host(const SettingsPage(),
+        arabic: false, state: const AppState()));
+
+    Future<void> tryRestore(String pasted) async {
+      await t.tap(find.text('Restore birthdays'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextField), pasted);
+      await t.tap(find.text('OK'));
+      await t.pumpAndSettle();
+    }
+
+    // A syntactically valid backup with zero people is rejected, not "0 restored".
+    await tryRestore(
+        '{"app":"age_calculator_hijri","schema":1,"people":[]}');
+    expect(find.text('This is not a valid backup'), findsOneWidget);
+
+    // Garbage text is rejected the same way.
+    await tryRestore('hello');
+    expect(find.text('This is not a valid backup'), findsOneWidget);
   });
 }
