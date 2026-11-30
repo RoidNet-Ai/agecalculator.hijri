@@ -1,17 +1,6 @@
 name: CI (analyze, test)
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'lib/**'
-      - 'test/**'
-      - 'assets/**'
-      - 'android/**'
-      - 'pubspec.*'
-      - 'analysis_options.yaml'
-      - '.github/workflows/ci.yml'
-  workflow_dispatch:
+on: workflow_dispatch
 
 concurrency:
   group: ci-${{ github.ref }}
