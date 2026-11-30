@@ -3,10 +3,17 @@ import 'package:age_calculator_hijri/core/state/app_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final state = AppState(people: [
-    Person(id: 'a', name: 'Sara', birth: DateTime.utc(1994, 12, 3)),
-    Person(id: 'b', name: 'عمر', birth: DateTime.utc(1988, 2, 29), hijriInput: true),
-  ]);
+  final state = AppState(
+    people: [
+      Person(id: 'a', name: 'Sara', birth: DateTime.utc(1994, 12, 3)),
+      Person(
+        id: 'b',
+        name: 'عمر',
+        birth: DateTime.utc(1988, 2, 29),
+        hijriInput: true,
+      ),
+    ],
+  );
 
   test('round trip keeps people', () {
     final back = parseBackup(exportBackup(state));

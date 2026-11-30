@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('bundled data covers every day incl. Feb 29 and parses', () {
-    final m = parseFamous(File('assets/famous_birthdays.json').readAsStringSync());
+    final m = parseFamous(
+      File('assets/famous_birthdays.json').readAsStringSync(),
+    );
     expect(m.length, 366);
     for (final e in m.entries) {
       expect(e.value.length, greaterThanOrEqualTo(5), reason: e.key);

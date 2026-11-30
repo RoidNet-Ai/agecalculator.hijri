@@ -40,8 +40,7 @@ class _AdSlotState extends State<AdSlot> {
     }
     _requested = true;
     final width = MediaQuery.of(context).size.width.truncate();
-    final size =
-        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+    final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
     if (!mounted || size == null) return;
     final ad = BannerAd(
       adUnitId: AdConfig.bannerUnitId,

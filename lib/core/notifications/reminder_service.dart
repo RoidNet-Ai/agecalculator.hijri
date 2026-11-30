@@ -47,13 +47,17 @@ class ReminderService {
     await init();
     if (!_ready) return false;
     try {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       if (android != null) {
         return await android.requestNotificationsPermission() ?? false;
       }
-      final ios = _plugin.resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>();
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
       return await ios?.requestPermissions(alert: true, sound: true) ?? false;
     } catch (e) {
       debugPrint('Permission request failed: $e');
@@ -88,19 +92,28 @@ class ReminderService {
       );
       var slot = 0;
       for (final p in app.people) {
-        final r = AgeReport.compute(p.birth, today,
-            hijriAdjust: app.hijriAdjust);
+        final r = AgeReport.compute(
+          p.birth,
+          today,
+          hijriAdjust: app.hijriAdjust,
+        );
         if (r == null) continue;
         final d = r.nextGregorian.date;
         for (final before in [1, 0]) {
           final at = tz.TZDateTime(
-              tz.local, d.year, d.month, d.day - before, 9);
+            tz.local,
+            d.year,
+            d.month,
+            d.day - before,
+            9,
+          );
           if (!at.isAfter(now)) continue;
           await _plugin.zonedSchedule(
             id: slot++,
             title: s.t('reminderTitle'),
-            body: s.t(before == 0 ? 'reminderToday' : 'reminderTomorrow',
-                {'name': p.name}),
+            body: s.t(before == 0 ? 'reminderToday' : 'reminderTomorrow', {
+              'name': p.name,
+            }),
             scheduledDate: at,
             notificationDetails: details,
             androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

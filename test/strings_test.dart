@@ -32,7 +32,12 @@ void main() {
 
   test('both languages define the same keys', () {
     // Spot-check that every key used by the UI exists in Arabic.
-    for (final key in ['appName', 'dateOfBirth', 'nextBirthdays', 'privacyNote']) {
+    for (final key in [
+      'appName',
+      'dateOfBirth',
+      'nextBirthdays',
+      'privacyNote',
+    ]) {
       expect(ar.t(key), isNot(key));
       expect(en.t(key), isNot(key));
     }
@@ -42,22 +47,26 @@ void main() {
 void localizationTests() {
   const codes = ['en', 'ar', 'tr', 'ur', 'id', 'fr'];
 
-  test('every language defines every English key with the same placeholders', () {
-    final en = Strings('en');
-    final keys = Strings.keysFor('en')
-        .where((k) => k != 'langEn' && k != 'langAr'); // picker uses native names
-    final ph = RegExp(r'\{[a-zA-Z]+\}');
-    for (final c in codes) {
-      final s = Strings(c);
-      for (final k in keys) {
-        final v = s.t(k);
-        expect(Strings.hasKey(c, k), isTrue, reason: '$c missing $k');
-        final a = ph.allMatches(en.t(k)).map((m) => m.group(0)).toSet();
-        final b = ph.allMatches(v).map((m) => m.group(0)).toSet();
-        expect(b, a, reason: '$c placeholders differ for $k');
+  test(
+    'every language defines every English key with the same placeholders',
+    () {
+      final en = Strings('en');
+      final keys = Strings.keysFor('en').where(
+        (k) => k != 'langEn' && k != 'langAr',
+      ); // picker uses native names
+      final ph = RegExp(r'\{[a-zA-Z]+\}');
+      for (final c in codes) {
+        final s = Strings(c);
+        for (final k in keys) {
+          final v = s.t(k);
+          expect(Strings.hasKey(c, k), isTrue, reason: '$c missing $k');
+          final a = ph.allMatches(en.t(k)).map((m) => m.group(0)).toSet();
+          final b = ph.allMatches(v).map((m) => m.group(0)).toSet();
+          expect(b, a, reason: '$c placeholders differ for $k');
+        }
       }
-    }
-  });
+    },
+  );
 
   test('plural forms and separators per language', () {
     expect(Strings('fr').count('day', 0), '0 jour');

@@ -11,7 +11,6 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'app.dart';
 import 'core/config/ad_config.dart';
-import 'core/firebase/firebase_boot.dart';
 import 'core/purchases/purchase_service.dart';
 import 'core/notifications/reminder_service.dart';
 import 'core/state/app_store.dart';
@@ -48,7 +47,8 @@ Future<void> _startMonetisation() async {
       }
     }
     await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(maxAdContentRating: AdConfig.maxAdContentRating));
+      RequestConfiguration(maxAdContentRating: AdConfig.maxAdContentRating),
+    );
     await MobileAds.instance.initialize();
     AdConfig.ready.value = true;
   } catch (e) {
@@ -58,7 +58,6 @@ Future<void> _startMonetisation() async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await FirebaseBoot.init();
 
   final initial = await loadInitialState();
   // Rebuild the reminder queue so each person's next birthday is scheduled.
@@ -82,8 +81,10 @@ Future<void> main() async {
   // Purchases first (so pro users never see ads), then consent, then ads.
   _startMonetisation();
 
-  runApp(ProviderScope(
-    overrides: [initialStateProvider.overrideWithValue(initial)],
-    child: const AgeCalculatorApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [initialStateProvider.overrideWithValue(initial)],
+      child: const AgeCalculatorApp(),
+    ),
+  );
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'core/update/app_update_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/strings.dart';
@@ -25,18 +24,26 @@ final _router = GoRouter(
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/home', builder: (_, _) => const CalculatorPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/people', builder: (_, _) => const PeoplePage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/convert', builder: (_, _) => const ConvertPage()),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
-        ]),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/home', builder: (_, _) => const CalculatorPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/people', builder: (_, _) => const PeoplePage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/convert', builder: (_, _) => const ConvertPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/settings', builder: (_, _) => const SettingsPage()),
+          ],
+        ),
       ],
     ),
     GoRoute(path: '/person/new', builder: (_, _) => const PersonPage()),
@@ -110,9 +117,7 @@ class _ShellState extends ConsumerState<_Shell> {
   void initState() {
     super.initState();
     // Version check runs from the home shell once it is mounted, never from splash.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppUpdateService.instance.checkForUpdates(context);
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
   }
 
   @override
@@ -133,10 +138,12 @@ class _ShellState extends ConsumerState<_Shell> {
           _lastBackPress = now;
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
-            ..showSnackBar(SnackBar(
-              content: Text(context.tr('pressBackAgain')),
-              duration: const Duration(seconds: 2),
-            ));
+            ..showSnackBar(
+              SnackBar(
+                content: Text(context.tr('pressBackAgain')),
+                duration: const Duration(seconds: 2),
+              ),
+            );
         } else {
           SystemNavigator.pop();
         }
@@ -145,10 +152,8 @@ class _ShellState extends ConsumerState<_Shell> {
         body: shell,
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(
-            i,
-            initialLocation: i == shell.currentIndex,
-          ),
+          onDestinationSelected: (i) =>
+              shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.cake_outlined),

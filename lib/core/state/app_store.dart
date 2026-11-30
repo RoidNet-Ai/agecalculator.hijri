@@ -20,25 +20,25 @@ class Person {
   final bool hijriInput;
 
   Person copyWith({String? name, DateTime? birth, bool? hijriInput}) => Person(
-        id: id,
-        name: name ?? this.name,
-        birth: birth ?? this.birth,
-        hijriInput: hijriInput ?? this.hijriInput,
-      );
+    id: id,
+    name: name ?? this.name,
+    birth: birth ?? this.birth,
+    hijriInput: hijriInput ?? this.hijriInput,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'birth': _isoDate(birth),
-        'hijriInput': hijriInput,
-      };
+    'id': id,
+    'name': name,
+    'birth': _isoDate(birth),
+    'hijriInput': hijriInput,
+  };
 
   factory Person.fromJson(Map<String, dynamic> j) => Person(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        birth: DateTime.parse('${j['birth']}T00:00:00Z'),
-        hijriInput: (j['hijriInput'] as bool?) ?? false,
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    birth: DateTime.parse('${j['birth']}T00:00:00Z'),
+    hijriInput: (j['hijriInput'] as bool?) ?? false,
+  );
 }
 
 String _isoDate(DateTime d) =>
@@ -78,41 +78,40 @@ class AppState {
     DateTime? lastBirth,
     bool? lastHijriInput,
     bool? reminders,
-  }) =>
-      AppState(
-        people: people ?? this.people,
-        localeCode: localeCode ?? this.localeCode,
-        themeCode: themeCode ?? this.themeCode,
-        hijriAdjust: hijriAdjust ?? this.hijriAdjust,
-        lastBirth: lastBirth ?? this.lastBirth,
-        lastHijriInput: lastHijriInput ?? this.lastHijriInput,
-        reminders: reminders ?? this.reminders,
-      );
+  }) => AppState(
+    people: people ?? this.people,
+    localeCode: localeCode ?? this.localeCode,
+    themeCode: themeCode ?? this.themeCode,
+    hijriAdjust: hijriAdjust ?? this.hijriAdjust,
+    lastBirth: lastBirth ?? this.lastBirth,
+    lastHijriInput: lastHijriInput ?? this.lastHijriInput,
+    reminders: reminders ?? this.reminders,
+  );
 
   Map<String, dynamic> toJson() => {
-        'schema': 1,
-        'people': people.map((p) => p.toJson()).toList(),
-        'locale': localeCode,
-        'theme': themeCode,
-        'hijriAdjust': hijriAdjust,
-        'lastBirth': lastBirth == null ? null : _isoDate(lastBirth!),
-        'lastHijriInput': lastHijriInput,
-        'reminders': reminders,
-      };
+    'schema': 1,
+    'people': people.map((p) => p.toJson()).toList(),
+    'locale': localeCode,
+    'theme': themeCode,
+    'hijriAdjust': hijriAdjust,
+    'lastBirth': lastBirth == null ? null : _isoDate(lastBirth!),
+    'lastHijriInput': lastHijriInput,
+    'reminders': reminders,
+  };
 
   factory AppState.fromJson(Map<String, dynamic> j) => AppState(
-        people: ((j['people'] as List?) ?? const [])
-            .map((e) => Person.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList(),
-        localeCode: (j['locale'] as String?) ?? 'system',
-        themeCode: (j['theme'] as String?) ?? 'system',
-        hijriAdjust: ((j['hijriAdjust'] as int?) ?? 0).clamp(-2, 2),
-        lastBirth: j['lastBirth'] == null
-            ? null
-            : DateTime.parse('${j['lastBirth']}T00:00:00Z'),
-        lastHijriInput: (j['lastHijriInput'] as bool?) ?? false,
-        reminders: (j['reminders'] as bool?) ?? false,
-      );
+    people: ((j['people'] as List?) ?? const [])
+        .map((e) => Person.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList(),
+    localeCode: (j['locale'] as String?) ?? 'system',
+    themeCode: (j['theme'] as String?) ?? 'system',
+    hijriAdjust: ((j['hijriAdjust'] as int?) ?? 0).clamp(-2, 2),
+    lastBirth: j['lastBirth'] == null
+        ? null
+        : DateTime.parse('${j['lastBirth']}T00:00:00Z'),
+    lastHijriInput: (j['lastHijriInput'] as bool?) ?? false,
+    reminders: (j['reminders'] as bool?) ?? false,
+  );
 }
 
 const _storageKey = 'app_state_v1';
@@ -134,8 +133,9 @@ final initialStateProvider = Provider<AppState>(
   (ref) => throw UnimplementedError('initialStateProvider must be overridden'),
 );
 
-final appProvider =
-    NotifierProvider<AppController, AppState>(AppController.new);
+final appProvider = NotifierProvider<AppController, AppState>(
+  AppController.new,
+);
 
 class AppController extends Notifier<AppState> {
   @override
@@ -162,16 +162,18 @@ class AppController extends Notifier<AppState> {
 
   void setReminders(bool on) => _set(state.copyWith(reminders: on));
 
-  void rememberBirth(DateTime birth, bool hijriInput) => _set(
-      state.copyWith(lastBirth: birth, lastHijriInput: hijriInput));
+  void rememberBirth(DateTime birth, bool hijriInput) =>
+      _set(state.copyWith(lastBirth: birth, lastHijriInput: hijriInput));
 
   void savePerson(Person person) {
     final exists = state.people.any((p) => p.id == person.id);
-    _set(state.copyWith(
-      people: exists
-          ? [for (final p in state.people) p.id == person.id ? person : p]
-          : [...state.people, person],
-    ));
+    _set(
+      state.copyWith(
+        people: exists
+            ? [for (final p in state.people) p.id == person.id ? person : p]
+            : [...state.people, person],
+      ),
+    );
   }
 
   /// Adds or replaces people by id. Returns how many were added or changed.
@@ -192,8 +194,9 @@ class AppController extends Notifier<AppState> {
     return changed;
   }
 
-  void deletePerson(String id) =>
-      _set(state.copyWith(people: state.people.where((p) => p.id != id).toList()));
+  void deletePerson(String id) => _set(
+    state.copyWith(people: state.people.where((p) => p.id != id).toList()),
+  );
 
   String newId() => DateTime.now().microsecondsSinceEpoch.toRadixString(36);
 }

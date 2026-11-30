@@ -29,18 +29,23 @@ class SettingsPage extends ConsumerWidget {
     final box = context.findRenderObject() as RenderBox?;
     if (app.people.isEmpty) {
       messenger.showSnackBar(
-          SnackBar(content: Text(context.tr('peopleEmptyTitle'))));
+        SnackBar(content: Text(context.tr('peopleEmptyTitle'))),
+      );
       return;
     }
     try {
       final file = File(
-          '${Directory.systemTemp.path}/birthdays-backup-${DateTime.now().toIso8601String().substring(0, 10)}.json');
+        '${Directory.systemTemp.path}/birthdays-backup-${DateTime.now().toIso8601String().substring(0, 10)}.json',
+      );
       await file.writeAsString(exportBackup(app));
-      await SharePlus.instance.share(ShareParams(
-        files: [XFile(file.path)],
-        sharePositionOrigin:
-            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-      ));
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(bad)));
     }
@@ -77,11 +82,13 @@ class SettingsPage extends ConsumerWidget {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(ctx.tr('cancel'))),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(ctx.tr('cancel')),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(ctx.tr('ok'))),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(ctx.tr('ok')),
+          ),
         ],
       ),
     );
@@ -91,7 +98,8 @@ class SettingsPage extends ConsumerWidget {
       if (people.isEmpty) throw const FormatException('empty backup');
       final n = ctrl.mergePeople(people);
       messenger.showSnackBar(
-          SnackBar(content: Text(ok.replaceAll('{n}', '$n'))));
+        SnackBar(content: Text(ok.replaceAll('{n}', '$n'))),
+      );
     } on FormatException {
       messenger.showSnackBar(SnackBar(content: Text(bad)));
     }
@@ -105,11 +113,14 @@ class SettingsPage extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
 
     Widget header(String text) => Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 4),
-          child: Text(text,
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(color: theme.colorScheme.primary)),
-        );
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 4),
+      child: Text(
+        text,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.primary,
+        ),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('settingsTitle'))),
@@ -121,14 +132,11 @@ class SettingsPage extends ConsumerWidget {
               leading: const Icon(Icons.tune_rounded),
               title: Text(context.tr('hijriAdjustTitle')),
               subtitle: Text(context.tr('hijriAdjustSub')),
-              trailing: Text(
-                switch (app.hijriAdjust) {
-                  0 => context.tr('adjustNone'),
-                  > 0 => context.tr('adjustPlus', {'n': '${app.hijriAdjust}'}),
-                  _ => context.tr('adjustMinus', {'n': '${app.hijriAdjust}'}),
-                },
-                style: theme.textTheme.labelLarge,
-              ),
+              trailing: Text(switch (app.hijriAdjust) {
+                0 => context.tr('adjustNone'),
+                > 0 => context.tr('adjustPlus', {'n': '${app.hijriAdjust}'}),
+                _ => context.tr('adjustMinus', {'n': '${app.hijriAdjust}'}),
+              }, style: theme.textTheme.labelLarge),
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 0),
@@ -143,9 +151,12 @@ class SettingsPage extends ConsumerWidget {
             ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-              child: Text(context.tr('calendarNote'),
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              child: Text(
+                context.tr('calendarNote'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
             header(context.tr('sectionGeneral')),
             SwitchListTile(
@@ -171,8 +182,9 @@ class SettingsPage extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.language_rounded),
               title: Text(context.tr('language')),
-              subtitle: Text(Strings.nativeNames[app.localeCode] ??
-                  context.tr('langSystem')),
+              subtitle: Text(
+                Strings.nativeNames[app.localeCode] ?? context.tr('langSystem'),
+              ),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () {
                 showModalBottomSheet(
@@ -189,12 +201,14 @@ class SettingsPage extends ConsumerWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           RadioListTile<String>(
-                              value: 'system',
-                              title: Text(context.tr('langSystem'))),
+                            value: 'system',
+                            title: Text(context.tr('langSystem')),
+                          ),
                           for (final c in Strings.supportedCodes)
                             RadioListTile<String>(
-                                value: c,
-                                title: Text(Strings.nativeNames[c]!)),
+                              value: c,
+                              title: Text(Strings.nativeNames[c]!),
+                            ),
                         ],
                       ),
                     ),
@@ -226,14 +240,17 @@ class SettingsPage extends ConsumerWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           RadioListTile<String>(
-                              value: 'system',
-                              title: Text(context.tr('themeSystem'))),
+                            value: 'system',
+                            title: Text(context.tr('themeSystem')),
+                          ),
                           RadioListTile<String>(
-                              value: 'light',
-                              title: Text(context.tr('themeLight'))),
+                            value: 'light',
+                            title: Text(context.tr('themeLight')),
+                          ),
                           RadioListTile<String>(
-                              value: 'dark',
-                              title: Text(context.tr('themeDark'))),
+                            value: 'dark',
+                            title: Text(context.tr('themeDark')),
+                          ),
                         ],
                       ),
                     ),
@@ -259,25 +276,28 @@ class SettingsPage extends ConsumerWidget {
               valueListenable: PurchaseService.instance.isPro,
               builder: (context, pro, _) => pro
                   ? const SizedBox.shrink()
-                  : Column(children: [
-                      ListTile(
-                        leading: const Icon(Icons.workspace_premium_outlined),
-                        title: Text(context.tr('removeAds')),
-                        onTap: () => showPaywall(context),
-                      ),
-                      ListTile(
-                        leading: const Icon(Icons.restore_rounded),
-                        title: Text(context.tr('restorePurchases')),
-                        onTap: () async {
-                          final messenger = ScaffoldMessenger.of(context);
-                          final done = context.tr('restoreDone');
-                          final none = context.tr('restoreNone');
-                          final ok = await PurchaseService.instance.restore();
-                          messenger.showSnackBar(
-                              SnackBar(content: Text(ok ? done : none)));
-                        },
-                      ),
-                    ]),
+                  : Column(
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.workspace_premium_outlined),
+                          title: Text(context.tr('removeAds')),
+                          onTap: () => showPaywall(context),
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.restore_rounded),
+                          title: Text(context.tr('restorePurchases')),
+                          onTap: () async {
+                            final messenger = ScaffoldMessenger.of(context);
+                            final done = context.tr('restoreDone');
+                            final none = context.tr('restoreNone');
+                            final ok = await PurchaseService.instance.restore();
+                            messenger.showSnackBar(
+                              SnackBar(content: Text(ok ? done : none)),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
             ),
             ListTile(
               leading: const Icon(Icons.star_outline_rounded),
@@ -288,7 +308,8 @@ class SettingsPage extends ConsumerWidget {
                   await review.requestReview();
                 } else {
                   await review.openStoreListing(
-                      appStoreId: AppConfig.appStoreId);
+                    appStoreId: AppConfig.appStoreId,
+                  );
                 }
               },
             ),
@@ -297,15 +318,17 @@ class SettingsPage extends ConsumerWidget {
               title: Text(context.tr('shareApp')),
               onTap: () {
                 final box = context.findRenderObject() as RenderBox?;
-                SharePlus.instance.share(ShareParams(
-                  text: context.tr('shareText', {
-                    'name': context.tr('appName'),
-                    'url': AppConfig.playStoreUrl,
-                  }),
-                  sharePositionOrigin: box == null
-                      ? null
-                      : box.localToGlobal(Offset.zero) & box.size,
-                ));
+                SharePlus.instance.share(
+                  ShareParams(
+                    text: context.tr('shareText', {
+                      'name': context.tr('appName'),
+                      'url': AppConfig.playStoreUrl,
+                    }),
+                    sharePositionOrigin: box == null
+                        ? null
+                        : box.localToGlobal(Offset.zero) & box.size,
+                  ),
+                );
               },
             ),
             ListTile(
@@ -328,13 +351,19 @@ class SettingsPage extends ConsumerWidget {
               padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
               child: Row(
                 children: [
-                  Icon(Icons.lock_outline_rounded,
-                      size: 18, color: theme.colorScheme.primary),
+                  Icon(
+                    Icons.lock_outline_rounded,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(context.tr('privacyNote'),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant)),
+                    child: Text(
+                      context.tr('privacyNote'),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -367,13 +396,19 @@ class SettingsPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(context.tr('developedBy'),
-                          style: theme.textTheme.titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      Text(
+                        context.tr('developedBy'),
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 4),
-                      Text(context.tr('customAppPitch'),
-                          style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant)),
+                      Text(
+                        context.tr('customAppPitch'),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
@@ -400,7 +435,8 @@ class SettingsPage extends ConsumerWidget {
                                 : '—',
                           }),
                           style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant),
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ],
@@ -430,18 +466,17 @@ class SettingsPage extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(context.tr('feedback'),
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              context.tr('feedback'),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
               maxLines: 4,
               autofocus: true,
-              decoration:
-                  InputDecoration(hintText: context.tr('feedbackHint')),
+              decoration: InputDecoration(hintText: context.tr('feedbackHint')),
             ),
             const SizedBox(height: 12),
             FilledButton(
@@ -468,8 +503,8 @@ class SettingsPage extends ConsumerWidget {
       ),
     );
     if (sent == true && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.tr('feedbackThanks'))));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.tr('feedbackThanks'))));
     }
   }
 }

@@ -26,14 +26,18 @@ class HijriCal {
       dateOnly(g).millisecondsSinceEpoch ~/ 86400000 + _jdnUnixEpoch;
 
   static DateTime _jdnToG(int jdn) => DateTime.fromMillisecondsSinceEpoch(
-        (jdn - _jdnUnixEpoch) * 86400000,
-        isUtc: true,
-      );
+    (jdn - _jdnUnixEpoch) * 86400000,
+    isUtc: true,
+  );
 
   // ---- tabular civil calendar ----
 
   static int _tabHijriToJdn(int y, int m, int d) =>
-      d + (59 * (m - 1) + 1) ~/ 2 + (y - 1) * 354 + (3 + 11 * y) ~/ 30 + 1948439;
+      d +
+      (59 * (m - 1) + 1) ~/ 2 +
+      (y - 1) * 354 +
+      (3 + 11 * y) ~/ 30 +
+      1948439;
 
   static Ymd _tabFromJdn(int jdn) {
     final y = (30 * (jdn - 1948440) + 10646) ~/ 10631;

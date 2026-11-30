@@ -21,9 +21,12 @@ class EventsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.t('eventsTitle'),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              s.t('eventsTitle'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             for (final e in events)
               Padding(
@@ -34,18 +37,26 @@ class EventsCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(s.t('event_${e.event.name}'),
-                              style: theme.textTheme.bodyLarge
-                                  ?.copyWith(fontWeight: FontWeight.w700)),
-                          Text(s.gregorianDate(e.date),
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                  color: scheme.onSurfaceVariant)),
+                          Text(
+                            s.t('event_${e.event.name}'),
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            s.gregorianDate(e.date),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 6),
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: e.daysUntil == 0
                             ? scheme.tertiaryContainer
@@ -57,10 +68,11 @@ class EventsCard extends StatelessWidget {
                             ? s.t('today')
                             : s.count('day', e.daysUntil),
                         style: theme.textTheme.labelLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: e.daysUntil == 0
-                                ? scheme.onTertiaryContainer
-                                : scheme.onPrimaryContainer),
+                          fontWeight: FontWeight.w700,
+                          color: e.daysUntil == 0
+                              ? scheme.onTertiaryContainer
+                              : scheme.onPrimaryContainer,
+                        ),
                       ),
                     ),
                   ],

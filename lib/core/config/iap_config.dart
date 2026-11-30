@@ -12,10 +12,14 @@ class IAPConfig {
   static const String removeAdsId = 'com.roidnet.agecalculator.remove_ads';
   static const String entitlement = 'pro';
 
-  static const String androidKey =
-      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
-  static const String iosKey =
-      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
+  static const String androidKey = String.fromEnvironment(
+    'RC_ANDROID_KEY',
+    defaultValue: '',
+  );
+  static const String iosKey = String.fromEnvironment(
+    'RC_IOS_KEY',
+    defaultValue: '',
+  );
 
   /// Paywall is offered once, after this many calculations.
   static const int paywallAfterCalculations = 3;

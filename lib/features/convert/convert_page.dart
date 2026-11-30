@@ -61,20 +61,32 @@ class _ConvertPageState extends ConsumerState<ConvertPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.t('todayIs'),
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(
+                      s.t('todayIs'),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                     const SizedBox(height: 8),
-                    Text(s.weekday(today.weekday),
-                        style: theme.textTheme.labelLarge
-                            ?.copyWith(color: scheme.primary)),
+                    Text(
+                      s.weekday(today.weekday),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.primary,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(s.hijriDate(todayH.y, todayH.m, todayH.d),
-                        style: theme.textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.w800)),
-                    Text(s.gregorianDate(today),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                            color: scheme.onSurfaceVariant)),
+                    Text(
+                      s.hijriDate(todayH.y, todayH.m, todayH.d),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    Text(
+                      s.gregorianDate(today),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -91,8 +103,9 @@ class _ConvertPageState extends ConsumerState<ConvertPage> {
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
                   s.t(_fromHijri ? 'hijriToGregorian' : 'gregorianToHijri'),
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: scheme.onSurfaceVariant),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -115,14 +128,20 @@ class _ConvertPageState extends ConsumerState<ConvertPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(s.t('result'),
-                            style: theme.textTheme.labelMedium?.copyWith(
-                                color: scheme.onPrimaryContainer)),
+                        Text(
+                          s.t('result'),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: scheme.onPrimaryContainer,
+                          ),
+                        ),
                         const SizedBox(height: 4),
-                        Text(target,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                                color: scheme.onPrimaryContainer,
-                                fontWeight: FontWeight.w800)),
+                        Text(
+                          target,
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: scheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -131,12 +150,15 @@ class _ConvertPageState extends ConsumerState<ConvertPage> {
                     onPressed: () async {
                       await Clipboard.setData(ClipboardData(text: target));
                       if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(s.t('copied'))));
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(s.t('copied'))));
                       }
                     },
-                    icon: Icon(Icons.copy_rounded,
-                        color: scheme.onPrimaryContainer),
+                    icon: Icon(
+                      Icons.copy_rounded,
+                      color: scheme.onPrimaryContainer,
+                    ),
                   ),
                 ],
               ),

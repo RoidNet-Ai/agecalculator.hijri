@@ -18,12 +18,13 @@ const Map<String, String> stringsFr = {
   'hijri': 'Hégirien',
   'enterIn': 'Saisir en',
   'emptyTitle': 'Trouvez votre âge exact',
-  'emptyBody':
-      'Choisissez une date de naissance dans le calendrier grégorien ou hégirien. Vous obtenez votre âge dans les deux calendriers, vos prochains anniversaires et plus encore.',
-  'birthAfterTarget': 'La date de naissance est postérieure à la date « âge au ».',
+  'emptyBody': 'Choisissez une date de naissance dans le calendrier grégorien ou hégirien. Vous obtenez votre âge dans les deux calendriers, vos prochains anniversaires et plus encore.',
+  'birthAfterTarget':
+      'La date de naissance est postérieure à la date « âge au ».',
   'gregorianAge': 'Grégorien',
   'hijriAge': 'Hégirien',
-  'birthdayToday': 'Joyeux anniversaire ! C\u2019est votre anniversaire aujourd\u2019hui.',
+  'birthdayToday':
+      'Joyeux anniversaire ! C\u2019est votre anniversaire aujourd\u2019hui.',
   'nextBirthdays': 'Prochains anniversaires',
   'inDays': 'Dans {days}',
   'turning': 'Aura {age} ans',
@@ -51,14 +52,11 @@ const Map<String, String> stringsFr = {
   'cancel': 'Annuler',
   'delete': 'Supprimer',
   'saved': 'Ajouté aux anniversaires',
-  'shareAge':
-      '{name} a {age} ({hijriAge} en hégirien). Né(e) le {birth}.\nProchain anniversaire dans {days}.\nCalculé avec {app}',
-  'shareAgeMe':
-      'J\u2019ai {age} ({hijriAge} en hégirien). Né(e) le {birth}.\nCalculé avec {app}',
+  'shareAge': '{name} a {age} ({hijriAge} en hégirien). Né(e) le {birth}.\nProchain anniversaire dans {days}.\nCalculé avec {app}',
+  'shareAgeMe': 'J\u2019ai {age} ({hijriAge} en hégirien). Né(e) le {birth}.\nCalculé avec {app}',
   'peopleTitle': 'Anniversaires',
   'peopleEmptyTitle': 'Aucun anniversaire pour l\u2019instant',
-  'peopleEmptyBody':
-      'Enregistrez les anniversaires de vos proches. Ils sont triés du plus proche au plus lointain.',
+  'peopleEmptyBody': 'Enregistrez les anniversaires de vos proches. Ils sont triés du plus proche au plus lointain.',
   'addPerson': 'Ajouter un anniversaire',
   'editPerson': 'Modifier l\u2019anniversaire',
   'deleteConfirm': 'Supprimer cet anniversaire ?',
@@ -92,8 +90,7 @@ const Map<String, String> stringsFr = {
   'cardCaption': 'Mon âge aujourd\u2019hui',
   'remindersTitle': 'Rappels d\u2019anniversaire',
   'remindersOn': 'Me rappeler la veille et le jour même',
-  'remindersDenied':
-      'Les notifications sont désactivées. Activez-les dans les réglages du système.',
+  'remindersDenied': 'Les notifications sont désactivées. Activez-les dans les réglages du système.',
   'reminderTitle': 'Rappel d\u2019anniversaire',
   'reminderToday': '{name} : anniversaire aujourd\u2019hui',
   'reminderTomorrow': '{name} : anniversaire demain',
@@ -106,8 +103,7 @@ const Map<String, String> stringsFr = {
   'settingsTitle': 'Réglages',
   'sectionCalendar': 'Calendrier',
   'hijriAdjustTitle': 'Ajustement de la date hégirienne',
-  'hijriAdjustSub':
-      'Décalez la date hégirienne de quelques jours pour suivre votre pays (observation de la lune).',
+  'hijriAdjustSub': 'Décalez la date hégirienne de quelques jours pour suivre votre pays (observation de la lune).',
   'adjustNone': 'Aucun ajustement',
   'adjustPlus': '+{n} jour(s)',
   'adjustMinus': '{n} jour(s)',
@@ -140,8 +136,7 @@ const Map<String, String> stringsFr = {
   'contactWhatsapp': 'WhatsApp',
   'website': 'Site web',
   'version': 'Version {version}',
-  'privacyNote':
-      'Tout reste sur votre téléphone. Pas de compte, vos dates ne sont pas suivies.',
+  'privacyNote': 'Tout reste sur votre téléphone. Pas de compte, vos dates ne sont pas suivies.',
   'backupTitle': 'Sauvegarde',
   'backupAction': 'Sauvegarder les anniversaires',
   'backupSub': 'Enregistrez vos anniversaires dans un fichier',
@@ -158,8 +153,7 @@ const Map<String, String> stringsFr = {
   'updateLater': 'Plus tard',
   'updateNow': 'Mettre à jour',
   'removeAds': 'Supprimer les publicités',
-  'removeAdsBody':
-      'Supprimez les publicités pour toujours avec un achat unique. Aucun compte requis.',
+  'removeAdsBody': 'Supprimez les publicités pour toujours avec un achat unique. Aucun compte requis.',
   'removeAdsBuy': 'Supprimer les publicités ({price})',
   'restorePurchases': 'Restaurer les achats',
   'restoreDone': 'Votre achat a été restauré',

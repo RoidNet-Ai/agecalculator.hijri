@@ -18,8 +18,7 @@ const Map<String, String> stringsUr = {
   'hijri': 'ہجری',
   'enterIn': 'اندراج بذریعہ',
   'emptyTitle': 'اپنی درست عمر معلوم کریں',
-  'emptyBody':
-      'عیسوی یا ہجری کیلنڈر میں تاریخ پیدائش منتخب کریں۔ آپ کو دونوں کیلنڈروں میں اپنی عمر، اگلی سالگرہیں اور بہت کچھ ملے گا۔',
+  'emptyBody': 'عیسوی یا ہجری کیلنڈر میں تاریخ پیدائش منتخب کریں۔ آپ کو دونوں کیلنڈروں میں اپنی عمر، اگلی سالگرہیں اور بہت کچھ ملے گا۔',
   'birthAfterTarget': 'تاریخ پیدائش "عمر بتاریخ" سے بعد کی ہے۔',
   'gregorianAge': 'عیسوی',
   'hijriAge': 'ہجری',
@@ -51,14 +50,11 @@ const Map<String, String> stringsUr = {
   'cancel': 'منسوخ',
   'delete': 'حذف کریں',
   'saved': 'سالگرہوں میں محفوظ ہو گئی',
-  'shareAge':
-      '{name} کی عمر {age} ہے (ہجری {hijriAge})۔ تاریخ پیدائش: {birth}۔\nاگلی سالگرہ {days} میں۔\n{app} سے حساب کیا گیا',
-  'shareAgeMe':
-      'میری عمر {age} ہے (ہجری {hijriAge})۔ تاریخ پیدائش: {birth}۔\n{app} سے حساب کیا گیا',
+  'shareAge': '{name} کی عمر {age} ہے (ہجری {hijriAge})۔ تاریخ پیدائش: {birth}۔\nاگلی سالگرہ {days} میں۔\n{app} سے حساب کیا گیا',
+  'shareAgeMe': 'میری عمر {age} ہے (ہجری {hijriAge})۔ تاریخ پیدائش: {birth}۔\n{app} سے حساب کیا گیا',
   'peopleTitle': 'سالگرہیں',
   'peopleEmptyTitle': 'ابھی کوئی سالگرہ نہیں',
-  'peopleEmptyBody':
-      'اہل خانہ اور دوستوں کی سالگرہیں محفوظ کریں۔ جس کی سالگرہ قریب ہو وہ اوپر آتی ہے۔',
+  'peopleEmptyBody': 'اہل خانہ اور دوستوں کی سالگرہیں محفوظ کریں۔ جس کی سالگرہ قریب ہو وہ اوپر آتی ہے۔',
   'addPerson': 'سالگرہ شامل کریں',
   'editPerson': 'سالگرہ میں ترمیم کریں',
   'deleteConfirm': 'یہ سالگرہ حذف کریں؟',
@@ -110,7 +106,8 @@ const Map<String, String> stringsUr = {
   'adjustNone': 'کوئی تصحیح نہیں',
   'adjustPlus': '+{n} دن',
   'adjustMinus': '{n} دن',
-  'calendarNote': 'ہجری تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں (1356 تا 1500 ہجری)۔',
+  'calendarNote':
+      'ہجری تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں (1356 تا 1500 ہجری)۔',
   'sectionGeneral': 'عمومی',
   'language': 'زبان',
   'langSystem': 'سسٹم ڈیفالٹ',
@@ -156,8 +153,7 @@ const Map<String, String> stringsUr = {
   'updateLater': 'بعد میں',
   'updateNow': 'ابھی اپ ڈیٹ کریں',
   'removeAds': 'اشتہارات ہٹائیں',
-  'removeAdsBody':
-      'ایک بار ادائیگی کر کے اشتہارات ہمیشہ کے لیے ہٹا دیں۔ اکاؤنٹ کی ضرورت نہیں۔',
+  'removeAdsBody': 'ایک بار ادائیگی کر کے اشتہارات ہمیشہ کے لیے ہٹا دیں۔ اکاؤنٹ کی ضرورت نہیں۔',
   'removeAdsBuy': 'اشتہارات ہٹائیں ({price})',
   'restorePurchases': 'خریداریاں بحال کریں',
   'restoreDone': 'آپ کی خریداری بحال ہو گئی',

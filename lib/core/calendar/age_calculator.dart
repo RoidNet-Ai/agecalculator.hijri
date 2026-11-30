@@ -112,8 +112,11 @@ class AgeReport {
   }
 
   /// Returns null when [birth] is after [target].
-  static AgeReport? compute(DateTime birthDate, DateTime targetDate,
-      {int hijriAdjust = 0}) {
+  static AgeReport? compute(
+    DateTime birthDate,
+    DateTime targetDate, {
+    int hijriAdjust = 0,
+  }) {
     final b = dateOnly(birthDate);
     final t = dateOnly(targetDate);
     if (b.isAfter(t)) return null;
@@ -140,8 +143,8 @@ class AgeReport {
 
   static NextBirthday _nextGregorian(DateTime b, DateTime t) {
     var year = t.year;
-    DateTime candidate() => _addYears(DateTime.utc(b.year, b.month, b.day),
-        year - b.year);
+    DateTime candidate() =>
+        _addYears(DateTime.utc(b.year, b.month, b.day), year - b.year);
     var next = candidate();
     if (next.isBefore(t) || (next == t && t == b)) {
       year += 1;

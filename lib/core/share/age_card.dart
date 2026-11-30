@@ -16,15 +16,19 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
   final dir = s.isRtl ? TextDirection.rtl : TextDirection.ltr;
 
   final bg = Paint()
-    ..shader = ui.Gradient.linear(
-      Offset.zero,
-      const Offset(size, size),
-      const [Color(0xFF0F766E), Color(0xFF063B38)],
-    );
+    ..shader = ui.Gradient.linear(Offset.zero, const Offset(size, size), const [
+      Color(0xFF0F766E),
+      Color(0xFF063B38),
+    ]);
   canvas.drawRect(const Rect.fromLTWH(0, 0, size, size), bg);
 
-  void text(String value, double y, double fontSize, Color color,
-      {FontWeight weight = FontWeight.w700}) {
+  void text(
+    String value,
+    double y,
+    double fontSize,
+    Color color, {
+    FontWeight weight = FontWeight.w700,
+  }) {
     final tp = TextPainter(
       text: TextSpan(
         text: value,
@@ -45,23 +49,34 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
   const white = Color(0xFFFFFFFF);
   const gold = Color(0xFFFFCD50);
   text(s.t('cardCaption'), 110, 54, const Color(0xFFD7F3EE));
-  text(s.count('year', report.gregorian.years), 200, 150, white,
-      weight: FontWeight.w800);
-  text(s.ageText(0, report.gregorian.months, report.gregorian.days), 400, 58,
-      white);
+  text(
+    s.count('year', report.gregorian.years),
+    200,
+    150,
+    white,
+    weight: FontWeight.w800,
+  );
+  text(
+    s.ageText(0, report.gregorian.months, report.gregorian.days),
+    400,
+    58,
+    white,
+  );
   canvas.drawRRect(
     RRect.fromRectAndRadius(
-        const Rect.fromLTWH(120, 540, 840, 230), const Radius.circular(40)),
+      const Rect.fromLTWH(120, 540, 840, 230),
+      const Radius.circular(40),
+    ),
     Paint()..color = const Color(0x33FFFFFF),
   );
   text(s.t('hijriAge'), 570, 46, const Color(0xFFD7F3EE));
   text(
-      s.ageText(
-          report.hijri.years, report.hijri.months, report.hijri.days),
-      640,
-      56,
-      gold,
-      weight: FontWeight.w800);
+    s.ageText(report.hijri.years, report.hijri.months, report.hijri.days),
+    640,
+    56,
+    gold,
+    weight: FontWeight.w800,
+  );
   text(s.t('appName'), 900, 48, white);
 
   final image = await recorder.endRecording().toImage(1080, 1080);
@@ -69,13 +84,19 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
   return data!.buffer.asUint8List();
 }
 
-Future<void> shareAgeCard(Strings s, AgeReport report, String message,
-    {Rect? origin}) async {
+Future<void> shareAgeCard(
+  Strings s,
+  AgeReport report,
+  String message, {
+  Rect? origin,
+}) async {
   final bytes = await renderAgeCard(s, report);
-  await SharePlus.instance.share(ShareParams(
-    files: [XFile.fromData(bytes, mimeType: 'image/png', name: 'age.png')],
-    fileNameOverrides: const ['age.png'],
-    text: message,
-    sharePositionOrigin: origin,
-  ));
+  await SharePlus.instance.share(
+    ShareParams(
+      files: [XFile.fromData(bytes, mimeType: 'image/png', name: 'age.png')],
+      fileNameOverrides: const ['age.png'],
+      text: message,
+      sharePositionOrigin: origin,
+    ),
+  );
 }

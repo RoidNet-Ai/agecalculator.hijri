@@ -17,16 +17,18 @@ void main() {
     }
   });
 
-  test('Ramadan 1448 begins in early 2027 and Eid follows about 30 days later',
-      () {
-    final list = upcomingEvents(DateTime.utc(2026, 11, 27));
-    final ramadan = list.firstWhere((e) => e.event == IslamicEvent.ramadan);
-    final eid = list.firstWhere((e) => e.event == IslamicEvent.eidFitr);
-    expect(ramadan.date.year, 2027);
-    expect(ramadan.date.month, 2);
-    final gap = daysBetween(ramadan.date, eid.date);
-    expect(gap == 29 || gap == 30, isTrue);
-  });
+  test(
+    'Ramadan 1448 begins in early 2027 and Eid follows about 30 days later',
+    () {
+      final list = upcomingEvents(DateTime.utc(2026, 11, 27));
+      final ramadan = list.firstWhere((e) => e.event == IslamicEvent.ramadan);
+      final eid = list.firstWhere((e) => e.event == IslamicEvent.eidFitr);
+      expect(ramadan.date.year, 2027);
+      expect(ramadan.date.month, 2);
+      final gap = daysBetween(ramadan.date, eid.date);
+      expect(gap == 29 || gap == 30, isTrue);
+    },
+  );
 
   test('an event today counts as zero days', () {
     final first = upcomingEvents(DateTime.utc(2026, 11, 27)).first;
@@ -36,7 +38,10 @@ void main() {
 
   test('date difference is calendar aware', () {
     final p = diffParts(
-        const Ymd(2000, 1, 31), const Ymd(2000, 3, 1), gregorianMonthLength);
+      const Ymd(2000, 1, 31),
+      const Ymd(2000, 3, 1),
+      gregorianMonthLength,
+    );
     expect(p.years, 0);
     expect(p.months, 0);
     expect(p.days, 30);

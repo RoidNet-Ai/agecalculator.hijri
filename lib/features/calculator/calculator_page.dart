@@ -1,4 +1,3 @@
-import '../../core/firebase/firebase_boot.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,7 +41,6 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     setState(() => _birth = picked);
     ref.read(appProvider.notifier).rememberBirth(picked, _hijri);
     // Soft "Remove ads" offer once, after the 3rd calculation.
-    FirebaseBoot.log('age_calculated');
     if (await PurchaseService.instance.countCalculation() && mounted) {
       await showPaywall(context);
     }
@@ -69,12 +67,14 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     );
     if (name == null || !mounted) return;
     final ctrl = ref.read(appProvider.notifier);
-    ctrl.savePerson(Person(
-      id: ctrl.newId(),
-      name: name,
-      birth: report.birth,
-      hijriInput: _hijri,
-    ));
+    ctrl.savePerson(
+      Person(
+        id: ctrl.newId(),
+        name: name,
+        birth: report.birth,
+        hijriInput: _hijri,
+      ),
+    );
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(context.tr('saved'))));
   }
@@ -83,15 +83,25 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     final s = context.s;
     final text = s.t('shareAgeMe', {
       'age': s.ageText(
-          report.gregorian.years, report.gregorian.months, report.gregorian.days),
+        report.gregorian.years,
+        report.gregorian.months,
+        report.gregorian.days,
+      ),
       'hijriAge': s.ageText(
-          report.hijri.years, report.hijri.months, report.hijri.days),
+        report.hijri.years,
+        report.hijri.months,
+        report.hijri.days,
+      ),
       'birth': s.gregorianDate(report.birth),
       'app': s.t('appShort'),
     });
     final box = context.findRenderObject() as RenderBox?;
-    shareAgeCard(s, report, '$text\n${AppConfig.playStoreUrl}',
-        origin: box == null ? null : box.localToGlobal(Offset.zero) & box.size);
+    shareAgeCard(
+      s,
+      report,
+      '$text\n${AppConfig.playStoreUrl}',
+      origin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+    );
   }
 
   @override
@@ -115,60 +125,76 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
             Row(
               children: [
                 Expanded(
-                  child: Text(s.t('enterIn'),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
+                  child: Text(
+                    s.t('enterIn'),
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
                 CalendarToggle(
                   hijri: _hijri,
                   onChanged: (v) {
                     setState(() => _hijri = v);
                     if (_birth != null) {
-                      ref
-                          .read(appProvider.notifier)
-                          .rememberBirth(_birth!, v);
+                      ref.read(appProvider.notifier).rememberBirth(_birth!, v);
                     }
                   },
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            Builder(builder: (context) {
-              final texts = birth == null
-                  ? null
-                  : dateBothWays(s, birth, hijriFirst: _hijri, adjust: adjust);
-              return DateField(
-                label: s.t('dateOfBirth'),
-                primary: texts?.$1 ?? s.t('chooseBirth'),
-                secondary: texts?.$2,
-                icon: Icons.cake_outlined,
-                onTap: _pickBirth,
-              );
-            }),
-            const SizedBox(height: 10),
-            Builder(builder: (context) {
-              final texts =
-                  dateBothWays(s, target, hijriFirst: _hijri, adjust: adjust);
-              return DateField(
-                label: s.t('ageOn'),
-                primary: texts.$1,
-                secondary: texts.$2,
-                onTap: _pickTarget,
-                trailing: _target == null
+            Builder(
+              builder: (context) {
+                final texts = birth == null
                     ? null
-                    : TextButton(
-                        onPressed: () => setState(() => _target = null),
-                        child: Text(s.t('today')),
-                      ),
-              );
-            }),
+                    : dateBothWays(
+                        s,
+                        birth,
+                        hijriFirst: _hijri,
+                        adjust: adjust,
+                      );
+                return DateField(
+                  label: s.t('dateOfBirth'),
+                  primary: texts?.$1 ?? s.t('chooseBirth'),
+                  secondary: texts?.$2,
+                  icon: Icons.cake_outlined,
+                  onTap: _pickBirth,
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+            Builder(
+              builder: (context) {
+                final texts = dateBothWays(
+                  s,
+                  target,
+                  hijriFirst: _hijri,
+                  adjust: adjust,
+                );
+                return DateField(
+                  label: s.t('ageOn'),
+                  primary: texts.$1,
+                  secondary: texts.$2,
+                  onTap: _pickTarget,
+                  trailing: _target == null
+                      ? null
+                      : TextButton(
+                          onPressed: () => setState(() => _target = null),
+                          child: Text(s.t('today')),
+                        ),
+                );
+              },
+            ),
             const SizedBox(height: 16),
             if (birth == null)
-              _EmptyState(
-                  title: s.t('emptyTitle'), body: s.t('emptyBody'))
+              _EmptyState(title: s.t('emptyTitle'), body: s.t('emptyBody'))
             else if (report == null)
               _EmptyState(
-                  title: s.t('birthAfterTarget'), body: '', warning: true)
+                title: s.t('birthAfterTarget'),
+                body: '',
+                warning: true,
+              )
             else ...[
               ResultView(report: report),
               const SizedBox(height: 16),
@@ -200,7 +226,11 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.title, required this.body, this.warning = false});
+  const _EmptyState({
+    required this.title,
+    required this.body,
+    this.warning = false,
+  });
   final String title;
   final String body;
   final bool warning;
@@ -213,19 +243,28 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 12),
       child: Column(
         children: [
-          Icon(warning ? Icons.error_outline_rounded : Icons.cake_rounded,
-              size: 64, color: warning ? scheme.error : scheme.primary),
+          Icon(
+            warning ? Icons.error_outline_rounded : Icons.cake_rounded,
+            size: 64,
+            color: warning ? scheme.error : scheme.primary,
+          ),
           const SizedBox(height: 16),
-          Text(title,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800)),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           if (body.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(body,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: scheme.onSurfaceVariant)),
+            Text(
+              body,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ],
       ),
@@ -266,8 +305,9 @@ class _NameDialogState extends State<_NameDialog> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(s.t('cancel'))),
+          onPressed: () => Navigator.pop(context),
+          child: Text(s.t('cancel')),
+        ),
         TextButton(
           onPressed: () {
             final name = _controller.text.trim();

@@ -43,8 +43,9 @@ class _PaywallState extends State<_Paywall> {
     final ok = await PurchaseService.instance.restore();
     if (!mounted) return;
     setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.tr(ok ? 'restoreDone' : 'restoreNone'))));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.tr(ok ? 'restoreDone' : 'restoreNone'))),
+    );
     if (ok) Navigator.pop(context);
   }
 
@@ -59,17 +60,25 @@ class _PaywallState extends State<_Paywall> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(Icons.workspace_premium_rounded,
-                size: 44, color: theme.colorScheme.primary),
+            Icon(
+              Icons.workspace_premium_rounded,
+              size: 44,
+              color: theme.colorScheme.primary,
+            ),
             const SizedBox(height: 12),
-            Text(context.tr('removeAds'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+              context.tr('removeAds'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
             const SizedBox(height: 8),
-            Text(context.tr('removeAdsBody'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge),
+            Text(
+              context.tr('removeAdsBody'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge,
+            ),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: _busy || p == null ? null : _buy,
@@ -79,11 +88,15 @@ class _PaywallState extends State<_Paywall> {
                     ? const SizedBox(
                         height: 20,
                         width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2))
-                    : Text(p == null
-                        ? context.tr('storeUnavailable')
-                        : context.tr('removeAdsBuy',
-                            {'price': p.storeProduct.priceString})),
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(
+                        p == null
+                            ? context.tr('storeUnavailable')
+                            : context.tr('removeAdsBuy', {
+                                'price': p.storeProduct.priceString,
+                              }),
+                      ),
               ),
             ),
             TextButton(

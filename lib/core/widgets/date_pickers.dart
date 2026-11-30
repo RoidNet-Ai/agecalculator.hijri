@@ -63,10 +63,14 @@ class _HijriPickerSheetState extends State<_HijriPickerSheet> {
   late int _m = widget.initial.m;
   late int _d = widget.initial.d;
 
-  late final int _minYear =
-      HijriCal.fromGregorian(widget.first, adjust: widget.adjust).y;
-  late final int _maxYear =
-      HijriCal.fromGregorian(widget.last, adjust: widget.adjust).y;
+  late final int _minYear = HijriCal.fromGregorian(
+    widget.first,
+    adjust: widget.adjust,
+  ).y;
+  late final int _maxYear = HijriCal.fromGregorian(
+    widget.last,
+    adjust: widget.adjust,
+  ).y;
 
   int get _maxDay => HijriCal.monthLength(_y, _m);
 
@@ -79,18 +83,28 @@ class _HijriPickerSheetState extends State<_HijriPickerSheet> {
     DropdownMenuItem<int> item(int v, String label) =>
         DropdownMenuItem(value: v, child: Text(label));
 
-    final preview = HijriCal.toGregorian(Ymd(_y, _m, _d), adjust: widget.adjust);
+    final preview = HijriCal.toGregorian(
+      Ymd(_y, _m, _d),
+      adjust: widget.adjust,
+    );
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
+        20,
+        0,
+        20,
+        MediaQuery.of(context).viewInsets.bottom + 20,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(s.t('hijri'),
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            s.t('hijri'),
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -99,9 +113,7 @@ class _HijriPickerSheetState extends State<_HijriPickerSheet> {
                 child: DropdownButtonFormField<int>(
                   initialValue: _d,
                   decoration: InputDecoration(labelText: s.t('day')),
-                  items: [
-                    for (var i = 1; i <= _maxDay; i++) item(i, '$i'),
-                  ],
+                  items: [for (var i = 1; i <= _maxDay; i++) item(i, '$i')],
                   onChanged: (v) => setState(() => _d = v ?? _d),
                 ),
               ),
@@ -136,16 +148,17 @@ class _HijriPickerSheetState extends State<_HijriPickerSheet> {
           Text(
             s.fullGregorian(preview),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: () {
               if (preview.isBefore(dateOnly(widget.first)) ||
                   preview.isAfter(dateOnly(widget.last))) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(s.t('invalidDate'))));
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(s.t('invalidDate'))));
                 return;
               }
               Navigator.pop(context, preview);

@@ -18,8 +18,7 @@ const Map<String, String> stringsId = {
   'hijri': 'Hijriah',
   'enterIn': 'Masukkan dalam',
   'emptyTitle': 'Cari tahu umur Anda dengan tepat',
-  'emptyBody':
-      'Pilih tanggal lahir dalam kalender Masehi atau Hijriah. Anda akan melihat umur di dua kalender, ulang tahun berikutnya, dan lainnya.',
+  'emptyBody': 'Pilih tanggal lahir dalam kalender Masehi atau Hijriah. Anda akan melihat umur di dua kalender, ulang tahun berikutnya, dan lainnya.',
   'birthAfterTarget': 'Tanggal lahir lebih baru dari tanggal "umur pada".',
   'gregorianAge': 'Masehi',
   'hijriAge': 'Hijriah',
@@ -51,14 +50,11 @@ const Map<String, String> stringsId = {
   'cancel': 'Batal',
   'delete': 'Hapus',
   'saved': 'Disimpan ke Ulang tahun',
-  'shareAge':
-      '{name} berumur {age} ({hijriAge} dalam Hijriah). Lahir {birth}.\nUlang tahun berikutnya dalam {days}.\nDihitung dengan {app}',
-  'shareAgeMe':
-      'Umur saya {age} ({hijriAge} dalam Hijriah). Lahir {birth}.\nDihitung dengan {app}',
+  'shareAge': '{name} berumur {age} ({hijriAge} dalam Hijriah). Lahir {birth}.\nUlang tahun berikutnya dalam {days}.\nDihitung dengan {app}',
+  'shareAgeMe': 'Umur saya {age} ({hijriAge} dalam Hijriah). Lahir {birth}.\nDihitung dengan {app}',
   'peopleTitle': 'Ulang tahun',
   'peopleEmptyTitle': 'Belum ada ulang tahun',
-  'peopleEmptyBody':
-      'Simpan ulang tahun keluarga dan teman. Daftar diurutkan dari yang paling dekat.',
+  'peopleEmptyBody': 'Simpan ulang tahun keluarga dan teman. Daftar diurutkan dari yang paling dekat.',
   'addPerson': 'Tambah ulang tahun',
   'editPerson': 'Ubah ulang tahun',
   'deleteConfirm': 'Hapus ulang tahun ini?',
@@ -92,8 +88,7 @@ const Map<String, String> stringsId = {
   'cardCaption': 'Umur saya hari ini',
   'remindersTitle': 'Pengingat ulang tahun',
   'remindersOn': 'Ingatkan sehari sebelumnya dan pada harinya',
-  'remindersDenied':
-      'Notifikasi mati. Aktifkan di pengaturan sistem.',
+  'remindersDenied': 'Notifikasi mati. Aktifkan di pengaturan sistem.',
   'reminderTitle': 'Pengingat ulang tahun',
   'reminderToday': '{name}: ulang tahun hari ini',
   'reminderTomorrow': '{name}: ulang tahun besok',
@@ -106,8 +101,7 @@ const Map<String, String> stringsId = {
   'settingsTitle': 'Pengaturan',
   'sectionCalendar': 'Kalender',
   'hijriAdjustTitle': 'Penyesuaian tanggal Hijriah',
-  'hijriAdjustSub':
-      'Geser tanggal Hijriah per hari agar sesuai dengan negara Anda (rukyat hilal).',
+  'hijriAdjustSub': 'Geser tanggal Hijriah per hari agar sesuai dengan negara Anda (rukyat hilal).',
   'adjustNone': 'Tanpa penyesuaian',
   'adjustPlus': '+{n} hari',
   'adjustMinus': '{n} hari',
@@ -140,8 +134,7 @@ const Map<String, String> stringsId = {
   'contactWhatsapp': 'WhatsApp',
   'website': 'Situs web',
   'version': 'Versi {version}',
-  'privacyNote':
-      'Semua data tetap di ponsel Anda. Tanpa akun, tanggal Anda tidak dilacak.',
+  'privacyNote': 'Semua data tetap di ponsel Anda. Tanpa akun, tanggal Anda tidak dilacak.',
   'backupTitle': 'Cadangan',
   'backupAction': 'Cadangkan ulang tahun',
   'backupSub': 'Simpan daftar ulang tahun sebagai file',
@@ -158,8 +151,7 @@ const Map<String, String> stringsId = {
   'updateLater': 'Nanti',
   'updateNow': 'Perbarui sekarang',
   'removeAds': 'Hapus iklan',
-  'removeAdsBody':
-      'Hapus iklan selamanya dengan sekali bayar. Tanpa akun.',
+  'removeAdsBody': 'Hapus iklan selamanya dengan sekali bayar. Tanpa akun.',
   'removeAdsBuy': 'Hapus iklan ({price})',
   'restorePurchases': 'Pulihkan pembelian',
   'restoreDone': 'Pembelian Anda dipulihkan',

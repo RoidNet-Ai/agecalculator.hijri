@@ -55,9 +55,12 @@ class _DifferenceCardState extends ConsumerState<DifferenceCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.t('differenceTitle'),
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              s.t('differenceTitle'),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 12),
             DateField(
               label: s.t('fromDate'),
@@ -83,14 +86,20 @@ class _DifferenceCardState extends ConsumerState<DifferenceCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.ageText(parts.years, parts.months, parts.days),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                          color: scheme.onPrimaryContainer,
-                          fontWeight: FontWeight.w800)),
+                  Text(
+                    s.ageText(parts.years, parts.months, parts.days),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(s.t('totalDaysApart', {'days': s.count('day', total)}),
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: scheme.onPrimaryContainer)),
+                  Text(
+                    s.t('totalDaysApart', {'days': s.count('day', total)}),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                    ),
+                  ),
                 ],
               ),
             ),

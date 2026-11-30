@@ -30,13 +30,17 @@ class _PeoplePageState extends ConsumerState<PeoplePage> {
       final r = AgeReport.compute(p.birth, today, hijriAdjust: app.hijriAdjust);
       if (r != null) entries.add((person: p, report: r));
     }
-    entries.sort((a, b) => switch (_sort) {
-          _Sort.next => a.report.nextGregorian.daysUntil
-              .compareTo(b.report.nextGregorian.daysUntil),
-          _Sort.name =>
-            a.person.name.toLowerCase().compareTo(b.person.name.toLowerCase()),
-          _Sort.age => a.person.birth.compareTo(b.person.birth),
-        });
+    entries.sort(
+      (a, b) => switch (_sort) {
+        _Sort.next => a.report.nextGregorian.daysUntil.compareTo(
+          b.report.nextGregorian.daysUntil,
+        ),
+        _Sort.name => a.person.name.toLowerCase().compareTo(
+          b.person.name.toLowerCase(),
+        ),
+        _Sort.age => a.person.birth.compareTo(b.person.birth),
+      },
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -70,22 +74,25 @@ class _PeoplePageState extends ConsumerState<PeoplePage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.cake_outlined,
-                          size: 64,
-                          color: Theme.of(context).colorScheme.primary),
+                      Icon(
+                        Icons.cake_outlined,
+                        size: 64,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                       const SizedBox(height: 16),
-                      Text(s.t('peopleEmptyTitle'),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(fontWeight: FontWeight.w800)),
+                      Text(
+                        s.t('peopleEmptyTitle'),
+                        style: Theme.of(context).textTheme.titleLarge
+                            ?.copyWith(fontWeight: FontWeight.w800),
+                      ),
                       const SizedBox(height: 8),
-                      Text(s.t('peopleEmptyBody'),
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant)),
+                      Text(
+                        s.t('peopleEmptyBody'),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -133,21 +140,30 @@ class _PersonTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(person.name,
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700)),
                     Text(
-                      s.ageText(report.gregorian.years, report.gregorian.months,
-                          report.gregorian.days),
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: scheme.onSurfaceVariant),
+                      person.name,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      s.ageText(
+                        report.gregorian.years,
+                        report.gregorian.months,
+                        report.gregorian.days,
+                      ),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: next.isToday
                       ? scheme.tertiaryContainer
@@ -158,8 +174,9 @@ class _PersonTile extends StatelessWidget {
                   next.isToday
                       ? s.t('birthdayIsToday')
                       : s.count('day', next.daysUntil),
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

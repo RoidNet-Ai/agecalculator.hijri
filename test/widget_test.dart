@@ -13,14 +13,19 @@ import 'seed.dart';
 Widget host(Widget page, {required bool arabic, AppState? state}) {
   return ProviderScope(
     overrides: [
-      initialStateProvider
-          .overrideWithValue(state ?? seedState(lang: arabic ? 'ar' : 'en')),
+      initialStateProvider.overrideWithValue(
+        state ?? seedState(lang: arabic ? 'ar' : 'en'),
+      ),
     ],
     child: MaterialApp(
       locale: Locale(arabic ? 'ar' : 'en'),
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: appTheme(Brightness.light, const Color(0xFF0F766E), arabic: arabic),
+      theme: appTheme(
+        Brightness.light,
+        const Color(0xFF0F766E),
+        arabic: arabic,
+      ),
       home: page,
     ),
   );
@@ -33,33 +38,42 @@ void main() {
     t.view.physicalSize = const Size(1080, 2280);
     t.view.devicePixelRatio = 2.0;
     addTearDown(t.view.reset);
-    await t.pumpWidget(host(const CalculatorPage(),
-        arabic: false, state: const AppState()));
+    await t.pumpWidget(
+      host(const CalculatorPage(), arabic: false, state: const AppState()),
+    );
     expect(find.text('Find your exact age'), findsOneWidget);
     expect(find.text('Choose date of birth'), findsOneWidget);
   });
 
-  testWidgets('calculator shows both calendars once a birth date exists',
-      (t) async {
+  testWidgets('calculator shows both calendars once a birth date exists', (
+    t,
+  ) async {
     t.view.physicalSize = const Size(1080, 2280);
     t.view.devicePixelRatio = 2.0;
     addTearDown(t.view.reset);
     await t.pumpWidget(host(const CalculatorPage(), arabic: false));
     expect(find.text('Gregorian'), findsWidgets);
     expect(find.text('Hijri'), findsWidgets);
-    await t.scrollUntilVisible(find.text('Save birthday'), 400,
-        scrollable: find.byType(Scrollable).first);
+    await t.scrollUntilVisible(
+      find.text('Save birthday'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Save birthday'), findsOneWidget);
   });
 
-  testWidgets('Arabic calculator renders without Latin placeholders',
-      (t) async {
+  testWidgets('Arabic calculator renders without Latin placeholders', (
+    t,
+  ) async {
     t.view.physicalSize = const Size(1080, 2280);
     t.view.devicePixelRatio = 2.0;
     addTearDown(t.view.reset);
     await t.pumpWidget(host(const CalculatorPage(), arabic: true));
-    await t.scrollUntilVisible(find.text('احفظ عيد الميلاد'), 400,
-        scrollable: find.byType(Scrollable).first);
+    await t.scrollUntilVisible(
+      find.text('احفظ عيد الميلاد'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('احفظ عيد الميلاد'), findsOneWidget);
   });
 
@@ -86,8 +100,9 @@ void main() {
     t.view.physicalSize = const Size(1080, 2280);
     t.view.devicePixelRatio = 2.0;
     addTearDown(t.view.reset);
-    await t.pumpWidget(host(const SettingsPage(),
-        arabic: false, state: const AppState()));
+    await t.pumpWidget(
+      host(const SettingsPage(), arabic: false, state: const AppState()),
+    );
 
     Future<void> tryRestore(String pasted) async {
       await t.tap(find.text('Restore birthdays'));
@@ -98,8 +113,7 @@ void main() {
     }
 
     // A syntactically valid backup with zero people is rejected, not "0 restored".
-    await tryRestore(
-        '{"app":"age_calculator_hijri","schema":1,"people":[]}');
+    await tryRestore('{"app":"age_calculator_hijri","schema":1,"people":[]}');
     expect(find.text('This is not a valid backup'), findsOneWidget);
 
     // Garbage text is rejected the same way.

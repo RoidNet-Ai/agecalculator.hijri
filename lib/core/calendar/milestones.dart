@@ -1,4 +1,3 @@
-
 enum MilestoneUnit { days, weeks, hours, seconds }
 
 /// A round number of days, weeks, hours or seconds lived.
@@ -21,7 +20,7 @@ const _targets = <MilestoneUnit, List<int>>{
     1000000000,
     1500000000,
     2000000000,
-    3000000000
+    3000000000,
   ],
 };
 
@@ -38,7 +37,9 @@ List<Milestone> milestonesFor(DateTime birth) {
         MilestoneUnit.hours => b.add(Duration(hours: n)),
         MilestoneUnit.seconds => b.add(Duration(seconds: n)),
       };
-      out.add(Milestone(unit, n, DateTime.utc(date.year, date.month, date.day)));
+      out.add(
+        Milestone(unit, n, DateTime.utc(date.year, date.month, date.day)),
+      );
     }
   });
   out.sort((a, c) => a.date.compareTo(c.date));
@@ -48,8 +49,11 @@ List<Milestone> milestonesFor(DateTime birth) {
 
 /// The [past] most recent and [upcoming] next milestones around [today].
 ({List<Milestone> past, List<Milestone> upcoming}) milestonesAround(
-    DateTime birth, DateTime today,
-    {int past = 2, int upcoming = 4}) {
+  DateTime birth,
+  DateTime today, {
+  int past = 2,
+  int upcoming = 4,
+}) {
   final all = milestonesFor(birth);
   final t = DateTime.utc(today.year, today.month, today.day);
   final done = all.where((m) => m.date.isBefore(t)).toList();
@@ -59,4 +63,3 @@ List<Milestone> milestonesFor(DateTime birth) {
     upcoming: next.take(upcoming).toList(),
   );
 }
-

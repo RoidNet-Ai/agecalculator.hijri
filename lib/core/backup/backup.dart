@@ -6,10 +6,10 @@ import '../state/app_store.dart';
 /// Settings are not part of it, so restoring never changes language or theme.
 String exportBackup(AppState state) => const JsonEncoder.withIndent('  ')
     .convert({
-  'app': 'age_calculator_hijri',
-  'schema': 1,
-  'people': state.people.map((p) => p.toJson()).toList(),
-});
+      'app': 'age_calculator_hijri',
+      'schema': 1,
+      'people': state.people.map((p) => p.toJson()).toList(),
+    });
 
 /// Parses backup text. Throws [FormatException] when it is not a backup.
 List<Person> parseBackup(String raw) {

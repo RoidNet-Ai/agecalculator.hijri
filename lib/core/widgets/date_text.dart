@@ -9,8 +9,12 @@ String dateIn(Strings s, DateTime g, {required bool hijri, int adjust = 0}) {
 }
 
 /// Shows the date in the input calendar first, then in the other one.
-(String, String) dateBothWays(Strings s, DateTime g,
-    {required bool hijriFirst, int adjust = 0}) {
+(String, String) dateBothWays(
+  Strings s,
+  DateTime g, {
+  required bool hijriFirst,
+  int adjust = 0,
+}) {
   return (
     dateIn(s, g, hijri: hijriFirst, adjust: adjust),
     dateIn(s, g, hijri: !hijriFirst, adjust: adjust),

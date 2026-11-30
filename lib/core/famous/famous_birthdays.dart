@@ -33,7 +33,10 @@ Map<String, List<Famous>> parseFamous(String raw) {
 }
 
 Future<List<Famous>> famousOn(int month, int day) async {
-  _cache ??= parseFamous(await rootBundle.loadString('assets/famous_birthdays.json'));
-  final key = '${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
+  _cache ??= parseFamous(
+    await rootBundle.loadString('assets/famous_birthdays.json'),
+  );
+  final key =
+      '${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
   return _cache![key] ?? const [];
 }

@@ -43,20 +43,26 @@ class ResultView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(s.t('gregorianAge'),
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: scheme.onPrimary)),
+              Text(
+                s.t('gregorianAge'),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.onPrimary,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(
                 s.count('year', g.years),
                 style: theme.textTheme.displaySmall?.copyWith(
-                    color: scheme.onPrimary, fontWeight: FontWeight.w800),
+                  color: scheme.onPrimary,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               if (g.months > 0 || g.days > 0)
                 Text(
                   s.ageText(0, g.months, g.days),
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(color: scheme.onPrimary),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: scheme.onPrimary,
+                  ),
                 ),
               const SizedBox(height: 16),
               Container(
@@ -69,14 +75,19 @@ class ResultView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.t('hijriAge'),
-                        style: theme.textTheme.labelLarge?.copyWith(
-                            color: scheme.onPrimary)),
+                    Text(
+                      s.t('hijriAge'),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.onPrimary,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       s.ageText(h.years, h.months, h.days),
                       style: theme.textTheme.titleMedium?.copyWith(
-                          color: scheme.onPrimary, fontWeight: FontWeight.w700),
+                        color: scheme.onPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -101,9 +112,12 @@ class ResultView extends StatelessWidget {
                 dateText: s.fullGregorian(report.nextHijri.date),
               ),
               const SizedBox(height: 16),
-              Text(s.t('yearProgress'),
-                  style: theme.textTheme.labelMedium
-                      ?.copyWith(color: scheme.onSurfaceVariant)),
+              Text(
+                s.t('yearProgress'),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
               const SizedBox(height: 6),
               LinearProgressIndicator(
                 value: report.yearProgress,
@@ -116,27 +130,31 @@ class ResultView extends StatelessWidget {
         const SizedBox(height: 16),
         _Section(
           title: s.t('totalLived'),
-          child: Column(children: [
-            if (report.target == todayDate())
-              _LiveSeconds(birth: report.birth, label: s.t('secondsLived')),
-            GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 2.2,
+          child: Column(
             children: [
-              _Stat(s.t('months'), s.group(report.totalMonthsGregorian)),
-              _Stat(s.t('weeks'), s.group(report.totalWeeks)),
-              _Stat(s.t('days'), s.group(report.totalDays)),
-              _Stat(s.t('hours'), s.group(report.totalHours)),
-              _Stat(s.t('minutes'), s.group(report.totalMinutes)),
-              _Stat('${s.t('months')} (${s.t('hijri')})',
-                  s.group(report.totalMonthsHijri)),
+              if (report.target == todayDate())
+                _LiveSeconds(birth: report.birth, label: s.t('secondsLived')),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 2.2,
+                children: [
+                  _Stat(s.t('months'), s.group(report.totalMonthsGregorian)),
+                  _Stat(s.t('weeks'), s.group(report.totalWeeks)),
+                  _Stat(s.t('days'), s.group(report.totalDays)),
+                  _Stat(s.t('hours'), s.group(report.totalHours)),
+                  _Stat(s.t('minutes'), s.group(report.totalMinutes)),
+                  _Stat(
+                    '${s.t('months')} (${s.t('hijri')})',
+                    s.group(report.totalMonthsHijri),
+                  ),
+                ],
+              ),
             ],
           ),
-          ]),
         ),
         const SizedBox(height: 16),
         _Section(
@@ -146,9 +164,13 @@ class ResultView extends StatelessWidget {
               _Fact(s.t('bornOn'), s.weekday(report.birthWeekday)),
               _Fact(s.t('gregorian'), s.gregorianDate(report.birth)),
               _Fact(
-                  s.t('hijriDate'),
-                  s.hijriDate(report.birthHijri.y, report.birthHijri.m,
-                      report.birthHijri.d)),
+                s.t('hijriDate'),
+                s.hijriDate(
+                  report.birthHijri.y,
+                  report.birthHijri.m,
+                  report.birthHijri.d,
+                ),
+              ),
               _Fact(s.t('zodiacSign'), s.zodiac(report.zodiacIndex)),
             ],
           ),
@@ -162,11 +184,15 @@ class ResultView extends StatelessWidget {
                 _Fact(
                   '${s.group(m.amount)} ${s.t(_unitKey(m.unit))}',
                   m.date.isBefore(report.target)
-                      ? s.t('tenThousandPassed',
-                          {'date': s.gregorianDate(m.date)})
+                      ? s.t('tenThousandPassed', {
+                          'date': s.gregorianDate(m.date),
+                        })
                       : s.t('tenThousandSoon', {
                           'date': s.gregorianDate(m.date),
-                          'days': s.count('day', daysBetween(report.target, m.date)),
+                          'days': s.count(
+                            'day',
+                            daysBetween(report.target, m.date),
+                          ),
                         }),
                 ),
             ],
@@ -182,11 +208,12 @@ class ResultView extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final f in list)
-                    _Fact('${f.year}', f.name(s.code)),
+                  for (final f in list) _Fact('${f.year}', f.name(s.code)),
                   const SizedBox(height: 6),
-                  Text(s.t('famousSource'),
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    s.t('famousSource'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ],
               );
             },
@@ -197,11 +224,11 @@ class ResultView extends StatelessWidget {
   }
 
   static String _unitKey(MilestoneUnit u) => switch (u) {
-        MilestoneUnit.days => 'days',
-        MilestoneUnit.weeks => 'weeks',
-        MilestoneUnit.hours => 'hours',
-        MilestoneUnit.seconds => 'seconds',
-      };
+    MilestoneUnit.days => 'days',
+    MilestoneUnit.weeks => 'weeks',
+    MilestoneUnit.hours => 'hours',
+    MilestoneUnit.seconds => 'seconds',
+  };
 }
 
 class _Banner extends StatelessWidget {
@@ -222,10 +249,13 @@ class _Banner extends StatelessWidget {
           Icon(Icons.cake_rounded, color: scheme.onTertiaryContainer),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(text,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: scheme.onTertiaryContainer,
-                    fontWeight: FontWeight.w700)),
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: scheme.onTertiaryContainer,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),
@@ -247,9 +277,12 @@ class _Section extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 12),
             child,
           ],
@@ -282,15 +315,21 @@ class _NextRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label,
-                  style: theme.textTheme.labelMedium
-                      ?.copyWith(color: scheme.primary)),
+              Text(
+                label,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.primary,
+                ),
+              ),
               const SizedBox(height: 2),
               Text(dateText, style: theme.textTheme.bodyMedium),
               const SizedBox(height: 2),
-              Text(s.t('turning', {'age': '${next.turningAge}'}),
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: scheme.onSurfaceVariant)),
+              Text(
+                s.t('turning', {'age': '${next.turningAge}'}),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
         ),
@@ -306,7 +345,9 @@ class _NextRow extends StatelessWidget {
                 ? s.t('birthdayIsToday')
                 : s.t('inDays', {'days': s.count('day', next.daysUntil)}),
             style: theme.textTheme.labelLarge?.copyWith(
-                color: scheme.onPrimaryContainer, fontWeight: FontWeight.w700),
+              color: scheme.onPrimaryContainer,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],
@@ -336,15 +377,21 @@ class _Stat extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
-            child: Text(value,
-                style: theme.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            child: Text(
+              value,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelSmall
-                  ?.copyWith(color: scheme.onSurfaceVariant)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
         ],
       ),
     );
@@ -366,16 +413,22 @@ class _Fact extends StatelessWidget {
         children: [
           Expanded(
             flex: 4,
-            child: Text(label,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant)),
+            child: Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
           Expanded(
             flex: 6,
-            child: Text(value,
-                textAlign: TextAlign.end,
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ],
       ),
@@ -398,8 +451,9 @@ class _LiveSecondsState extends State<_LiveSeconds> {
   late int _seconds = _compute();
 
   int _compute() => DateTime.now()
-      .difference(DateTime(
-          widget.birth.year, widget.birth.month, widget.birth.day))
+      .difference(
+        DateTime(widget.birth.year, widget.birth.month, widget.birth.day),
+      )
       .inSeconds;
 
   @override
@@ -432,15 +486,21 @@ class _LiveSecondsState extends State<_LiveSeconds> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.label,
-              style: theme.textTheme.labelMedium
-                  ?.copyWith(color: scheme.onPrimaryContainer)),
+          Text(
+            widget.label,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: scheme.onPrimaryContainer,
+            ),
+          ),
           const SizedBox(height: 2),
-          Text(s.group(_seconds),
-              style: theme.textTheme.headlineSmall?.copyWith(
-                  color: scheme.onPrimaryContainer,
-                  fontWeight: FontWeight.w800,
-                  fontFeatures: const [FontFeature.tabularFigures()])),
+          Text(
+            s.group(_seconds),
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: scheme.onPrimaryContainer,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
         ],
       ),
     );

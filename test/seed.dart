@@ -5,10 +5,37 @@ AppState seedState({String lang = 'en'}) {
   const namesByLang = {
     'ar': ['سارة', 'عمر', 'ليلى', 'يوسف', 'نور', 'مريم', 'حسن', 'آدم'],
     'ur': ['سارہ', 'عمر', 'لیلیٰ', 'یوسف', 'نور', 'مریم', 'حسن', 'آدم'],
-    'tr': ['Ayşe', 'Mehmet', 'Zeynep', 'Yusuf', 'Elif', 'Ahmet', 'Hasan', 'Ali'],
+    'tr': [
+      'Ayşe',
+      'Mehmet',
+      'Zeynep',
+      'Yusuf',
+      'Elif',
+      'Ahmet',
+      'Hasan',
+      'Ali',
+    ],
     'id': ['Siti', 'Budi', 'Aisyah', 'Rizki', 'Dewi', 'Fajar', 'Hasan', 'Adam'],
-    'fr': ['Sara', 'Omar', 'Léa', 'Youssef', 'Nour', 'Camille', 'Hassan', 'Adam'],
-    'en': ['Sara', 'Omar', 'Layla', 'Yusuf', 'Noor', 'Mariam', 'Hassan', 'Adam'],
+    'fr': [
+      'Sara',
+      'Omar',
+      'Léa',
+      'Youssef',
+      'Nour',
+      'Camille',
+      'Hassan',
+      'Adam',
+    ],
+    'en': [
+      'Sara',
+      'Omar',
+      'Layla',
+      'Yusuf',
+      'Noor',
+      'Mariam',
+      'Hassan',
+      'Adam',
+    ],
   };
   final names = namesByLang[lang] ?? namesByLang['en']!;
   final births = [

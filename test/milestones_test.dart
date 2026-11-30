@@ -5,14 +5,15 @@ void main() {
   final birth = DateTime.utc(1993, 6, 14);
 
   test('10,000th day matches the 9,999 days after birth rule', () {
-    final m = milestonesFor(birth).firstWhere(
-        (m) => m.unit == MilestoneUnit.days && m.amount == 10000);
+    final m = milestonesFor(birth)
+        .firstWhere((m) => m.unit == MilestoneUnit.days && m.amount == 10000);
     expect(m.date, birth.add(const Duration(days: 9999)));
   });
 
   test('1 billion seconds is 11,574 days after birth', () {
     final m = milestonesFor(birth).firstWhere(
-        (m) => m.unit == MilestoneUnit.seconds && m.amount == 1000000000);
+      (m) => m.unit == MilestoneUnit.seconds && m.amount == 1000000000,
+    );
     expect(m.date, birth.add(const Duration(days: 11574)));
   });
 

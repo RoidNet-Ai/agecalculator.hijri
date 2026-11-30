@@ -18,8 +18,7 @@ const Map<String, String> stringsTr = {
   'hijri': 'Hicri',
   'enterIn': 'Takvim',
   'emptyTitle': 'Tam yaşınızı öğrenin',
-  'emptyBody':
-      'Miladi veya Hicri takvimde bir doğum tarihi seçin. Yaşınızı iki takvimde, sonraki doğum günlerinizi ve daha fazlasını görün.',
+  'emptyBody': 'Miladi veya Hicri takvimde bir doğum tarihi seçin. Yaşınızı iki takvimde, sonraki doğum günlerinizi ve daha fazlasını görün.',
   'birthAfterTarget': 'Doğum tarihi, yaş hesaplanan tarihten sonra.',
   'gregorianAge': 'Miladi',
   'hijriAge': 'Hicri',
@@ -51,14 +50,11 @@ const Map<String, String> stringsTr = {
   'cancel': 'İptal',
   'delete': 'Sil',
   'saved': 'Doğum günlerine kaydedildi',
-  'shareAge':
-      '{name} {age} yaşında (Hicri {hijriAge}). Doğum: {birth}.\nSonraki doğum günü {days} sonra.\n{app} ile hesaplandı',
-  'shareAgeMe':
-      '{age} yaşındayım (Hicri {hijriAge}). Doğum: {birth}.\n{app} ile hesaplandı',
+  'shareAge': '{name} {age} yaşında (Hicri {hijriAge}). Doğum: {birth}.\nSonraki doğum günü {days} sonra.\n{app} ile hesaplandı',
+  'shareAgeMe': '{age} yaşındayım (Hicri {hijriAge}). Doğum: {birth}.\n{app} ile hesaplandı',
   'peopleTitle': 'Doğum günleri',
   'peopleEmptyTitle': 'Henüz doğum günü yok',
-  'peopleEmptyBody':
-      'Aile ve arkadaşlarınızın doğum günlerini kaydedin. Sıradaki en üstte görünür.',
+  'peopleEmptyBody': 'Aile ve arkadaşlarınızın doğum günlerini kaydedin. Sıradaki en üstte görünür.',
   'addPerson': 'Doğum günü ekle',
   'editPerson': 'Doğum gününü düzenle',
   'deleteConfirm': 'Bu doğum günü silinsin mi?',
@@ -92,8 +88,7 @@ const Map<String, String> stringsTr = {
   'cardCaption': 'Bugünkü yaşım',
   'remindersTitle': 'Doğum günü hatırlatıcıları',
   'remindersOn': 'Bir gün önce ve gününde hatırlat',
-  'remindersDenied':
-      'Bildirimler kapalı. Sistem ayarlarından açın.',
+  'remindersDenied': 'Bildirimler kapalı. Sistem ayarlarından açın.',
   'reminderTitle': 'Doğum günü hatırlatıcısı',
   'reminderToday': '{name}: bugün doğum günü',
   'reminderTomorrow': '{name}: yarın doğum günü',
@@ -111,8 +106,7 @@ const Map<String, String> stringsTr = {
   'adjustNone': 'Ayar yok',
   'adjustPlus': '+{n} gün',
   'adjustMinus': '{n} gün',
-  'calendarNote':
-      'Hicri tarihler Ümmü\'l-Kurâ takvimini izler (1356-1500 H).',
+  'calendarNote': 'Hicri tarihler Ümmü\'l-Kurâ takvimini izler (1356-1500 H).',
   'sectionGeneral': 'Genel',
   'language': 'Dil',
   'langSystem': 'Sistem varsayılanı',
@@ -136,7 +130,8 @@ const Map<String, String> stringsTr = {
   'termsOfUse': 'Kullanım koşulları',
   'licenses': 'Açık kaynak lisansları',
   'developedBy': 'RoidNet tarafından geliştirildi',
-  'customAppPitch': 'İşletmeniz için özel bir uygulama veya web sitesi mi lazım?',
+  'customAppPitch':
+      'İşletmeniz için özel bir uygulama veya web sitesi mi lazım?',
   'contactWhatsapp': 'WhatsApp',
   'website': 'Web sitesi',
   'version': 'Sürüm {version}',
@@ -158,8 +153,7 @@ const Map<String, String> stringsTr = {
   'updateLater': 'Sonra',
   'updateNow': 'Şimdi güncelle',
   'removeAds': 'Reklamları kaldır',
-  'removeAdsBody':
-      'Tek seferlik satın alma ile reklamları kalıcı olarak kaldırın. Hesap gerekmez.',
+  'removeAdsBody': 'Tek seferlik satın alma ile reklamları kalıcı olarak kaldırın. Hesap gerekmez.',
   'removeAdsBuy': 'Reklamları kaldır ({price})',
   'restorePurchases': 'Satın alımları geri yükle',
   'restoreDone': 'Satın alımınız geri yüklendi',

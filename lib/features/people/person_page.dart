@@ -76,12 +76,14 @@ class _PersonPageState extends ConsumerState<PersonPage> {
     });
     if (name.isEmpty || _birth == null) return;
     final ctrl = ref.read(appProvider.notifier);
-    ctrl.savePerson(Person(
-      id: _existing?.id ?? ctrl.newId(),
-      name: name,
-      birth: _birth!,
-      hijriInput: _hijri,
-    ));
+    ctrl.savePerson(
+      Person(
+        id: _existing?.id ?? ctrl.newId(),
+        name: name,
+        birth: _birth!,
+        hijriInput: _hijri,
+      ),
+    );
     context.pop();
   }
 
@@ -93,11 +95,13 @@ class _PersonPageState extends ConsumerState<PersonPage> {
         content: Text(s.t('deleteConfirm')),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(s.t('cancel'))),
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s.t('cancel')),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(s.t('delete'))),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s.t('delete')),
+          ),
         ],
       ),
     );
@@ -112,15 +116,22 @@ class _PersonPageState extends ConsumerState<PersonPage> {
     final text = s.t('shareAge', {
       'name': _name.text.trim(),
       'age': s.ageText(
-          report.gregorian.years, report.gregorian.months, report.gregorian.days),
+        report.gregorian.years,
+        report.gregorian.months,
+        report.gregorian.days,
+      ),
       'hijriAge': s.ageText(
-          report.hijri.years, report.hijri.months, report.hijri.days),
+        report.hijri.years,
+        report.hijri.months,
+        report.hijri.days,
+      ),
       'birth': s.gregorianDate(report.birth),
       'days': s.count('day', report.nextGregorian.daysUntil),
       'app': s.t('appShort'),
     });
-    SharePlus.instance
-        .share(ShareParams(text: '$text\n${AppConfig.playStoreUrl}'));
+    SharePlus.instance.share(
+      ShareParams(text: '$text\n${AppConfig.playStoreUrl}'),
+    );
   }
 
   @override
@@ -141,14 +152,16 @@ class _PersonPageState extends ConsumerState<PersonPage> {
         actions: [
           if (report != null && _existing != null)
             IconButton(
-                tooltip: s.t('share'),
-                onPressed: () => _share(report),
-                icon: const Icon(Icons.ios_share_rounded)),
+              tooltip: s.t('share'),
+              onPressed: () => _share(report),
+              icon: const Icon(Icons.ios_share_rounded),
+            ),
           if (_existing != null)
             IconButton(
-                tooltip: s.t('delete'),
-                onPressed: _delete,
-                icon: const Icon(Icons.delete_outline_rounded)),
+              tooltip: s.t('delete'),
+              onPressed: _delete,
+              icon: const Icon(Icons.delete_outline_rounded),
+            ),
         ],
       ),
       body: SafeArea(
@@ -168,7 +181,9 @@ class _PersonPageState extends ConsumerState<PersonPage> {
               children: [
                 Expanded(child: Text(s.t('enterIn'))),
                 CalendarToggle(
-                    hijri: _hijri, onChanged: (v) => setState(() => _hijri = v)),
+                  hijri: _hijri,
+                  onChanged: (v) => setState(() => _hijri = v),
+                ),
               ],
             ),
             const SizedBox(height: 12),

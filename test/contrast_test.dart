@@ -25,26 +25,38 @@ void main() {
         'onSurface/card': [s.onSurface, s.surfaceContainerLow],
         'onSurfaceVariant/surface': [s.onSurfaceVariant, s.surface],
         'onSurfaceVariant/card': [s.onSurfaceVariant, s.surfaceContainerLow],
-        'onSurfaceVariant/highest':
-            [s.onSurfaceVariant, s.surfaceContainerHighest],
+        'onSurfaceVariant/highest': [
+          s.onSurfaceVariant,
+          s.surfaceContainerHighest,
+        ],
         'onPrimary/primary': [s.onPrimary, s.primary],
         'onPrimary/primary+overlay': [
           s.onPrimary,
-          Color.alphaBlend(s.onPrimary.withValues(alpha: 0.14), s.primary)
+          Color.alphaBlend(s.onPrimary.withValues(alpha: 0.14), s.primary),
         ],
-        'onPrimaryContainer/primaryContainer':
-            [s.onPrimaryContainer, s.primaryContainer],
-        'onTertiaryContainer/tertiaryContainer':
-            [s.onTertiaryContainer, s.tertiaryContainer],
+        'onPrimaryContainer/primaryContainer': [
+          s.onPrimaryContainer,
+          s.primaryContainer,
+        ],
+        'onTertiaryContainer/tertiaryContainer': [
+          s.onTertiaryContainer,
+          s.tertiaryContainer,
+        ],
         'primary/surface': [s.primary, s.surface],
         'onError/error': [s.onError, s.error],
         'error/surface': [s.error, s.surface],
-        'onErrorContainer/errorContainer':
-            [s.onErrorContainer, s.errorContainer],
-        'onSecondaryContainer/secondaryContainer':
-            [s.onSecondaryContainer, s.secondaryContainer],
-        'onInverseSurface/inverseSurface':
-            [s.onInverseSurface, s.inverseSurface],
+        'onErrorContainer/errorContainer': [
+          s.onErrorContainer,
+          s.errorContainer,
+        ],
+        'onSecondaryContainer/secondaryContainer': [
+          s.onSecondaryContainer,
+          s.secondaryContainer,
+        ],
+        'onInverseSurface/inverseSurface': [
+          s.onInverseSurface,
+          s.inverseSurface,
+        ],
       };
       final fails = <String>[];
       text.forEach((k, v) {
@@ -52,8 +64,10 @@ void main() {
         if (r < 4.5) fails.add('$k ${r.toStringAsFixed(2)}');
       });
       // Borders of inputs and controls need 3:1.
-      final input =
-          Color.alphaBlend(s.surfaceContainerHighest.withValues(alpha: 0.4), s.surface);
+      final input = Color.alphaBlend(
+        s.surfaceContainerHighest.withValues(alpha: 0.4),
+        s.surface,
+      );
       final r3 = ratio(s.outlineVariant, input);
       if (r3 < 3) fails.add('outlineVariant/input ${r3.toStringAsFixed(2)}');
       expect(fails, isEmpty);

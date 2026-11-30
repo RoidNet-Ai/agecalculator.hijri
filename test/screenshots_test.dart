@@ -28,11 +28,12 @@ void main() {
 
   setUpAll(() async {
     PackageInfo.setMockInitialValues(
-        appName: 'Age',
-        packageName: 'com.roidnet.agecalculator.hijri',
-        version: '1.0.0',
-        buildNumber: '1',
-        buildSignature: '');
+      appName: 'Age',
+      packageName: 'com.roidnet.agecalculator.hijri',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     for (final f in [
       'Almarai-Regular.ttf',
       'Almarai-Bold.ttf',
@@ -57,8 +58,8 @@ void main() {
     final flutterRoot = Platform.environment['FLUTTER_ROOT'];
     if (flutterRoot != null) {
       final icons = File(
-              '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf')
-          .readAsBytesSync();
+        '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      ).readAsBytesSync();
       final loader = FontLoader('MaterialIcons')
         ..addFont(Future.value(ByteData.view(icons.buffer)));
       await loader.load();
@@ -88,10 +89,12 @@ void main() {
           locale: Locale(lang),
           supportedLocales: [for (final c in Strings.supportedCodes) Locale(c)],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          theme: appTheme(dark ? Brightness.dark : Brightness.light,
-              const Color(0xFF0F766E),
-              arabic: lang == 'ar' || lang == 'ur',
-              lang: lang),
+          theme: appTheme(
+            dark ? Brightness.dark : Brightness.light,
+            const Color(0xFF0F766E),
+            arabic: lang == 'ar' || lang == 'ur',
+            lang: lang,
+          ),
           home: page,
         ),
       ),
@@ -101,45 +104,80 @@ void main() {
       await tester.drag(find.byType(ListView).first, Offset(0, -scroll));
       await tester.pumpAndSettle();
     }
-    await expectLater(find.byType(MaterialApp),
-        matchesGoldenFile('goldens/${name}_$lang.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/${name}_$lang.png'),
+    );
   }
 
   group('screenshots', () {
     for (final lang in Strings.supportedCodes) {
       final l = lang.toUpperCase();
-      testWidgets('calculator $l',
-          (t) => shot(t, 'calculator', const CalculatorPage(), lang: lang));
       testWidgets(
-          'calculator lower $l',
-          (t) => shot(t, 'calculator_lower', const CalculatorPage(),
-              lang: lang, scroll: 1100));
-      testWidgets('people $l',
-          (t) => shot(t, 'people', const PeoplePage(), lang: lang));
-      testWidgets('convert $l',
-          (t) => shot(t, 'convert', const ConvertPage(), lang: lang));
+        'calculator $l',
+        (t) => shot(t, 'calculator', const CalculatorPage(), lang: lang),
+      );
       testWidgets(
-          'convert lower $l',
-          (t) => shot(t, 'convert_lower', const ConvertPage(),
-              lang: lang, scroll: 800));
+        'calculator lower $l',
+        (t) => shot(
+          t,
+          'calculator_lower',
+          const CalculatorPage(),
+          lang: lang,
+          scroll: 1100,
+        ),
+      );
       testWidgets(
-          'convert events $l',
-          (t) => shot(t, 'convert_events', const ConvertPage(),
-              lang: lang, scroll: 1600));
+        'people $l',
+        (t) => shot(t, 'people', const PeoplePage(), lang: lang),
+      );
       testWidgets(
-          'calculator dark $l',
-          (t) => shot(t, 'calculator_dark', const CalculatorPage(),
-              lang: lang, dark: true));
+        'convert $l',
+        (t) => shot(t, 'convert', const ConvertPage(), lang: lang),
+      );
       testWidgets(
-          'people dark $l',
-          (t) => shot(t, 'people_dark', const PeoplePage(),
-              lang: lang, dark: true));
-      testWidgets('settings $l',
-          (t) => shot(t, 'settings', const SettingsPage(), lang: lang));
+        'convert lower $l',
+        (t) => shot(
+          t,
+          'convert_lower',
+          const ConvertPage(),
+          lang: lang,
+          scroll: 800,
+        ),
+      );
       testWidgets(
-          'person $l',
-          (t) => shot(t, 'person', const PersonPage(personId: 'p0'),
-              lang: lang));
+        'convert events $l',
+        (t) => shot(
+          t,
+          'convert_events',
+          const ConvertPage(),
+          lang: lang,
+          scroll: 1600,
+        ),
+      );
+      testWidgets(
+        'calculator dark $l',
+        (t) => shot(
+          t,
+          'calculator_dark',
+          const CalculatorPage(),
+          lang: lang,
+          dark: true,
+        ),
+      );
+      testWidgets(
+        'people dark $l',
+        (t) =>
+            shot(t, 'people_dark', const PeoplePage(), lang: lang, dark: true),
+      );
+      testWidgets(
+        'settings $l',
+        (t) => shot(t, 'settings', const SettingsPage(), lang: lang),
+      );
+      testWidgets(
+        'person $l',
+        (t) => shot(t, 'person', const PersonPage(personId: 'p0'), lang: lang),
+      );
     }
   });
 }
