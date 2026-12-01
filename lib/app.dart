@@ -11,6 +11,7 @@ import 'core/notifications/reminder_service.dart';
 import 'features/convert/convert_page.dart';
 import 'features/people/people_page.dart';
 import 'features/people/person_page.dart';
+import 'features/quiz/quiz_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
 
@@ -37,6 +38,11 @@ final _router = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(path: '/convert', builder: (_, _) => const ConvertPage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
           ],
         ),
         StatefulShellBranch(
@@ -169,6 +175,11 @@ class _ShellState extends ConsumerState<_Shell> {
               icon: const Icon(Icons.swap_horiz_rounded),
               selectedIcon: const Icon(Icons.swap_horiz_rounded),
               label: context.tr('tabConvert'),
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.quiz_outlined),
+              selectedIcon: const Icon(Icons.quiz_rounded),
+              label: context.tr('tabQuiz'),
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_outlined),

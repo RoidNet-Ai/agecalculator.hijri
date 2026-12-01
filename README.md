@@ -16,6 +16,7 @@ calendars side by side, in Arabic (RTL) and English.
 - Birth weekday, Hijri date, zodiac sign, 10,000th day
 - Saved birthdays sorted by who is next, with share
 - Gregorian/Hijri date converter
+- Practice quiz: 30 questions with explanations and sources
 - Hijri date adjustment (-2..+2 days) for moon-sighting differences
 - Works fully offline, no account, data stays on the phone
 
@@ -30,7 +31,7 @@ within about a day of the observed calendar.
 - `lib/core/calendar`: pure Dart date logic (`AgeReport`, `HijriCal`), unit tested
 - `lib/core/l10n`: EN/AR strings with Arabic plural forms
 - `lib/core/config`: `AppConfig`, `AdConfig` and `IAPConfig` (ads and payments are placeholders, nothing wired)
-- `lib/features`: calculator, people, convert, settings, splash
+- `lib/features`: calculator, people, convert, quiz, settings, splash
 
 ## CI
 

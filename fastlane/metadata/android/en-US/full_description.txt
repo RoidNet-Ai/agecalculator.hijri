@@ -8,6 +8,7 @@ How old am I? This age calculator answers in one tap. Enter your date of birth a
 ✅ HIJRI DATE CONVERTER: Hijri to Gregorian and Gregorian to Hijri
 ✅ BIRTHDAY REMINDER list for family and friends
 ✅ Birthday reminder notifications
+✅ Practice quiz: 30 questions with explanations and sources
 ✅ Calculator works offline, no account, no sign-in
 
 📅 Age Calculator for Both Calendars
