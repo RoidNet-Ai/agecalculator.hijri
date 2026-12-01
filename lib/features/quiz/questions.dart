@@ -42,4 +42,12 @@ final questions = <Q>[
   Q('x08','concepts','A sensible use of this app is:',['checking a Hijri birthday','filing documents','reading horoscopes','planning weekly family meals'],0,'Check ages and birthdays in either calendar.',_app),
   Q('x09','concepts','The share option sends:',['the age summary','your full contact list','your location','the whole app'],0,'Share the age summary with someone.',_app),
   Q('x10','concepts','Results here are:',['rough estimates only','rounded to weeks','random','exact by calendar'],3,'Calendar arithmetic gives exact dates.',_app),
+  Q('h11','hijri','In this app, December 1, 2026 converts to the Hijri date:',['1448-06-12','1447-06-21','1448-12-21','1448-06-21'],3,'The Umm al-Qura table gives 1448-06-21 for 2026-12-01.',_app),
+  Q('h12','hijri','In this app, 1 Muharram 1448 falls on:',['June 26, 2025','January 1, 2026','December 1, 2026','June 16, 2026'],3,'The table maps 1448-01-01 to 2026-06-16.',_app),
+  Q('h13','hijri','In this app, the month of Ramadan 1447 has:',['28 days','29 days','31 days','30 days'],3,'The table gives Ramadan 1447 a length of 30 days.',_app),
+  Q('h14','hijri','In this app, the Hijri year 1447 totals:',['355 days','353 days','354 days','356 days'],0,'Summing the twelve months of 1447 in the table gives 355 days.',_app),
+  Q('h15','hijri','In this app, Muharram 1448 has:',['29 days','28 days','30 days','31 days'],0,'The table gives Muharram 1448 a length of 29 days.',_app),
+  Q('a11','age','In this app, someone born on January 1, 2000 was born in the Hijri month of:',['Ramadan 1420','Muharram 1420','Shawwal 1420','Ramadan 1421'],0,'The table converts 2000-01-01 to 1420-09-24, in Ramadan 1420.',_app),
+  Q('h16','hijri','The year pickers in this app offer Hijri years from:',['1356 to 1500','1300 to 1500','1000 to 2000','1400 to 1450'],1,'The pickers allow 1300 to 1500 AH; the official table itself covers 1356-1500.',_app),
+  Q('h17','hijri','Outside the Umm al-Qura table range, this app converts dates using:',['no conversion at all','GPS moon sighting','a tabular civil calendar','the Julian calendar'],2,'Outside 1356-1500 AH a tabular civil calendar approximates the date.',_app),
 ];
