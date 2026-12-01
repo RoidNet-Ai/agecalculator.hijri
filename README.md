@@ -16,7 +16,7 @@ calendars side by side, in Arabic (RTL) and English.
 - Birth weekday, Hijri date, zodiac sign, 10,000th day
 - Saved birthdays sorted by who is next, with share
 - Gregorian/Hijri date converter
-- Practice quiz: 30 questions with explanations and sources
+- Practice quiz: 38 questions with explanations and sources
 - Hijri date adjustment (-2..+2 days) for moon-sighting differences
 - Works fully offline, no account, data stays on the phone
 
