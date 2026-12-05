@@ -7,6 +7,7 @@ import '../../core/purchases/purchase_service.dart';
 import '../../core/calendar/ymd.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/review_prompt.dart';
 import '../../core/share/age_card.dart';
 import '../../core/state/app_store.dart';
 import '../../core/widgets/ad_slot.dart';
@@ -77,6 +78,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     );
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(context.tr('saved'))));
+    maybeAskForReview();
   }
 
   void _share(AgeReport report) {
