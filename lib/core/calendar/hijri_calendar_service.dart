@@ -13,6 +13,31 @@ import 'ymd.dart';
 class HijriCal {
   const HijriCal._();
 
+  /// Official Umm al-Qura year tables that override the bundled package
+  /// data. The package swaps the lengths of Jumada al-Awwal and Jumada
+  /// al-Thani for 1427 and 1446, shifting every date in those two months
+  /// by one day. Verified against the published Umm al-Qura month tables
+  /// (December 2026). QA also flagged Shawwal 1485; left as-is because no
+  /// official source contradicts the package there.
+  static final Map<int, _YearTable> _yearOverrides = {
+    1427: _YearTable(1427, DateTime.utc(2006, 1, 31), const [
+      29, 29, 30, 29, 30, 29, 30, 30, 29, 30, 30, 29,
+    ]),
+    1446: _YearTable(1446, DateTime.utc(2024, 7, 7), const [
+      29, 30, 30, 30, 29, 30, 30, 29, 29, 30, 29, 29,
+    ]),
+  };
+
+  /// Gregorian date of 1 Muharram for an overridden year, when the
+  /// Gregorian date falls inside it.
+  static _YearTable? _overrideForGregorian(DateTime g, int packageYear) {
+    final table = _yearOverrides[packageYear];
+    if (table == null) return null;
+    final offset = dateOnly(g).difference(table.start).inDays;
+    if (offset < 0 || offset >= table.totalDays) return null;
+    return table;
+  }
+
   static final DateTime _minUmm = DateTime.utc(1937, 3, 14);
   static final DateTime _maxUmm = DateTime.utc(2077, 11, 16);
   static const int _jdnUnixEpoch = 2440588;
@@ -59,12 +84,19 @@ class HijriCal {
     final day = dateOnly(g);
     if (_inUmmRange(day)) {
       final h = HijriCalendar.fromDate(day);
+      final table = _overrideForGregorian(day, h.hYear);
+      if (table != null) return table.fromOffset(day.difference(table.start).inDays);
       return Ymd(h.hYear, h.hMonth, h.hDay);
     }
     return _tabFromJdn(_gToJdn(day));
   }
 
   static DateTime _baseToGregorian(Ymd h) {
+    final override = _yearOverrides[h.y];
+    if (override != null) {
+      final d = h.d.clamp(1, override.lengths[h.m - 1]);
+      return override.start.add(Duration(days: override.offsetOf(h.m, d)));
+    }
     if (_yearInUmmRange(h.y)) {
       final g = HijriCalendar().hijriToGregorian(h.y, h.m, h.d);
       return DateTime.utc(g.year, g.month, g.day);
@@ -79,6 +111,8 @@ class HijriCal {
       _baseToGregorian(h).subtract(Duration(days: adjust));
 
   static int monthLength(int y, int m) {
+    final override = _yearOverrides[y];
+    if (override != null) return override.lengths[m - 1];
     if (_yearInUmmRange(y)) return HijriCalendar.now().getDaysInMonth(y, m);
     return _tabMonthLength(y, m);
   }
@@ -86,4 +120,34 @@ class HijriCal {
   /// Hijri year bounds offered by the pickers.
   static const int minYear = 1300;
   static const int maxYear = 1500;
+}
+
+
+/// One official Umm al-Qura year: the Gregorian date of 1 Muharram and
+/// the twelve official month lengths.
+class _YearTable {
+  const _YearTable(this.year, this.start, this.lengths);
+  final int year;
+  final DateTime start;
+  final List<int> lengths;
+
+  int get totalDays => lengths.fold(0, (a, b) => a + b);
+
+  /// Days from 1 Muharram to [month]/[day].
+  int offsetOf(int month, int day) {
+    var offset = day - 1;
+    for (var m = 1; m < month; m++) {
+      offset += lengths[m - 1];
+    }
+    return offset;
+  }
+
+  Ymd fromOffset(int offset) {
+    var month = 1;
+    while (offset >= lengths[month - 1]) {
+      offset -= lengths[month - 1];
+      month++;
+    }
+    return Ymd(year, month, offset + 1);
+  }
 }
