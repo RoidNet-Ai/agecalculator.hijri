@@ -105,7 +105,7 @@ const Map<String, String> stringsUr = {
       'اپنے ملک کے مطابق ہجری تاریخ کو دنوں میں آگے پیچھے کریں (رویت ہلال)۔',
   'adjustNone': 'کوئی تصحیح نہیں',
   'adjustPlus': '+{n} دن',
-  'adjustMinus': '{n} دن',
+  'adjustMinus': '-{n} دن',
   'calendarNote':
       'ہجری تاریخیں ام القریٰ کیلنڈر کے مطابق ہیں (1356 تا 1500 ہجری)۔',
   'sectionGeneral': 'عمومی',
@@ -170,6 +170,9 @@ const Map<String, String> stringsUr = {
   'quizProgress': 'سوال {i} از {n}',
   'quizSource': 'ماخذ',
   'quizSrcApp': 'ایپ کے اصول اور ایپ کا مواد',
+  'supportCopied': 'میل ایپ نہیں ملی۔ سپورٹ پتہ کاپی کر لیا گیا: {email}',
+  'removeAdsOnce': 'ایک بار کی خریداری، کوئی سبسکرپشن نہیں۔',
+  'feb29Note': '29 فروری کی سالگرہ غیر لیپ سالوں میں 28 فروری کو دکھائی جاتی ہے۔',
   'catAll': 'تمام موضوعات',
   'catHijri': 'ہجری کیلنڈر',
   'catAge': 'عمر',

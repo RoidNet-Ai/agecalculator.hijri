@@ -135,7 +135,7 @@ class SettingsPage extends ConsumerWidget {
               trailing: Text(switch (app.hijriAdjust) {
                 0 => context.tr('adjustNone'),
                 > 0 => context.tr('adjustPlus', {'n': '${app.hijriAdjust}'}),
-                _ => context.tr('adjustMinus', {'n': '${app.hijriAdjust}'}),
+                _ => context.tr('adjustMinus', {'n': '${app.hijriAdjust.abs()}'}),
               }, style: theme.textTheme.labelLarge),
             ),
             Padding(
@@ -493,8 +493,25 @@ class SettingsPage extends ConsumerWidget {
                     'body': text,
                   },
                 );
-                await launchUrl(uri);
-                if (context.mounted) Navigator.pop(context, true);
+                final opened = await launchUrl(uri);
+                if (!context.mounted) return;
+                if (!opened) {
+                  // No mail client: copy the address so it is not lost.
+                  await Clipboard.setData(
+                    const ClipboardData(text: AppConfig.supportEmail),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        context.tr('supportCopied', {
+                          'email': AppConfig.supportEmail,
+                        }),
+                      ),
+                    ),
+                  );
+                  return;
+                }
+                Navigator.pop(context, true);
               },
               child: Text(context.tr('send')),
             ),

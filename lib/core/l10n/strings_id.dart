@@ -104,7 +104,7 @@ const Map<String, String> stringsId = {
   'hijriAdjustSub': 'Geser tanggal Hijriah per hari agar sesuai dengan negara Anda (rukyat hilal).',
   'adjustNone': 'Tanpa penyesuaian',
   'adjustPlus': '+{n} hari',
-  'adjustMinus': '{n} hari',
+  'adjustMinus': '-{n} hari',
   'calendarNote':
       'Tanggal Hijriah mengikuti kalender Ummul Qura (1356-1500 H).',
   'sectionGeneral': 'Umum',
@@ -168,6 +168,9 @@ const Map<String, String> stringsId = {
   'quizProgress': 'Soal {i} dari {n}',
   'quizSource': 'Sumber',
   'quizSrcApp': 'Aturan aplikasi dan konten di dalamnya',
+  'supportCopied': 'Aplikasi email tidak ditemukan. Alamat dukungan disalin: {email}',
+  'removeAdsOnce': 'Pembelian sekali, tanpa langganan.',
+  'feb29Note': 'Ulang tahun 29 Februari ditampilkan pada 28 Februari di tahun non-kabisat.',
   'catAll': 'Semua topik',
   'catHijri': 'Kalender Hijriah',
   'catAge': 'Usia',

@@ -172,6 +172,16 @@ class ResultView extends StatelessWidget {
                 ),
               ),
               _Fact(s.t('zodiacSign'), s.zodiac(report.zodiacIndex)),
+              if (report.birth.month == 2 && report.birth.day == 29)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    s.t('feb29Note'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../config/app_config.dart';
 import '../l10n/strings.dart';
 import 'purchase_service.dart';
 
@@ -99,9 +101,36 @@ class _PaywallState extends State<_Paywall> {
                       ),
               ),
             ),
+            const SizedBox(height: 8),
+            Text(
+              context.tr('removeAdsOnce'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
             TextButton(
               onPressed: _busy ? null : _restore,
               child: Text(context.tr('restorePurchases')),
+            ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                TextButton(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.termsOfUseUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: Text(context.tr('termsOfUse')),
+                ),
+                TextButton(
+                  onPressed: () => launchUrl(
+                    Uri.parse(AppConfig.privacyPolicyUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  child: Text(context.tr('privacyPolicy')),
+                ),
+              ],
             ),
             TextButton(
               onPressed: () => Navigator.pop(context),

@@ -106,7 +106,7 @@ const Map<String, String> stringsFr = {
   'hijriAdjustSub': 'Décalez la date hégirienne de quelques jours pour suivre votre pays (observation de la lune).',
   'adjustNone': 'Aucun ajustement',
   'adjustPlus': '+{n} jour(s)',
-  'adjustMinus': '{n} jour(s)',
+  'adjustMinus': '-{n} jour(s)',
   'calendarNote':
       'Les dates hégiriennes suivent le calendrier Oumm al-Qura (1356-1500 H).',
   'sectionGeneral': 'Général',
@@ -170,6 +170,9 @@ const Map<String, String> stringsFr = {
   'quizProgress': 'Question {i} sur {n}',
   'quizSource': 'Source',
   'quizSrcApp': "Règles de l'application et son contenu",
+  'supportCopied': "Aucune application e-mail trouvée. L'adresse d'assistance a été copiée : {email}",
+  'removeAdsOnce': 'Achat unique, sans abonnement.',
+  'feb29Note': 'Les anniversaires du 29 février sont affichés le 28 février les années non bissextiles.',
   'catAll': 'Tous les sujets',
   'catHijri': 'Calendrier hégirien',
   'catAge': 'Âge',
