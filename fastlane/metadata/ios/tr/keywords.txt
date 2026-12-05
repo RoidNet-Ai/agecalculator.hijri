@@ -1,0 +1,1 @@
+yaş,hesaplama,hicri,miladi,doğum günü,geri sayım,tarih
