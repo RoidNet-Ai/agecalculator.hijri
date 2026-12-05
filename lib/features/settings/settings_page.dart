@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -33,7 +35,32 @@ class SettingsPage extends ConsumerWidget {
       );
       return;
     }
+    // Offer both outputs: a shared file, or the raw text on the clipboard.
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(ctx.tr('backupAction')),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'share'),
+            child: Text(ctx.tr('backupShareAction')),
+          ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(ctx, 'copy'),
+            child: Text(ctx.tr('backupCopyAction')),
+          ),
+        ],
+      ),
+    );
+    if (choice == null) return;
     try {
+      if (choice == 'copy') {
+        await Clipboard.setData(ClipboardData(text: exportBackup(app)));
+        messenger.showSnackBar(
+          SnackBar(content: Text(context.tr('backupCopied'))),
+        );
+        return;
+      }
       final file = File(
         '${Directory.systemTemp.path}/birthdays-backup-${DateTime.now().toIso8601String().substring(0, 10)}.json',
       );
@@ -70,12 +97,32 @@ class SettingsPage extends ConsumerWidget {
             ),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: () async {
-                  final data = await Clipboard.getData(Clipboard.kTextPlain);
-                  if (data?.text != null) text.text = data!.text!;
-                },
-                child: Text(ctx.tr('pasteAction')),
+              child: Wrap(
+                spacing: 4,
+                children: [
+                  TextButton(
+                    onPressed: () async {
+                      final data = await Clipboard.getData(
+                        Clipboard.kTextPlain,
+                      );
+                      if (data?.text != null) text.text = data!.text!;
+                    },
+                    child: Text(ctx.tr('pasteAction')),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      final picked = await FilePicker.pickFiles(
+                        type: FileType.custom,
+                        allowedExtensions: ['json', 'txt'],
+                      );
+                      if (picked.isNotEmpty) {
+                        final bytes = await picked.single.readAsBytes();
+                        text.text = utf8.decode(bytes, allowMalformed: true);
+                      }
+                    },
+                    child: Text(ctx.tr('restorePickFile')),
+                  ),
+                ],
               ),
             ),
           ],
