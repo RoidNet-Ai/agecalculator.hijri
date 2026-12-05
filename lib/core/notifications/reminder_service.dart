@@ -84,7 +84,7 @@ class ReminderService {
       final details = NotificationDetails(
         android: AndroidNotificationDetails(
           'birthdays',
-          s.tr('notifChannelName'),
+          s.t('notifChannelName'),
           importance: Importance.high,
           priority: Priority.high,
         ),
