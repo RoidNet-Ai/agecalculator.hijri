@@ -34,7 +34,7 @@ final questions = <Q>[
   Q('a10','age','A one-year-old is in their:',['first year','second year','third year','tenth month'],1,'After one completed year, the second year begins.',_app),
   Q('x01','concepts','Your saved birthdays stay:',['in the cloud','with contacts','on a server','on the device'],3,'Works offline, no account; data stays on the device.',_app),
   Q('x02','concepts','This app gives:',['horoscopes','official legal documents','exact calendar ages','star charts'],2,'Exact ages in both calendars from the birth date.',_app),
-  Q('x03','concepts','The app languages are:',['the English language only','Arabic only','Arabic and English','French only'],2,'Arabic and English UI with full RTL.',_app),
+  Q('x03','concepts','The app languages include:',['only English','only Arabic','English, Arabic, Turkish, Urdu, Indonesian and French','only French'],2,'Six languages, with full right-to-left layout for Arabic and Urdu.',_app),
   Q('x04','concepts','The backup tab lets you:',['post online','sync contacts','print family photo albums','keep a copy of your data'],3,'Back up the saved data and restore it later.',_app),
   Q('x05','concepts','Famous birthdays in the app are:',['your contacts','public and religious holidays','built-in reference dates','prayer times'],2,'A built-in list of famous birthdays for reference.',_app),
   Q('x06','concepts','This app needs:',['an internet link','a phone sync','a subscription','no account'],3,'No account, no sign-up; works offline.',_app),
