@@ -118,7 +118,7 @@ jobs:
       - name: Fetch Firebase config (not committed)
         env:
           SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
-        run: bash tool/fetch_firebase_config.sh
+        run: if [ -f tool/fetch_firebase_config.sh ]; then bash tool/fetch_firebase_config.sh; else echo "no Firebase in this app"; fi
 
       - name: Install Dependencies
         run: |
