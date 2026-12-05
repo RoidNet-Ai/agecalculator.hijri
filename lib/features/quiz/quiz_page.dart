@@ -37,6 +37,7 @@ class _QuizPageState extends State<QuizPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final s = context.s;
     final t = context.tr;
     if (_session.isEmpty) {
       return ListView(
@@ -65,7 +66,6 @@ class _QuizPageState extends State<QuizPage> {
         ],
       );
     }
-    if (_session.isEmpty) return const SizedBox.shrink();
     if (_index >= _session.length) {
       return ListView(
         padding: const EdgeInsets.all(16),
@@ -85,6 +85,7 @@ class _QuizPageState extends State<QuizPage> {
       );
     }
     final q = _session[_index];
+    final c = q.forLang(s.code);
     final answered = _picked >= 0;
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -93,15 +94,35 @@ class _QuizPageState extends State<QuizPage> {
           t('quizProgress', {'i': '${_index + 1}', 'n': '${_session.length}'}),
           style: theme.textTheme.labelLarge,
         ),
-        const SizedBox(height: 8),
-        Text(q.q, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 6),
+        LinearProgressIndicator(
+          value: (_index + (answered ? 1 : 0)) / _session.length,
+          minHeight: 6,
+          borderRadius: BorderRadius.circular(3),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              c.q,
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.start,
+            ),
+          ),
+        ),
         const SizedBox(height: 12),
-        for (var i = 0; i < q.choices.length; i++)
+        for (var i = 0; i < c.choices.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
                 alignment: AlignmentDirectional.centerStart,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 backgroundColor: !answered
                     ? null
                     : i == q.answer
@@ -116,15 +137,15 @@ class _QuizPageState extends State<QuizPage> {
                       _picked = i;
                       if (i == q.answer) _correct++;
                     }),
-              child: Text(q.choices[i]),
+              child: Text(c.choices[i]),
             ),
           ),
         if (answered) ...[
           const SizedBox(height: 4),
-          Text(q.expl, style: theme.textTheme.bodyMedium),
+          Text(c.expl, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 4),
           Text(
-            '${t('quizSource')}: ${q.src}',
+            '${t('quizSource')}: ${t(q.src)}',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 12),

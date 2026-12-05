@@ -169,6 +169,7 @@ const Map<String, String> stringsFr = {
   'quizFinish': 'Terminer',
   'quizProgress': 'Question {i} sur {n}',
   'quizSource': 'Source',
+  'quizSrcApp': "Règles de l'application et son contenu",
   'catAll': 'Tous les sujets',
   'catHijri': 'Calendrier hégirien',
   'catAge': 'Âge',

@@ -1,3 +1,11 @@
+/// Localized content of one quiz question.
+class QContent {
+  const QContent(this.q, this.choices, this.expl);
+  final String q;
+  final List<String> choices;
+  final String expl;
+}
+
 class Q {
   const Q(
     this.id,
@@ -5,19 +13,28 @@ class Q {
     this.q,
     this.choices,
     this.answer,
-    this.expl,
-    this.src,
-  );
+    this.expl, {
+    this.l10n = const {},
+  });
+
   final String id;
   final String cat;
+
+  /// English question text (fallback for languages without a translation).
   final String q;
   final List<String> choices;
   final int answer;
   final String expl;
-  final String src;
-}
 
-const _app = 'App rules (lib/core/calendar) and the in-app content';
+  /// Per-language content, keyed by language code ('ar', ...).
+  final Map<String, QContent> l10n;
+
+  /// String-table key for the source label shown under the explanation.
+  String get src => 'quizSrcApp';
+
+  /// Content in [code], falling back to English.
+  QContent forLang(String code) => l10n[code] ?? QContent(q, choices, expl);
+}
 
 final questions = <Q>[
   Q(
@@ -32,7 +49,18 @@ final questions = <Q>[
     ],
     2,
     'The app uses the official Umm al-Qura table.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'التقويم الهجري المستخدم هنا هو:',
+        [
+          'تخمين قمري',
+          'التقويم الفارسي القديم',
+          'تقويم أم القرى',
+          'تقويم شمسي',
+        ],
+        'يستخدم التطبيق جدول أم القرى الرسمي.',
+      ),
+    },
   ),
   Q(
     'h02',
@@ -41,7 +69,18 @@ final questions = <Q>[
     ['1900 to 2100 AH', '1 to 100 AH', '2000 to 3000 AH', '1356 to 1500 AH'],
     3,
     'Inside 1356-1500 AH the official table applies.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يغطي جدول أم القرى هنا:',
+        [
+          'من 1900 إلى 2100 هـ',
+          'من 1 إلى 100 هـ',
+          'من 2000 إلى 3000 هـ',
+          'من 1356 إلى 1500 هـ',
+        ],
+        'ضمن الفترة من 1356 إلى 1500 هـ يطبق الجدول الرسمي.',
+      ),
+    },
   ),
   Q(
     'h03',
@@ -50,7 +89,13 @@ final questions = <Q>[
     ['the sun', 'the seasons', 'the moon', 'the tides'],
     2,
     'Hijri months follow the lunar cycle.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'السنة الهجرية مبنية على:',
+        ['الشمس', 'الفصول', 'القمر', 'المد والجزر'],
+        'الأشهر الهجرية تتبع الدورة القمرية.',
+      ),
+    },
   ),
   Q(
     'h04',
@@ -59,7 +104,13 @@ final questions = <Q>[
     ['365 days', '354 days', '400 days', '300 days'],
     1,
     'Twelve lunar months give about 354 days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'السنة الهجرية تتكون من نحو:',
+        ['365 يوماً', '354 يوماً', '400 يوم', '300 يوم'],
+        'اثنا عشر شهراً قمرياً تعطي نحو 354 يوماً.',
+      ),
+    },
   ),
   Q(
     'h05',
@@ -68,7 +119,13 @@ final questions = <Q>[
     ['28 or 29 days', '29 or 30 days', '30 or 31 days', 'always 30 days'],
     1,
     'Lunar months run 29 or 30 days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'الشهر الهجري يتكون من:',
+        ['28 أو 29 يوماً', '29 أو 30 يوماً', '30 أو 31 يوماً', '30 يوماً دائماً'],
+        'الأشهر القمرية تكون 29 أو 30 يوماً.',
+      ),
+    },
   ),
   Q(
     'h06',
@@ -77,7 +134,13 @@ final questions = <Q>[
     ['whole months', 'whole days', 'whole years', 'whole weeks'],
     1,
     'Moon-sighting differences move the date by whole days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'التعديل يغير التاريخ الهجري بمقدار:',
+        ['أشهر كاملة', 'أيام كاملة', 'سنوات كاملة', 'أسابيع كاملة'],
+        'اختلافات رؤية الهلال تحرك التاريخ بأيام كاملة.',
+      ),
+    },
   ),
   Q(
     'h07',
@@ -91,7 +154,18 @@ final questions = <Q>[
     ],
     1,
     'Total months = years x 12 plus months.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'إجمالي الأشهر الهجرية يساوي:',
+        [
+          'السنوات زائد الأشهر',
+          'السنوات مضروبة في 12 زائد الأشهر',
+          'السنوات مضروبة في 10 زائد الأشهر',
+          'الأشهر فقط',
+        ],
+        'إجمالي الأشهر يساوي السنوات مضروبة في 12 زائد الأشهر.',
+      ),
+    },
   ),
   Q(
     'h08',
@@ -100,7 +174,13 @@ final questions = <Q>[
     ['side by side', 'Hijri only', 'Gregorian only', 'neither'],
     0,
     'Both calendars show side by side.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يعرض التطبيق التاريخين الهجري والميلادي:',
+        ['جنباً إلى جنب', 'الهجري فقط', 'الميلادي فقط', 'لا يعرضهما'],
+        'يظهر التقويمان جنباً إلى جنب.',
+      ),
+    },
   ),
   Q(
     'h09',
@@ -109,7 +189,13 @@ final questions = <Q>[
     ['Ramadan', 'Shawwal', 'Muharram', 'Dhu al-Hijja'],
     2,
     'The Hijri year starts with Muharram.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'أول شهر هجري هو:',
+        ['رمضان', 'شوال', 'محرم', 'ذو الحجة'],
+        'تبدأ السنة الهجرية بشهر محرم.',
+      ),
+    },
   ),
   Q(
     'h10',
@@ -118,7 +204,13 @@ final questions = <Q>[
     ['the Hijra', 'the solstice', 'a coronation', 'an eclipse'],
     0,
     'Hijri years count from the Hijra.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يبدأ عد السنوات الهجرية من:',
+        ['الهجرة', 'الانقلاب الشمسي', 'تتويج ملك', 'كسوف'],
+        'تبدأ السنوات الهجرية من الهجرة النبوية.',
+      ),
+    },
   ),
   Q(
     'a01',
@@ -132,7 +224,18 @@ final questions = <Q>[
     ],
     2,
     'Age counts the completed years first.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'العمر بالسنوات يحسب:',
+        [
+          'عدد السنوات التي بدأت',
+          'الأشهر فقط',
+          'السنوات المكتملة فقط',
+          'الأسابيع فقط',
+        ],
+        'يحسب العمر السنوات المكتملة أولاً.',
+      ),
+    },
   ),
   Q(
     'a02',
@@ -141,7 +244,13 @@ final questions = <Q>[
     ['months and days', 'hours and minutes', 'weeks only', 'seconds'],
     0,
     'The remainder splits into months and days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'بعد السنوات يحسب التطبيق:',
+        ['الأشهر والأيام', 'الساعات والدقائق', 'الأسابيع فقط', 'الثواني'],
+        'يقسم الباقي إلى أشهر وأيام.',
+      ),
+    },
   ),
   Q(
     'a03',
@@ -155,7 +264,18 @@ final questions = <Q>[
     ],
     3,
     'The countdown runs to the next birthday.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'العد التنازلي لعيد الميلاد يحسب:',
+        [
+          'كل الأيام منذ ولادتك',
+          'سنوات كاملة',
+          'أشهر قمرية',
+          'الأيام حتى عيد الميلاد التالي',
+        ],
+        'يستمر العد حتى عيد الميلاد التالي.',
+      ),
+    },
   ),
   Q(
     'a04',
@@ -169,7 +289,18 @@ final questions = <Q>[
     ],
     1,
     'Total months = years x 12 plus months.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'إجمالي أشهر العمر يساوي:',
+        [
+          'السنوات زائد الأشهر',
+          'السنوات مضروبة في 12 زائد الأشهر',
+          'الأشهر زائد الأيام',
+          'الأيام مقسومة على 7',
+        ],
+        'إجمالي الأشهر يساوي السنوات مضروبة في 12 زائد الأشهر.',
+      ),
+    },
   ),
   Q(
     'a05',
@@ -178,7 +309,13 @@ final questions = <Q>[
     ['2025', '2027', '2026', '2024'],
     2,
     '2000 + 26 = 2026.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'من ولد في فبراير 2000 يتم 26 عاماً في:',
+        ['2025', '2027', '2026', '2024'],
+        '2000 زائد 26 يساوي 2026.',
+      ),
+    },
   ),
   Q(
     'a06',
@@ -187,7 +324,18 @@ final questions = <Q>[
     ['your phone contacts', 'photos', 'messages', 'saved birthdays'],
     3,
     'Save birthdays to track ages for each person.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يخزن تبويب الأشخاص:',
+        [
+          'جهات اتصال هاتفك',
+          'الصور',
+          'الرسائل',
+          'أعياد الميلاد المحفوظة',
+        ],
+        'احفظ أعياد الميلاد لمتابعة عمر كل شخص.',
+      ),
+    },
   ),
   Q(
     'a07',
@@ -201,7 +349,18 @@ final questions = <Q>[
     ],
     0,
     'Convert any date between the two calendars.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'تبويب التحويل يحول:',
+        [
+          'التواريخ الميلادية إلى هجرية',
+          'السنوات الكاملة إلى أسابيع فقط',
+          'الأيام إلى ساعات',
+          'الأشهر إلى ثوانٍ',
+        ],
+        'حول أي تاريخ بين التقويمين.',
+      ),
+    },
   ),
   Q(
     'a08',
@@ -215,7 +374,18 @@ final questions = <Q>[
     ],
     1,
     'Pick a date to see the age then.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'حساب العمر في تاريخ ماضٍ يستخدم:',
+        [
+          'اليوم الحالي فقط',
+          'أي تاريخ تختاره',
+          'السنة التالية فقط',
+          'منتصف الليل فقط',
+        ],
+        'اختر تاريخاً لترى العمر حينها.',
+      ),
+    },
   ),
   Q(
     'a09',
@@ -229,7 +399,18 @@ final questions = <Q>[
     ],
     0,
     'The birth date alone gives the exact age.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'العمر الدقيق يحتاج إلى:',
+        [
+          'تاريخ الميلاد',
+          'مستشفى الولادة',
+          'وزن الولادة',
+          'المنطقة الزمنية للولادة',
+        ],
+        'تاريخ الميلاد وحده يكفي لحساب العمر الدقيق.',
+      ),
+    },
   ),
   Q(
     'a10',
@@ -238,7 +419,13 @@ final questions = <Q>[
     ['first year', 'second year', 'third year', 'tenth month'],
     1,
     'After one completed year, the second year begins.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'الطفل الذي أتم عاماً واحداً هو في:',
+        ['عامه الأول', 'عامه الثاني', 'عامه الثالث', 'شهره العاشر'],
+        'بعد اكتمال السنة الأولى تبدأ السنة الثانية.',
+      ),
+    },
   ),
   Q(
     'x01',
@@ -247,7 +434,13 @@ final questions = <Q>[
     ['in the cloud', 'with contacts', 'on a server', 'on the device'],
     3,
     'Works offline, no account; data stays on the device.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'تبقى أعياد الميلاد المحفوظة:',
+        ['في السحابة', 'مع جهات الاتصال', 'على خادم', 'على الجهاز'],
+        'يعمل دون إنترنت ودون حساب، وتبقى البيانات على الجهاز.',
+      ),
+    },
   ),
   Q(
     'x02',
@@ -261,7 +454,18 @@ final questions = <Q>[
     ],
     2,
     'Exact ages in both calendars from the birth date.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يقدم هذا التطبيق:',
+        [
+          'الأبراج',
+          'مستندات قانونية رسمية',
+          'أعماراً دقيقة بالتقويمين',
+          'خرائط النجوم',
+        ],
+        'أعمار دقيقة بالتقويمين انطلاقاً من تاريخ الميلاد.',
+      ),
+    },
   ),
   Q(
     'x03',
@@ -275,7 +479,18 @@ final questions = <Q>[
     ],
     2,
     'Six languages, with full right-to-left layout for Arabic and Urdu.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'لغات التطبيق تشمل:',
+        [
+          'الإنجليزية فقط',
+          'العربية فقط',
+          'الإنجليزية والعربية والتركية والأردية والإندونيسية والفرنسية',
+          'الفرنسية فقط',
+        ],
+        'ست لغات مع واجهة كاملة من اليمين إلى اليسار للعربية والأردية.',
+      ),
+    },
   ),
   Q(
     'x04',
@@ -289,7 +504,18 @@ final questions = <Q>[
     ],
     3,
     'Back up the saved data and restore it later.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يتيح لك تبويب النسخ الاحتياطي:',
+        [
+          'النشر على الإنترنت',
+          'مزامنة جهات الاتصال',
+          'طباعة ألبومات صور العائلة',
+          'الاحتفاظ بنسخة من بياناتك',
+        ],
+        'انسخ بياناتك المحفوظة واستعدها لاحقاً.',
+      ),
+    },
   ),
   Q(
     'x05',
@@ -303,7 +529,18 @@ final questions = <Q>[
     ],
     2,
     'A built-in list of famous birthdays for reference.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'أعياد ميلاد المشاهير في التطبيق هي:',
+        [
+          'جهات اتصالك',
+          'عطلات عامة ودينية',
+          'تواريخ مرجعية مدمجة',
+          'أوقات الصلاة',
+        ],
+        'قائمة مدمجة بأعياد ميلاد المشاهير للاطلاع.',
+      ),
+    },
   ),
   Q(
     'x06',
@@ -312,7 +549,13 @@ final questions = <Q>[
     ['an internet link', 'a phone sync', 'a subscription', 'no account'],
     3,
     'No account, no sign-up; works offline.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يحتاج هذا التطبيق إلى:',
+        ['اتصال بالإنترنت', 'مزامنة الهاتف', 'اشتراك', 'لا يحتاج إلى حساب'],
+        'لا حساب ولا تسجيل، ويعمل دون إنترنت.',
+      ),
+    },
   ),
   Q(
     'x07',
@@ -321,7 +564,18 @@ final questions = <Q>[
     ['the daily prayer times', 'upcoming birthdays', 'appointments', 'sales'],
     1,
     'Birthday reminders come from the saved people.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'يمكن للإشعارات أن تذكرك بـ:',
+        [
+          'أوقات الصلاة اليومية',
+          'أعياد الميلاد القادمة',
+          'المواعيد',
+          'التخفيضات',
+        ],
+        'تأتي تذكيرات أعياد الميلاد من الأشخاص المحفوظين.',
+      ),
+    },
   ),
   Q(
     'x08',
@@ -335,7 +589,18 @@ final questions = <Q>[
     ],
     0,
     'Check ages and birthdays in either calendar.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'استخدام مناسب لهذا التطبيق هو:',
+        [
+          'التحقق من عيد ميلاد هجري',
+          'حفظ المستندات',
+          'قراءة الأبراج',
+          'التخطيط لوجبات العائلة الأسبوعية',
+        ],
+        'تحقق من الأعمار وأعياد الميلاد في كلا التقويمين.',
+      ),
+    },
   ),
   Q(
     'x09',
@@ -349,7 +614,18 @@ final questions = <Q>[
     ],
     0,
     'Share the age summary with someone.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'خيار المشاركة يرسل:',
+        [
+          'ملخص العمر',
+          'قائمة جهات اتصالك كاملة',
+          'موقعك',
+          'التطبيق كله',
+        ],
+        'شارك ملخص العمر مع من تريد.',
+      ),
+    },
   ),
   Q(
     'x10',
@@ -358,7 +634,18 @@ final questions = <Q>[
     ['rough estimates only', 'rounded to weeks', 'random', 'exact by calendar'],
     3,
     'Calendar arithmetic gives exact dates.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'النتائج هنا:',
+        [
+          'تقديرات تقريبية فقط',
+          'مقربة إلى أسابيع',
+          'عشوائية',
+          'دقيقة حسب التقويم',
+        ],
+        'الحساب التقويمي يعطي تواريخ دقيقة.',
+      ),
+    },
   ),
   Q(
     'h11',
@@ -367,7 +654,13 @@ final questions = <Q>[
     ['1448-06-12', '1447-06-21', '1448-12-21', '1448-06-21'],
     3,
     'The Umm al-Qura table gives 1448-06-21 for 2026-12-01.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، يقابل 1 ديسمبر 2026 التاريخ الهجري:',
+        ['1448-06-12', '1447-06-21', '1448-12-21', '1448-06-21'],
+        'يعطي جدول أم القرى التاريخ 1448-06-21 لتاريخ 2026-12-01.',
+      ),
+    },
   ),
   Q(
     'h12',
@@ -376,7 +669,13 @@ final questions = <Q>[
     ['June 26, 2025', 'January 1, 2026', 'December 1, 2026', 'June 16, 2026'],
     3,
     'The table maps 1448-01-01 to 2026-06-16.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، يوافق 1 محرم 1448:',
+        ['26 يونيو 2025', '1 يناير 2026', '1 ديسمبر 2026', '16 يونيو 2026'],
+        'يقابل الجدول 1448-01-01 تاريخ 2026-06-16.',
+      ),
+    },
   ),
   Q(
     'h13',
@@ -385,7 +684,13 @@ final questions = <Q>[
     ['28 days', '29 days', '31 days', '30 days'],
     3,
     'The table gives Ramadan 1447 a length of 30 days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، عدد أيام شهر رمضان 1447 هو:',
+        ['28 يوماً', '29 يوماً', '31 يوماً', '30 يوماً'],
+        'يعطي الجدول لرمضان 1447 طولاً قدره 30 يوماً.',
+      ),
+    },
   ),
   Q(
     'h14',
@@ -394,7 +699,13 @@ final questions = <Q>[
     ['355 days', '353 days', '354 days', '356 days'],
     0,
     'Summing the twelve months of 1447 in the table gives 355 days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، مجموع أيام السنة الهجرية 1447 هو:',
+        ['355 يوماً', '353 يوماً', '354 يوماً', '356 يوماً'],
+        'جمع أشهر سنة 1447 الاثني عشر في الجدول يعطي 355 يوماً.',
+      ),
+    },
   ),
   Q(
     'h15',
@@ -403,7 +714,13 @@ final questions = <Q>[
     ['29 days', '28 days', '30 days', '31 days'],
     0,
     'The table gives Muharram 1448 a length of 29 days.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، عدد أيام محرم 1448 هو:',
+        ['29 يوماً', '28 يوماً', '30 يوماً', '31 يوماً'],
+        'يعطي الجدول لمحرم 1448 طولاً قدره 29 يوماً.',
+      ),
+    },
   ),
   Q(
     'a11',
@@ -412,7 +729,13 @@ final questions = <Q>[
     ['Ramadan 1420', 'Muharram 1420', 'Shawwal 1420', 'Ramadan 1421'],
     0,
     'The table converts 2000-01-01 to 1420-09-24, in Ramadan 1420.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'في هذا التطبيق، من ولد في 1 يناير 2000 ولد في الشهر الهجري:',
+        ['رمضان 1420', 'محرم 1420', 'شوال 1420', 'رمضان 1421'],
+        'يحول الجدول تاريخ 2000-01-01 إلى 1420-09-24 أي في رمضان 1420.',
+      ),
+    },
   ),
   Q(
     'h16',
@@ -421,7 +744,13 @@ final questions = <Q>[
     ['1356 to 1500', '1300 to 1500', '1000 to 2000', '1400 to 1450'],
     1,
     'The pickers allow 1300 to 1500 AH; the official table itself covers 1356-1500.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'تتيح منتقيات السنوات في هذا التطبيق السنوات الهجرية من:',
+        ['1356 إلى 1500', '1300 إلى 1500', '1000 إلى 2000', '1400 إلى 1450'],
+        'تتيح المنتقيات من 1300 إلى 1500 هـ، بينما يغطي الجدول الرسمي نفسه من 1356 إلى 1500 هـ.',
+      ),
+    },
   ),
   Q(
     'h17',
@@ -435,6 +764,17 @@ final questions = <Q>[
     ],
     2,
     'Outside 1356-1500 AH a tabular civil calendar approximates the date.',
-    _app,
+    l10n: {
+      'ar': QContent(
+        'خارج نطاق جدول أم القرى يحول التطبيق التواريخ باستخدام:',
+        [
+          'لا يوجد تحويل إطلاقاً',
+          'رؤية الهلال عبر الأقمار الصناعية',
+          'تقويم مدني جدولي',
+          'التقويم اليوليوسي',
+        ],
+        'خارج الفترة من 1356 إلى 1500 هـ يقرب التقويم المدني الجدولي التاريخ.',
+      ),
+    },
   ),
 ];

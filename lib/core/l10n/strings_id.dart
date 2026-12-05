@@ -167,6 +167,7 @@ const Map<String, String> stringsId = {
   'quizFinish': 'Selesai',
   'quizProgress': 'Soal {i} dari {n}',
   'quizSource': 'Sumber',
+  'quizSrcApp': 'Aturan aplikasi dan konten di dalamnya',
   'catAll': 'Semua topik',
   'catHijri': 'Kalender Hijriah',
   'catAge': 'Usia',

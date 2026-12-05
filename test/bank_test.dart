@@ -41,4 +41,15 @@ void main() {
     }
     expect(longest / questions.length, lessThanOrEqualTo(0.45));
   });
+
+  test('every question has a full Arabic translation', () {
+    for (final q in questions) {
+      final ar = q.l10n['ar'];
+      expect(ar, isNotNull, reason: '${q.id} missing ar');
+      expect(ar!.choices.length, q.choices.length, reason: q.id);
+      expect(ar.choices.toSet().length, ar.choices.length, reason: '${q.id} duplicate ar choices');
+      expect(ar.q.trim().isNotEmpty, isTrue, reason: q.id);
+      expect(ar.expl.trim().isNotEmpty, isTrue, reason: q.id);
+    }
+  });
 }

@@ -169,6 +169,7 @@ const Map<String, String> stringsTr = {
   'quizFinish': 'Bitir',
   'quizProgress': 'Soru {i} / {n}',
   'quizSource': 'Kaynak',
+  'quizSrcApp': 'Uygulama kuralları ve uygulama içeriği',
   'catAll': 'Tüm konular',
   'catHijri': 'Hicri takvim',
   'catAge': 'Yaş',

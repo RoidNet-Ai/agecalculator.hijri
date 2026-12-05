@@ -169,6 +169,7 @@ const Map<String, String> stringsUr = {
   'quizFinish': 'ختم کریں',
   'quizProgress': 'سوال {i} از {n}',
   'quizSource': 'ماخذ',
+  'quizSrcApp': 'ایپ کے اصول اور ایپ کا مواد',
   'catAll': 'تمام موضوعات',
   'catHijri': 'ہجری کیلنڈر',
   'catAge': 'عمر',
