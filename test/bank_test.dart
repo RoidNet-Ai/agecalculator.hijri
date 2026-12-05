@@ -42,14 +42,24 @@ void main() {
     expect(longest / questions.length, lessThanOrEqualTo(0.45));
   });
 
-  test('every question has a full Arabic translation', () {
+  test('every question has a full translation in all shipped languages', () {
+    for (final lang in ['ar', 'tr', 'ur', 'id', 'fr']) {
+      for (final q in questions) {
+        final c = q.l10n[lang];
+        expect(c, isNotNull, reason: '${q.id} missing $lang');
+        expect(c!.choices.length, q.choices.length, reason: '${q.id} $lang');
+        expect(c.choices.toSet().length, c.choices.length,
+            reason: '${q.id} duplicate $lang choices');
+        expect(c.q.trim().isNotEmpty, isTrue, reason: '${q.id} $lang');
+        expect(c.expl.trim().isNotEmpty, isTrue, reason: '${q.id} $lang');
+      }
+    }
+  });
+
+  test('every question names a real source (not the old app label)', () {
     for (final q in questions) {
-      final ar = q.l10n['ar'];
-      expect(ar, isNotNull, reason: '${q.id} missing ar');
-      expect(ar!.choices.length, q.choices.length, reason: q.id);
-      expect(ar.choices.toSet().length, ar.choices.length, reason: '${q.id} duplicate ar choices');
-      expect(ar.q.trim().isNotEmpty, isTrue, reason: q.id);
-      expect(ar.expl.trim().isNotEmpty, isTrue, reason: q.id);
+      expect(q.src, isNot('quizSrcApp'), reason: q.id);
+      expect(q.src.trim().length, greaterThan(3), reason: q.id);
     }
   });
 }

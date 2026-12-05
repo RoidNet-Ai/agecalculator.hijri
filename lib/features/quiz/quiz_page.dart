@@ -145,7 +145,7 @@ class _QuizPageState extends State<QuizPage> {
           Text(c.expl, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 4),
           Text(
-            '${t('quizSource')}: ${t(q.src)}',
+            '${t('quizSource')}: ${q.src}',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
