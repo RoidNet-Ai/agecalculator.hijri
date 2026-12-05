@@ -32,7 +32,11 @@ class PurchaseService {
   }
 
   void _apply(CustomerInfo info) {
-    isPro.value = info.entitlements.active.containsKey(IAPConfig.entitlement);
+    final active = info.entitlements.active;
+    isPro.value =
+        active.containsKey(IAPConfig.entitlement) ||
+        active.containsKey(IAPConfig.removeAdsEntitlement) ||
+        info.allPurchasedProductIdentifiers.contains(IAPConfig.removeAdsId);
   }
 
   /// The package to sell, from the current offering. Prefers the lifetime
