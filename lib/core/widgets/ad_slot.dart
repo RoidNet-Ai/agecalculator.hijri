@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +19,16 @@ class _AdSlotState extends State<AdSlot> {
   BannerAd? _ad;
   bool _loaded = false;
   bool _requested = false;
+  // Retry a failed banner: 30 s, 60 s, then every 5 min, five retries max.
+  static const _backoff = [
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+  ];
+  int _attempts = 0;
+  Timer? _retryTimer;
 
   @override
   void initState() {
@@ -50,9 +62,18 @@ class _AdSlotState extends State<AdSlot> {
         onAdLoaded: (_) {
           if (mounted) setState(() => _loaded = true);
         },
-        onAdFailedToLoad: (ad, _) {
+        onAdFailedToLoad: (ad, error) {
+          debugPrint('Banner failed ({error.code}): {error.message}');
           ad.dispose();
           if (mounted) setState(() => _ad = null);
+          if (mounted && _attempts < _backoff.length) {
+            _retryTimer?.cancel();
+            _retryTimer = Timer(_backoff[_attempts++], () {
+              if (!mounted) return;
+              _requested = false;
+              _maybeLoad();
+            });
+          }
         },
       ),
     );
@@ -70,6 +91,7 @@ class _AdSlotState extends State<AdSlot> {
 
   @override
   void dispose() {
+    _retryTimer?.cancel();
     PurchaseService.instance.isPro.removeListener(_onPro);
     AdConfig.ready.removeListener(_maybeLoad);
     _ad?.dispose();

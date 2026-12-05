@@ -41,9 +41,7 @@ final _router = GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [
-            GoRoute(path: '/quiz', builder: (_, _) => const QuizPage()),
-          ],
+          routes: [GoRoute(path: '/quiz', builder: (_, _) => const QuizPage())],
         ),
         StatefulShellBranch(
           routes: [

@@ -11,6 +11,7 @@
 class IAPConfig {
   static const String removeAdsId = 'com.roidnet.agecalculator.remove_ads';
   static const String proLifetimeId = 'com.roidnet.agecalculator.pro_lifetime';
+
   /// Entitlements: "remove_ads" holds the remove_ads products, "pro" holds
   /// pro_lifetime. Both turn ads off in this app.
   static const String entitlement = 'pro';
