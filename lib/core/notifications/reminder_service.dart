@@ -81,14 +81,14 @@ class ReminderService {
       final s = stringsFor(app.localeCode);
       final today = todayDate();
       final now = tz.TZDateTime.now(tz.local);
-      const details = NotificationDetails(
+      final details = NotificationDetails(
         android: AndroidNotificationDetails(
           'birthdays',
-          'Birthday reminders',
+          s.tr('notifChannelName'),
           importance: Importance.high,
           priority: Priority.high,
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       );
       var slot = 0;
       for (final p in app.people) {

@@ -124,6 +124,7 @@ const Map<String, String> stringsId = {
   'send': 'Kirim',
   'ourApps': 'Aplikasi lainnya',
   'ourChannel': 'Saluran WhatsApp',
+  'notifChannelName': 'Pengingat ulang tahun',
   'ourChannelSub': 'Kabar dan aplikasi baru',
   'sectionLegal': 'Legal',
   'privacyPolicy': 'Kebijakan privasi',

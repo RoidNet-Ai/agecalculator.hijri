@@ -124,6 +124,7 @@ const Map<String, String> stringsTr = {
   'send': 'Gönder',
   'ourApps': 'Diğer uygulamalar',
   'ourChannel': 'WhatsApp kanalı',
+  'notifChannelName': 'Doğum günü hatırlatıcıları',
   'ourChannelSub': 'Haberler ve yeni uygulamalar',
   'sectionLegal': 'Yasal',
   'privacyPolicy': 'Gizlilik politikası',

@@ -126,6 +126,7 @@ const Map<String, String> stringsFr = {
   'send': 'Envoyer',
   'ourApps': 'Autres applications',
   'ourChannel': 'Chaîne WhatsApp',
+  'notifChannelName': "Rappels d'anniversaires",
   'ourChannelSub': 'Actualités et nouvelles applications',
   'sectionLegal': 'Mentions légales',
   'privacyPolicy': 'Politique de confidentialité',

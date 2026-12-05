@@ -125,6 +125,7 @@ const Map<String, String> stringsUr = {
   'send': 'بھیجیں',
   'ourApps': 'مزید ایپس',
   'ourChannel': 'واٹس ایپ چینل',
+  'notifChannelName': 'سالگرہ کی یاد دہانیاں',
   'ourChannelSub': 'خبریں اور نئی ایپس',
   'sectionLegal': 'قانونی',
   'privacyPolicy': 'پرائیویسی پالیسی',
