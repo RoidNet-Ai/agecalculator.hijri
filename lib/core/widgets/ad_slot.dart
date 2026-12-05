@@ -63,7 +63,7 @@ class _AdSlotState extends State<AdSlot> {
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
-          debugPrint('Banner failed ({error.code}): {error.message}');
+          debugPrint('Banner failed (${error.code}): ${error.message}');
           ad.dispose();
           if (mounted) setState(() => _ad = null);
           if (mounted && _attempts < _backoff.length) {
