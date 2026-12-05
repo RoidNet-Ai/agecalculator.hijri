@@ -37,6 +37,34 @@ class Q {
   QContent forLang(String code) => l10n[code] ?? QContent(q, choices, expl);
 }
 
+/// Localized display name for a source label. Proper names (Britannica,
+/// timeanddate.com) stay as-is; the Quran citation and the Umm al-Qura
+/// calendar get per-language forms so non-English UIs read naturally.
+String localizedSrc(String src, String code) {
+  switch (src) {
+    case 'Quran 9:36':
+      const m = {
+        'ar': 'القرآن 9:36',
+        'tr': "Kur'an 9:36",
+        'ur': 'قرآن 9:36',
+        'id': "Al-Qur'an 9:36",
+        'fr': 'Coran 9:36',
+      };
+      return m[code] ?? src;
+    case 'Umm al-Qura calendar':
+      const m = {
+        'ar': 'تقويم أم القرى',
+        'tr': "Ümmü'l-Kura takvimi",
+        'ur': 'ام القری کیلنڈر',
+        'id': 'Kalender Umm al-Qura',
+        'fr': 'Calendrier Umm al-Qura',
+      };
+      return m[code] ?? src;
+    default:
+      return src;
+  }
+}
+
 final questions = <Q>[
   Q(
     'h01',
