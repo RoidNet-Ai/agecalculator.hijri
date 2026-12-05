@@ -12,7 +12,7 @@ class AdConfig {
   /// True when iOS tracking permission was not granted: request non-personalized ads.
   static bool nonPersonalized = false;
 
-  static const bool adsEnabled = true;
+  static const bool adsEnabled = false; // OFF until the owner confirms his own AdMob IDs
 
   static const String _bannerAndroidReal =
       'ca-app-pub-1953373847953177/2338713015';

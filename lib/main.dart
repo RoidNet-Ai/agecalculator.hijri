@@ -17,6 +17,7 @@ import 'core/state/app_store.dart';
 Future<void> _startMonetisation() async {
   try {
     await PurchaseService.instance.init();
+    if (!AdConfig.adsEnabled) return; // ads are off: no consent, no SDK
     if (PurchaseService.instance.isPro.value) return; // no ads, no consent
     // UMP consent comes first; ads only start when consent allows.
     final completer = Completer<void>();
