@@ -1,32 +1,32 @@
-🎂 Calcul d'âge Hégire Grégorien : votre âge exact dans deux calendriers
+Calcul d'âge Hégire Grégorien : votre âge exact dans deux calendriers
 
 Entrez votre date de naissance dans le calendrier grégorien ou hégirien. Le calculateur d'âge vous donne aussitôt votre âge en années, mois et jours, avec un compteur de secondes en direct.
 
-✅ Calcul d'âge hégirien : date de naissance et âge hégiriens
-✅ Calcul d'âge grégorien : années, mois, semaines, jours, heures et minutes
-✅ Convertisseur de dates : grégorien vers hégirien et hégirien vers grégorien
-✅ Compte à rebours : prochain anniversaire grégorien et hégirien
-✅ Rappel d'anniversaire : notification la veille et le jour même
-✅ Nombre de jours entre deux dates
-✅ Fêtes islamiques : début du ramadan, Aïd el-Fitr, Aïd el-Adha, jour de Arafat, Achoura, Nouvel an hégirien
-✅ Carte d'âge : partagez votre âge en image
-✅ Sans compte, le calcul fonctionne sans connexion
+Calcul d'âge hégirien : date de naissance et âge hégiriens
+Calcul d'âge grégorien : années, mois, semaines, jours, heures et minutes
+Convertisseur de dates : grégorien vers hégirien et hégirien vers grégorien
+Compte à rebours : prochain anniversaire grégorien et hégirien
+Rappel d'anniversaire : notification la veille et le jour même
+Nombre de jours entre deux dates
+Fêtes islamiques : début du ramadan, Aïd el-Fitr, Aïd el-Adha, jour de Arafat, Achoura, Nouvel an hégirien
+Carte d'âge : partagez votre âge en image
+Sans compte, le calcul fonctionne sans connexion
 
-📅 ÂGE HÉGIRIEN ET GRÉGORIEN
+ÂGE HÉGIRIEN ET GRÉGORIEN
 Le calendrier hégirien suit Oumm al-Qura (1356-1500 H). Vous pouvez décaler la date hégirienne de quelques jours pour suivre l'observation de la lune dans votre pays. Pratique pour connaître la date hijri d'aujourd'hui.
 
-🎉 ANNIVERSAIRES DE VOS PROCHES
+ANNIVERSAIRES DE VOS PROCHES
 Enregistrez les anniversaires de la famille et des amis. La liste est triée du plus proche au plus lointain, ou par nom et par âge.
 
-🔄 CONVERTISSEUR DE DATES
+CONVERTISSEUR DE DATES
 Un document demande une date hégirienne ? Convertissez une date grégorienne en date hégirienne, ou l'inverse, puis copiez le résultat d'un geste.
 
-📊 VOTRE VIE EN CHIFFRES
+VOTRE VIE EN CHIFFRES
 Mois, semaines, jours, heures, minutes et secondes vécus. Votre 10 000e jour, votre signe du zodiaque et le jour de la semaine de votre naissance.
 
 Utile pour les formulaires, candidatures, visas, documents de voyage, dossiers médicaux et arbres généalogiques.
 
-🔒 CONFIDENTIALITÉ
+CONFIDENTIALITÉ
 Aucun compte requis. Votre date de naissance et votre liste d'anniversaires restent sur votre appareil. Le calculateur, le compte à rebours et le convertisseur fonctionnent sans connexion. L'application affiche des publicités Google AdMob qui peuvent utiliser l'identifiant publicitaire de votre appareil. Un achat unique permet de les supprimer.
 
 Langues : français, English, العربية, اردو, Türkçe, Bahasa Indonesia.

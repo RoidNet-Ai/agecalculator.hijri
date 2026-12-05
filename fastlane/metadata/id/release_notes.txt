@@ -1,8 +1,8 @@
 Rilis baru
 
-✅ Kalkulator umur Hijriah dan Masehi
-✅ Umur saya berapa, dengan penghitung detik langsung
-✅ Hitung mundur ulang tahun dan pengingat
-✅ Konversi tanggal Masehi ke Hijriah dan sebaliknya
-✅ Hari besar Islam, selisih dua tanggal, kartu umur
-✅ Tersedia dalam Bahasa Indonesia
+Kalkulator umur Hijriah dan Masehi
+Umur saya berapa, dengan penghitung detik langsung
+Hitung mundur ulang tahun dan pengingat
+Konversi tanggal Masehi ke Hijriah dan sebaliknya
+Hari besar Islam, selisih dua tanggal, kartu umur
+Tersedia dalam Bahasa Indonesia
