@@ -10,6 +10,7 @@
 /// Without a key purchases are simply unavailable and ads show as normal.
 class IAPConfig {
   static const String removeAdsId = 'com.roidnet.agecalculator.remove_ads';
+  static const String proLifetimeId = 'com.roidnet.agecalculator.pro_lifetime';
   static const String entitlement = 'pro';
 
   static const String androidKey = String.fromEnvironment(

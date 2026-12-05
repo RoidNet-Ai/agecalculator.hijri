@@ -36,13 +36,17 @@ class PurchaseService {
   }
 
   /// The package to sell, from the current offering. Prefers the lifetime
-  /// package, then a package whose product id is [IAPConfig.removeAdsId],
+  /// package whose id is [IAPConfig.proLifetimeId], then the lifetime package,
+  /// then a package whose product id is [IAPConfig.removeAdsId],
   /// then the first one. Null when offerings are unavailable.
   Future<Package?> removeAdsPackage() async {
     if (!_configured) return null;
     try {
       final current = (await Purchases.getOfferings()).current;
       if (current == null) return null;
+      for (final p in current.availablePackages) {
+        if (p.storeProduct.identifier == IAPConfig.proLifetimeId) return p;
+      }
       if (current.lifetime != null) return current.lifetime;
       for (final p in current.availablePackages) {
         if (p.storeProduct.identifier.contains('remove_ads')) return p;
