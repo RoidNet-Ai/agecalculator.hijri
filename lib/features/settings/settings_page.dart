@@ -369,7 +369,7 @@ class SettingsPage extends ConsumerWidget {
                   ShareParams(
                     text: context.tr('shareText', {
                       'name': context.tr('appName'),
-                      'url': AppConfig.playStoreUrl,
+                      'url': Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl,
                     }),
                     sharePositionOrigin: box == null
                         ? null
