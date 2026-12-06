@@ -38,3 +38,5 @@ within about a day of the observed calendar.
 - `ci.yml`: analyze, test and a debug-signed release APK on every push to `main`
 - `android_release.yml`: manual signed release (needs the KEYSTORE_* secrets; Telegram delivery needs the TELEGRAM_* secrets)
 - Store screenshots: `GENERATE_SCREENSHOTS=1 flutter test test/screenshots_test.dart --update-goldens`
+
+Versioning: `pubspec.yaml` 1.0.0+1 is a placeholder; `android_release.yml` sets version name/code from its manual workflow inputs at build time (internal builds have used vc3-vc6).
