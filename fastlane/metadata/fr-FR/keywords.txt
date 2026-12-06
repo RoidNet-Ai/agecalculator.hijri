@@ -1,1 +1,1 @@
-calculateur,calendrier,ramadan,aïd,rappel,compte à rebours,jours entre dates,date hijri,naissance
+âge,calculateur,hégire,anniversaire,compte à rebours,date,convertisseur

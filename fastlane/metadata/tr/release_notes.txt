@@ -1,8 +1,8 @@
-Yeni sürüm
+🎉 Yenilikler
 
-Hicri ve Miladi yaş hesaplama
-Saniye sayacıyla kaç yaşındayım
-Doğum günü geri sayımı ve hatırlatıcılar
-Hicri Miladi tarih çevirme, dini günler
-İki tarih arası gün hesaplama, yaş kartı paylaşma
-Türkçe dahil 6 dil
+✅ Hicri ve Miladi yaş hesaplama yan yana
+✅ Hatırlatıcılı doğum günü geri sayımı ve ana ekran widget'ı
+✅ Dini günlerle Hicri tarih çevirici
+✅ Doğum günü listenizi yedekleyin ve geri yükleyin
+✅ 6 dilde arayüz, açık ve koyu tema
+⭐ Beğendiniz mi? Puanınız büyümemize yardımcı olur!

@@ -1,34 +1,71 @@
-Yaş Hesaplama Hicri Miladi: tam yaşınızı iki takvimde görün
+🎂 Yaş Hesaplama Hicri Miladi - İki takvimde tam yaşınız
 
-Yaş hesaplama uygulaması ile doğum tarihinizi Miladi veya Hicri takvimde girin. Kaç yaşındayım sorusunun cevabı yıl, ay ve gün olarak anında gelir. Üstelik yaşadığınız saniyeler canlı olarak akar.
+Kaç yaşındayım? Bu yaş hesaplama uygulaması tek dokunuşla cevaplar. Doğum tarihinizi girin, yıl, ay ve gün olarak tam yaşınızı HEM Miladi HEM Hicri takvimde görün. Hicri yaş hesaplama ve normal doğum tarihi hesaplama tek uygulamada.
 
-Hicri yaş hesaplama: Hicri doğum tarihi ve Hicri yaş
-Miladi yaş hesaplama: yıl, ay, hafta, gün, saat ve dakika
-Hicri Miladi çevirme: iki yönde tarih çevirici
-Doğum günü geri sayım: sonraki Miladi ve Hicri doğum günü
-Doğum günü hatırlatıcı: bir gün önce ve gününde bildirim
-İki tarih arası gün hesaplama
-Dini günler: Ramazan, Ramazan Bayramı, Kurban Bayramı, Arefe, Aşure, Hicri yılbaşı
-Yaş kartı: yaşınızı resim olarak paylaşın
-Hesap yok, kayıt yok, hesaplama internetsiz çalışır
+✅ Yaş hesaplama: Hicri ve Miladi yan yana
+✅ Kaç yaşındayım: doğum tarihinden yıl, ay ve gün
+✅ Doğum günü geri sayım: sonraki Hicri ve Miladi doğum günü
+✅ Hicri tarih çevirici: Hicri Miladi çevirme ve Miladi Hicri çevirme
+✅ Aile ve arkadaşlar için doğum günü hatırlatıcı listesi
+✅ Doğum günü bildirimleri
+✅ İnternetsiz çalışır, hesap yok, kayıt yok
 
-HİCRİ VE MİLADİ YAŞ
-Hicri takvim Ümmü'l-Kurâ esasına göre çalışır (1356-1500 H). Ülkenizdeki hilal gözlemine uymak için Hicri tarihi gün gün ileri geri ayarlayabilirsiniz.
+📅 İki Takvimde Yaş Hesaplama
 
-DOĞUM GÜNÜ SAYACI
-Aile ve arkadaşlarınızın doğum günlerini kaydedin. Liste, sırası en yakın olandan başlayarak dizilir. İsme, yaşa veya yaklaşan doğum gününe göre sıralayabilirsiniz.
+Çoğu yaş hesaplama uygulaması yalnız Miladi tarihi gösterir. Bu uygulama Hicri yaşınızı da gösterir, böylece İslami takvime göre kaç yaşında olduğunuzu bilirsiniz. Hicri yaş hesaplama Ümmü'l-Kurâ takvimine dayanır ve ülkenizdeki hilal gözlemine uymak için Hicri tarihi bir veya iki gün ileri geri ayarlayabilirsiniz.
 
-TARİH ÇEVİRİCİ
-Resmi bir belgede Hicri tarih mi gerekiyor? Miladi tarihi Hicri tarihe, Hicri tarihi Miladi tarihe çevirin. Sonucu tek dokunuşla kopyalayın.
+✅ Doğum tarihinden tam yaş: yıl, ay, gün
+✅ Miladi ve Hicri yaş birlikte
+✅ Toplam ay, hafta ve gün sayısı
+✅ Sadece bugün değil, seçtiğiniz herhangi bir tarihteki yaş
+✅ Yaşadığınız saniyelerin canlı sayacı
+✅ İki tarih arası gün farkı: yıl, ay ve gün olarak
+✅ Yaşınızı kart görseli olarak paylaşın
 
-SAYILARLA HAYATINIZ
-Yaşadığınız ay, hafta, gün, saat, dakika ve saniye. 10.000. gününüz ne zaman, burcunuz ne, hangi gün doğdunuz.
+🔄 Hicri Tarih Çevirici: Hicri Miladi Çevirme
 
-Yaş hesaplama okul formları, iş başvuruları, vize ve seyahat belgeleri, sağlık kayıtları ve aile ağacı için kullanışlıdır. Hicri yaş hesaplama, Hicri doğum tarihi istenen formlar için idealdir.
+Hicri tarihi Miladiye çevirmek mi gerekiyor? Yerleşik Hicri tarih çevirici ve İslami tarih çevirici, Hicri tarihi Miladi tarihe, Miladi tarihi Hicri tarihe tek dokunuşla çevirir. Haftanın gününü de gösterir, böylece çevirici formlar, belgeler ve planlar için kullanışlıdır.
 
-GİZLİLİK
-Hesap gerekmez. Doğum tarihiniz ve doğum günü listeniz cihazınızda kalır. Hesap makinesi, geri sayım ve çevirici internetsiz çalışır. Uygulama Google AdMob reklamları gösterir ve cihazınızın reklam kimliğini kullanabilir. Tek seferlik satın alma ile reklamları kaldırabilirsiniz.
+✅ Hicriden Miladiye çevirici
+✅ Miladiden Hicriye çevirici
+✅ Her tarih için haftanın günü
+✅ Ana ekranda bugünün Hicri ve Miladi tarihi
+✅ Sonucu tek dokunuşla kopyalayın
+✅ Ramazan, Ramazan Bayramı, Arefe günü, Kurban Bayramı ve Hicri yılbaşına geri sayım
 
-Dil desteği: Türkçe, English, العربية, اردو, Bahasa Indonesia, Français.
+🎉 Doğum Günü Geri Sayım ve Hatırlatıcı
+
+Sevdiklerinizi kaydedin, her biri için doğum günü geri sayımı görün. Geri sayım, sonraki doğum gününe Miladi ve Hicri takvimde kaç gün kaldığını ve kaç yaşına basacağını gösterir. Doğum günü hatırlatıcı listeniz en yakın olandan başlayarak sıralanır, hiçbir doğum gününü kaçırmazsınız.
+
+✅ Gün olarak doğum günü geri sayımı
+✅ Hatırlatıcı bildirimleri: bir gün önce ve gününde
+✅ Sonraki doğum günü, isim veya yaşa göre sıralama
+✅ Doğum günlerini Hicri veya Miladi tarihle kaydedin
+✅ Her kişinin yaşı her zaman güncel
+✅ Gizli: doğum günü listeniz telefonunuzda kalır
+
+📊 Sayılarla Hayatınız
+
+Kaç ay, hafta, gün, saat, dakika ve saniye yaşadınız. 10.000. gününüz ne zaman, hangi gün doğdunuz, burcunuz ne. Kilometre taşlarınız ve ünlü doğum günü arkadaşlarınız tek ekranda.
+
+🌍 Altı Dil, Açık ve Koyu Tema
+
+Uygulama Türkçe, English, العربية, اردو, Bahasa Indonesia ve Français dillerinde çalışır; Arapça ve Urduca için doğru sağdan sola düzen sunar. Açık tema, koyu tema veya telefonu takip et seçenekleri. Yazılar büyük ve yüksek kontrastlı, gündüz ve gece okunması kolay.
+
+✅ 6 dilde arayüz
+✅ Güçlü kontrastlı açık ve koyu tema
+✅ Sade, hızlı, dağınıklık yok
+
+💡 Bu Yaş Hesaplama Ne Zaman Lazım
+
+Okul formları, iş başvuruları, vize ve seyahat belgeleri, sağlık kayıtları ve aile ağacı için yaş hesaplama kullanın. Form Hicri yaş veya Hicri doğum tarihi istediğinde Hicri yaş hesaplama devreye girer. Geçmiş veya gelecek herhangi bir tarih için doğum tarihi hesaplama yapın. Yazmadan önce Hicri Miladi tarihi çevirici ile kontrol edin.
+
+🔒 Gizliliğiniz
+
+Hesap gerekmez. Doğum tarihiniz ve doğum günü listeniz cihazınızda kalır. Hesaplama, geri sayım ve çevirici internetsiz çalışır. Uygulama Google AdMob reklamları gösterir ve cihazınızın reklam kimliğini kullanabilir. Tek seferlik satın alma ile reklamları kaldırabilirsiniz.
+
+⭐ Yaş Hesaplama Uygulamasını İndirin
+
+Yaş hesaplama ve Hicri yaş hesaplama uygulamasını indirin, iki takvimde kaç yaşında olduğunuzu öğrenin, Hicri Miladi çevirme yapın, doğum günü geri sayım ve hatırlatıcınızı tek yerde tutun.
 
 Destek ve sorularınız için: info@roidnet.com

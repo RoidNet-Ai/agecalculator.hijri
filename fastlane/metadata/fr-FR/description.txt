@@ -1,34 +1,70 @@
-Calcul d'âge Hégire Grégorien : votre âge exact dans deux calendriers
+🎂 Calcul d'âge Hégire Grégorien - Votre âge exact dans deux calendriers
 
-Entrez votre date de naissance dans le calendrier grégorien ou hégirien. Le calculateur d'âge vous donne aussitôt votre âge en années, mois et jours, avec un compteur de secondes en direct.
+Quel âge ai-je ? Ce calculateur d'âge répond en un geste. Entrez votre date de naissance et voyez votre âge exact en années, mois et jours dans les DEUX calendriers : grégorien et hégirien, dans une seule application.
 
-Calcul d'âge hégirien : date de naissance et âge hégiriens
-Calcul d'âge grégorien : années, mois, semaines, jours, heures et minutes
-Convertisseur de dates : grégorien vers hégirien et hégirien vers grégorien
-Compte à rebours : prochain anniversaire grégorien et hégirien
-Rappel d'anniversaire : notification la veille et le jour même
-Nombre de jours entre deux dates
-Fêtes islamiques : début du ramadan, Aïd el-Fitr, Aïd el-Adha, jour de Arafat, Achoura, Nouvel an hégirien
-Carte d'âge : partagez votre âge en image
-Sans compte, le calcul fonctionne sans connexion
+✅ Calcul d'âge en hégirien et grégorien, côte à côte
+✅ Quel âge ai-je : années, mois et jours depuis la date de naissance
+✅ Compte à rebours jusqu'au prochain anniversaire hégirien et grégorien
+✅ Convertisseur de date hégirienne : hégire vers grégorien et grégorien vers hégire
+✅ Liste de rappel des anniversaires de la famille et des amis
+✅ Fonctionne hors ligne, sans compte, sans inscription
 
-ÂGE HÉGIRIEN ET GRÉGORIEN
-Le calendrier hégirien suit Oumm al-Qura (1356-1500 H). Vous pouvez décaler la date hégirienne de quelques jours pour suivre l'observation de la lune dans votre pays. Pratique pour connaître la date hijri d'aujourd'hui.
+📅 Calcul d'âge pour les deux calendriers
 
-ANNIVERSAIRES DE VOS PROCHES
-Enregistrez les anniversaires de la famille et des amis. La liste est triée du plus proche au plus lointain, ou par nom et par âge.
+La plupart des calculateurs d'âge n'affichent que la date grégorienne. Celui-ci montre aussi votre âge selon le calendrier islamique. Le calcul d'âge hégirien repose sur le calendrier Umm al-Qura et vous pouvez ajuster la date hégirienne d'un ou deux jours pour correspondre à votre pays.
 
-CONVERTISSEUR DE DATES
-Un document demande une date hégirienne ? Convertissez une date grégorienne en date hégirienne, ou l'inverse, puis copiez le résultat d'un geste.
+✅ Âge exact depuis la date de naissance : années, mois, jours
+✅ Âge grégorien et âge hégirien affichés ensemble
+✅ Totaux en mois, semaines et jours
+✅ Âge à la date de votre choix, pas seulement aujourd'hui
+✅ Compteur en direct des secondes vécues
+✅ Jours entre deux dates, avec années, mois et jours
+✅ Partagez votre âge en carte image
 
-VOTRE VIE EN CHIFFRES
-Mois, semaines, jours, heures, minutes et secondes vécus. Votre 10 000e jour, votre signe du zodiaque et le jour de la semaine de votre naissance.
+🔄 Convertisseur de date : hégire vers grégorien et retour
 
-Utile pour les formulaires, candidatures, visas, documents de voyage, dossiers médicaux et arbres généalogiques.
+Besoin de convertir une date hégirienne ou de trouver la date hijri du jour ? Le convertisseur intégré la transforme en date grégorienne, et inversement, en un geste. Il affiche aussi le jour de la semaine, pratique pour les formulaires, les documents et les projets.
 
-CONFIDENTIALITÉ
-Aucun compte requis. Votre date de naissance et votre liste d'anniversaires restent sur votre appareil. Le calculateur, le compte à rebours et le convertisseur fonctionnent sans connexion. L'application affiche des publicités Google AdMob qui peuvent utiliser l'identifiant publicitaire de votre appareil. Un achat unique permet de les supprimer.
+✅ Conversion hégire vers grégorien
+✅ Conversion grégorien vers hégire
+✅ Jour de la semaine pour chaque date
+✅ La date du jour en hégirien et grégorien sur l'écran d'accueil
+✅ Copie du résultat en un geste
+✅ Compte à rebours vers le Ramadan, l'Aïd al-Fitr, le jour d'Arafat, l'Aïd al-Adha et le Nouvel An islamique
 
-Langues : français, English, العربية, اردو, Türkçe, Bahasa Indonesia.
+🎉 Compte à rebours et rappel d'anniversaires
+
+Enregistrez vos proches et voyez le compte à rebours de chacun : jours restants avant le prochain anniversaire grégorien et hégirien, et âge atteint. Votre liste de rappel est triée par anniversaire le plus proche : vous n'en manquez aucun.
+
+✅ Compte à rebours en jours
+✅ Rappels : la veille et le jour même
+✅ Tri par prochain anniversaire, nom ou âge
+✅ Anniversaires enregistrés en date hégirienne ou grégorienne
+✅ Âge de chaque personne toujours à jour
+✅ Privé : votre liste reste sur votre téléphone
+
+📊 Votre vie en chiffres
+
+Mois, semaines, jours, heures, minutes et secondes vécus. La date de votre 10 000e jour, votre jour de naissance, votre signe du zodiaque et les personnalités nées le même jour, sur un seul écran.
+
+🌍 Six langues, clair et sombre
+
+L'application fonctionne en français, English, العربية, Türkçe, اردو et Bahasa Indonesia, avec mise en page droite-vers-gauche correcte. Mode clair, sombre ou celui du téléphone. Texte grand et contrasté, lisible jour et nuit.
+
+✅ Interface en 6 langues
+✅ Thème clair et sombre à fort contraste
+✅ Simple, rapide, sans superflu
+
+💡 Quand ce calculateur d'âge est utile
+
+Formulaires scolaires, candidatures, visas, dossiers médicaux et généalogie. Le calcul d'âge hégirien sert quand un formulaire demande votre âge ou date de naissance hégirien, et le convertisseur vérifie une date hijri avant de l'écrire.
+
+🔒 Votre vie privée
+
+Aucun compte requis. Vos dates et votre liste restent sur votre appareil. Calculatrice, compte à rebours et convertisseur fonctionnent sans internet. L'application affiche des annonces Google AdMob, qui peuvent utiliser l'identifiant publicitaire de votre appareil. Un achat unique supprime les annonces.
+
+⭐ Téléchargez le calculateur d'âge
+
+Téléchargez ce calculateur d'âge gratuit, découvrez votre âge dans deux calendriers et gardez compte à rebours et rappels d'anniversaires au même endroit.
 
 Assistance et questions : info@roidnet.com

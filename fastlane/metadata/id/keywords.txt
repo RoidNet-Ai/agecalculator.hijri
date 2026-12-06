@@ -1,1 +1,1 @@
-hitung,berapa,hari ini,kalender,ramadan,idulfitri,iduladha,selisih,pengingat,zodiak,islam
+umur,kalkulator,hijriah,masehi,ulang tahun,konversi,tanggal

@@ -1,1 +1,1 @@
-kaç yaşındayım,yaşım kaç,ramazan,bayram,kurban,iki tarih arası,gün farkı,takvim,hatırlatıcı,burç
+yaş,hesaplama,hicri,miladi,doğum günü,geri sayım,tarih

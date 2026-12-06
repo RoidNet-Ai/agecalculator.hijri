@@ -1,1 +1,1 @@
-Votre âge exact en calendrier hégirien et grégorien, à la seconde près. Compte à rebours, rappels et convertisseur de dates.
+Calcul d'âge hégirien et grégorien, compte à rebours anniversaire, convertisseur
