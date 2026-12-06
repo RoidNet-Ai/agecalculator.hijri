@@ -2,6 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 /// App-wide Material 3 theme. All colors and text styles come from here,
 /// never hardcoded inline (RoidNet standard).
+/// Moonlit identity colors (Rule 31).
+class AppColors {
+  static const Color moonlight = Color(0xFFF4F2FF);
+  static const Color violet = Color(0xFF5B3FA6);
+  static const Color silver = Color(0xFFB8BCCB);
+  static const Color crescentGold = Color(0xFFC9A227);
+  static const Color nightInk = Color(0xFF241E33);
+  static const Color nightInkSoft = Color(0xFF4E4A5C);
+  static const Color deepNight = Color(0xFF14101F);
+  static const Color nightText = Color(0xFFF0EDFA);
+  static const Color nightTextSoft = Color(0xFFC7C2D6);
+}
+
 ThemeData appTheme(
   Brightness brightness,
   Color seedColor, {
@@ -16,20 +29,25 @@ ThemeData appTheme(
         seedColor: seedColor,
         brightness: brightness,
       ).copyWith(
-        onSurface: dark ? const Color(0xFFF2F7F6) : const Color(0xFF0B1514),
+        surface: dark ? AppColors.deepNight : AppColors.moonlight,
+        primary: dark ? const Color(0xFFB7A3E8) : AppColors.violet,
+        onPrimary: dark ? AppColors.nightInk : Colors.white,
+        secondary: AppColors.crescentGold,
+        onSecondary: AppColors.nightInk,
+        onSurface: dark ? AppColors.nightText : AppColors.nightInk,
         onSurfaceVariant: dark
-            ? const Color(0xFFD3DEDC)
-            : const Color(0xFF34423F),
-        outline: dark ? const Color(0xFF9DB0AD) : const Color(0xFF55645F),
+            ? AppColors.nightTextSoft
+            : AppColors.nightInkSoft,
+        outline: dark ? const Color(0xFF9D97B0) : const Color(0xFF645E75),
         outlineVariant: dark
-            ? const Color(0xFF6C7F7B)
-            : const Color(0xFF72827E),
+            ? const Color(0xFF6E6884)
+            : const Color(0xFF7C768C),
         primaryContainer: dark
-            ? const Color(0xFF0B4F49)
-            : const Color(0xFFB9F0E6),
+            ? const Color(0xFF3A2A70)
+            : const Color(0xFFE3DCFF),
         onPrimaryContainer: dark
-            ? const Color(0xFFE3FBF6)
-            : const Color(0xFF00201C),
+            ? const Color(0xFFEFE9FF)
+            : const Color(0xFF1D1040),
         tertiaryContainer: dark
             ? const Color(0xFF5A3E00)
             : const Color(0xFFFFDFA0),
@@ -38,14 +56,17 @@ ThemeData appTheme(
             : const Color(0xFF2A1B00),
       );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  // Almarai (OFL) is the brand font in both languages.
+  // Readex Pro (Arabic + Latin) with Cairo fallback; Noto Sans for tr/fr
+  // Latin Extended. Almarai stays bundled as an Arabic fallback.
   final textTheme = base.textTheme.apply(
-    fontFamily: (lang == 'tr' || lang == 'fr') ? 'NotoSans' : 'Almarai',
+    fontFamily: (lang == 'tr' || lang == 'fr') ? 'NotoSans' : 'ReadexPro',
+    fontFamilyFallback: const ['Cairo', 'Almarai', 'NotoSans'],
   );
 
   return base.copyWith(
     textTheme: textTheme,
     primaryTextTheme: textTheme,
+    scaffoldBackgroundColor: scheme.surface,
     appBarTheme: AppBarTheme(
       centerTitle: false,
       backgroundColor: scheme.surface,

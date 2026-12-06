@@ -16,7 +16,7 @@ import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
 
 /// Brand accent: deep teal-green.
-const _accent = Color(0xFF0F766E);
+const _accent = Color(0xFF5B3FA6);
 
 final _router = GoRouter(
   initialLocation: '/splash',

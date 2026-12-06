@@ -5,6 +5,8 @@ import '../../core/calendar/age_calculator.dart';
 import '../../core/purchases/paywall.dart';
 import '../../core/purchases/purchase_service.dart';
 import '../../core/calendar/ymd.dart';
+import '../../core/calendar/hijri_calendar_service.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/review_prompt.dart';
@@ -124,6 +126,10 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            // Today in both calendars, one method (HijriCal, Umm al-Qura) -
+            // the same value the Convert tab shows.
+            _TodayHeader(today: target, adjust: adjust),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
@@ -224,6 +230,100 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
         ),
       ),
     );
+  }
+}
+
+/// Today split Hijri/Gregorian with the moon phase for the Hijri day.
+class _TodayHeader extends StatelessWidget {
+  const _TodayHeader({required this.today, required this.adjust});
+  final DateTime today;
+  final int adjust;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final h = HijriCal.fromGregorian(today, adjust: adjust);
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _half(
+              theme,
+              scheme,
+              label: s.t('hijri'),
+              value: s.hijriDate(h.y, h.m, h.d),
+              icon: _moonIcon(h.d),
+              iconColor: AppColors.crescentGold,
+            ),
+          ),
+          Container(
+            width: 1,
+            height: 56,
+            color: scheme.outlineVariant,
+          ),
+          Expanded(
+            child: _half(
+              theme,
+              scheme,
+              label: s.t('gregorian'),
+              value: s.gregorianDate(today),
+              icon: Icons.wb_sunny_outlined,
+              iconColor: scheme.onPrimaryContainer,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _half(
+    ThemeData theme,
+    ColorScheme scheme, {
+    required String label,
+    required String value,
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    return Column(
+      children: [
+        Icon(icon, color: iconColor, size: 22),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: scheme.onPrimaryContainer,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: scheme.onPrimaryContainer,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Moon phase icon for a Hijri day of month (1-30).
+  static IconData _moonIcon(int day) {
+    if (day <= 2) return Icons.circle_outlined; // new
+    if (day <= 6) return Icons.brightness_3; // waxing crescent
+    if (day <= 9) return Icons.contrast; // first quarter
+    if (day <= 13) return Icons.brightness_2; // waxing gibbous
+    if (day <= 16) return Icons.circle; // full
+    if (day <= 20) return Icons.brightness_2_outlined; // waning gibbous
+    if (day <= 23) return Icons.contrast_outlined; // last quarter
+    return Icons.brightness_3_outlined; // waning crescent
   }
 }
 

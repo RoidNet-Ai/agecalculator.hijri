@@ -49,6 +49,20 @@ void main() {
       'assets/fonts/notosans/NotoSans-Regular.ttf',
       'assets/fonts/notosans/NotoSans-Bold.ttf',
     ];
+    for (final spec in {
+      'ReadexPro': ['readex', ['Regular', 'Medium', 'SemiBold', 'Bold']],
+      'Cairo': ['cairo', ['Regular', 'Medium', 'SemiBold', 'Bold']],
+    }.entries) {
+      final l = FontLoader(spec.key);
+      final dir = spec.value[0] as String;
+      for (final w in spec.value[1] as List<String>) {
+        final data = File(
+          'assets/fonts/$dir/${spec.key}-$w.ttf',
+        ).readAsBytesSync();
+        l.addFont(Future.value(ByteData.view(data.buffer)));
+      }
+      await l.load();
+    }
     final nl = FontLoader('NotoSans');
     for (final f in noto) {
       final data = File(f).readAsBytesSync();

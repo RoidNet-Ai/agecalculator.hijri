@@ -42,6 +42,24 @@ flutter:
     - assets/famous_birthdays.json
     - assets/fonts/almarai/OFL.txt
   fonts:
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/readex/ReadexPro-Regular.ttf
+        - asset: assets/fonts/readex/ReadexPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/readex/ReadexPro-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/readex/ReadexPro-Bold.ttf
+          weight: 700
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/cairo/Cairo-Regular.ttf
+        - asset: assets/fonts/cairo/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/cairo/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/cairo/Cairo-Bold.ttf
+          weight: 700
     - family: Almarai
       fonts:
         - asset: assets/fonts/almarai/Almarai-Light.ttf
