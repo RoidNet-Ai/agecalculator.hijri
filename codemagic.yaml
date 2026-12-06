@@ -1,0 +1,30 @@
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.roidnet.agecalculator.hijri
+      vars:
+        APP_STORE_CONNECT_PRIVATE_KEY: Encrypted(Z0FBQUFBQnJGYVphd002eDJoYk1mbndKekhrdkJMeDNlUjVXQU1UT2RfcnltcDZ2Slp1c0tGN18yTGRyM1lWLUVBLV84RzZUV0R3YndHQTc5RnNWSEJpMHVBdlk2bm1MODYyZzQzeUNVakxkTE5IMkVQNllaRWs5RXFYYjFjUm9ESzZEOTNLNXZWeW85bmt6TGU4enlULVlodDFzbWtpWlRxVWFrOWJUMVJKaTZqQnYtZFlZVU5CcEtQNlp5cnR1ZUpaUU5scTMwMjF4VE9PR2tLYzY1eW9nYmlaRTBFRkxBYVRZYWNnQUhXMHJ0VkZ4OUNqQTQ1eVJPME1ucllXVDhEM3dETUYxdmJaM1dySTBVRUJGbnRGZzkyRzBmWnlsVmJjOFBCSzVVbUQxMllJS0VDay1meHhnRlZ5X1lvaTNyQkhuaUM0NE5KOHJRZEFVYXQzcHpNallsZlJfZmFLSUFHeHFYaXZUekM5Z190am5ZYXJhdFZaVTMzNXJ1YmUtbncxeFVSX2FBaExITWRXa21iUkFnTlhFeGE1LWl0R09fX3lYU3lSZnVOVUhEbVdRUEFsSWFTOD0=)
+        APP_STORE_CONNECT_KEY_IDENTIFIER: XNCL6YSP92
+        APP_STORE_CONNECT_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    scripts:
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Flutter packages
+        script: flutter packages pub get
+      - name: Build ipa
+        script: flutter build ipa --release --export-options-plist=$HOME/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
