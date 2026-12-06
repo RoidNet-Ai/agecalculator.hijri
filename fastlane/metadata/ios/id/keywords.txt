@@ -1,1 +1,1 @@
-umur,kalkulator,hijriah,masehi,ulang tahun,konversi,tanggal
+ulang tahun,konversi,tanggal,kalender,islam,ramadan

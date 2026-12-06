@@ -1,1 +1,1 @@
-age,calculator,hijri,birthday,countdown,gregorian,date,converter,islamic,calendar
+date,converter,islamic,calendar,hijriyah,umm al qura,ramadan,arabic

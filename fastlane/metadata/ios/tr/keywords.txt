@@ -1,1 +1,1 @@
-yaş,hesaplama,hicri,miladi,doğum günü,geri sayım,tarih
+doğum günü,tarih,takvim,dönüştürücü,ramazan
