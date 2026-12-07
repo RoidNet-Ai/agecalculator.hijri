@@ -1,7 +1,7 @@
 name: age_calculator_hijri
 description: "Age calculator in Hijri and Gregorian calendars, with birthdays, date converter and countdowns. Offline."
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.14.0
