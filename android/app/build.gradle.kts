@@ -65,8 +65,8 @@ android {
         }
         release {
             manifestPlaceholders["admobAppId"] = "ca-app-pub-1953373847953177~1436694886"
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
