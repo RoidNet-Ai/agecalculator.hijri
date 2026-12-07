@@ -24,7 +24,7 @@ jobs:
           CERT_PEM_B64: ${{ secrets.CERT_PEM_B64 }}
           PROFILE_B64: ${{ secrets.PROFILE_B64 }}
         run: |
-          pip3 install --quiet cryptography
+          pip3 install --quiet --break-system-packages cryptography
           P12_PASSWORD=$(openssl rand -hex 16)
           python3 - <<'PY'
           import os,base64
