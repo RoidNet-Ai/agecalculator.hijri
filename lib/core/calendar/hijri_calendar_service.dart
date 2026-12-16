@@ -45,16 +45,6 @@ class HijriCal {
     ]),
   };
 
-  /// Gregorian date of 1 Muharram for an overridden year, when the
-  /// Gregorian date falls inside it.
-  static _YearTable? _overrideForGregorian(DateTime g, int packageYear) {
-    final table = _yearOverrides[packageYear];
-    if (table == null) return null;
-    final offset = dateOnly(g).difference(table.start).inDays;
-    if (offset < 0 || offset >= table.totalDays) return null;
-    return table;
-  }
-
   static final DateTime _minUmm = DateTime.utc(1937, 3, 14);
   static final DateTime _maxUmm = DateTime.utc(2077, 11, 16);
   static const int _jdnUnixEpoch = 2440588;
@@ -100,9 +90,24 @@ class HijriCal {
   static Ymd _base(DateTime g) {
     final day = dateOnly(g);
     if (_inUmmRange(day)) {
+      // Override tables win, including their boundaries: the package
+      // can start an overridden year a day early/late, so a date just
+      // before a table start is the end of the previous year and a
+      // date just after a table end is the start of the next year.
+      for (final table in _yearOverrides.values) {
+        final offset = day.difference(table.start).inDays;
+        if (offset >= 0 && offset < table.totalDays) {
+          return table.fromOffset(offset);
+        }
+        if (offset >= -2 && offset < 0) {
+          final prevLen = monthLength(table.year - 1, 12);
+          return Ymd(table.year - 1, 12, prevLen + offset + 1);
+        }
+        if (offset >= table.totalDays && offset < table.totalDays + 2) {
+          return Ymd(table.year + 1, 1, offset - table.totalDays + 1);
+        }
+      }
       final h = HijriCalendar.fromDate(day);
-      final table = _overrideForGregorian(day, h.hYear);
-      if (table != null) return table.fromOffset(day.difference(table.start).inDays);
       return Ymd(h.hYear, h.hMonth, h.hDay);
     }
     return _tabFromJdn(_gToJdn(day));
