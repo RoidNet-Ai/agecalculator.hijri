@@ -26,6 +26,17 @@ class HijriCal {
     1364: _YearTable(1364, DateTime.utc(1944, 12, 17), const [
       29, 30, 29, 30, 29, 29, 30, 29, 30, 29, 30, 30,
     ]),
+    // Same package-table defects, corrected from ICU islamic-umalqura:
+    // 1356 totalled 353, 1363 Dhul-Hijjah ran 31, 1401 totalled 353.
+    1356: _YearTable(1356, DateTime.utc(1937, 3, 14), const [
+      29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 30, 30,
+    ]),
+    1363: _YearTable(1363, DateTime.utc(1943, 12, 28), const [
+      30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 30,
+    ]),
+    1401: _YearTable(1401, DateTime.utc(1980, 11, 9), const [
+      30, 30, 29, 30, 29, 29, 30, 29, 29, 30, 29, 30,
+    ]),
     1427: _YearTable(1427, DateTime.utc(2006, 1, 31), const [
       29, 29, 30, 29, 30, 29, 30, 30, 29, 30, 30, 29,
     ]),
