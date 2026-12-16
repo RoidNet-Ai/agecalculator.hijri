@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/ads/fullscreen_ads.dart';
 import 'core/l10n/strings.dart';
+import 'core/widgets/ad_slot.dart';
 import 'core/state/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/calculator/calculator_page.dart';
@@ -120,8 +122,9 @@ class _ShellState extends ConsumerState<_Shell> {
   @override
   void initState() {
     super.initState();
-    // Version check runs from the home shell once it is mounted, never from splash.
-    WidgetsBinding.instance.addPostFrameCallback((_) {});
+    // App-open ads only once a main tab is showing, never on splash.
+    FullScreenAds.canShowAppOpen = () => mounted;
+    FullScreenAds.start();
   }
 
   @override
@@ -154,7 +157,14 @@ class _ShellState extends ConsumerState<_Shell> {
       },
       child: Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Banner fully above the slim bottom bar; collapses when
+            // unfilled or Pro, leaving no empty frame.
+            const AdSlot(),
+            NavigationBar(
+              height: 64,
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) =>
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
@@ -183,6 +193,8 @@ class _ShellState extends ConsumerState<_Shell> {
               icon: const Icon(Icons.settings_outlined),
               selectedIcon: const Icon(Icons.settings_rounded),
               label: context.tr('tabSettings'),
+            ),
+              ],
             ),
           ],
         ),
