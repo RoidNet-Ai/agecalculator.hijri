@@ -490,6 +490,9 @@ class _RewardedCardState extends State<_RewardedCard> {
                   ),
                 ),
                 FilledButton.tonal(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 48),
+                  ),
                   onPressed: _busy ? null : _watch,
                   child: Text(context.tr('rewardedWatch')),
                 ),
