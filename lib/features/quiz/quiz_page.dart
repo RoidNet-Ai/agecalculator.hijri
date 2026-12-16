@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/fullscreen_ads.dart';
 import '../../core/l10n/strings.dart';
 import 'questions.dart';
 
@@ -150,10 +151,15 @@ class _QuizPageState extends State<QuizPage> {
           ),
           const SizedBox(height: 12),
           FilledButton(
-            onPressed: () => setState(() {
-              _index++;
-              _picked = -1;
-            }),
+            onPressed: () {
+              final finishing = _index + 1 == _session.length;
+              setState(() {
+                _index++;
+                _picked = -1;
+              });
+              // Natural break: quiz finished.
+              if (finishing) FullScreenAds.maybeShowInterstitial();
+            },
             child: Text(
               t(_index + 1 == _session.length ? 'quizFinish' : 'quizNext'),
             ),
