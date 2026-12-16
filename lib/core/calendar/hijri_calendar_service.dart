@@ -20,6 +20,12 @@ class HijriCal {
   /// (December 2026). QA also flagged Shawwal 1485; left as-is because no
   /// official source contradicts the package there.
   static final Map<int, _YearTable> _yearOverrides = {
+    // Package table gives Sha'ban 1364 only 28 days. ICU islamic-umalqura
+    // (and published Umm al-Qura tables): 1 Muharram 1364 = 1944-12-17,
+    // Sha'ban 29 days, Ramadan starts 1945-08-09.
+    1364: _YearTable(1364, DateTime.utc(1944, 12, 17), const [
+      29, 30, 29, 30, 29, 29, 30, 29, 30, 29, 30, 30,
+    ]),
     1427: _YearTable(1427, DateTime.utc(2006, 1, 31), const [
       29, 29, 30, 29, 30, 29, 30, 30, 29, 30, 30, 29,
     ]),
