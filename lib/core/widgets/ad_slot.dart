@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ads/ad_free.dart';
 import '../config/ad_config.dart';
 import '../purchases/purchase_service.dart';
 
@@ -35,6 +36,7 @@ class _AdSlotState extends State<AdSlot> {
     super.initState();
     AdConfig.ready.addListener(_maybeLoad);
     PurchaseService.instance.isPro.addListener(_onPro);
+    AdFree.rewardedActive.addListener(_onPro);
   }
 
   @override
@@ -46,7 +48,7 @@ class _AdSlotState extends State<AdSlot> {
   Future<void> _maybeLoad() async {
     if (!AdConfig.adsEnabled ||
         !AdConfig.ready.value ||
-        PurchaseService.instance.isPro.value ||
+        AdFree.adsHidden ||
         _requested) {
       return;
     }
@@ -60,6 +62,7 @@ class _AdSlotState extends State<AdSlot> {
       request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          debugPrint('ADS: banner loaded');
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, error) {
@@ -82,8 +85,9 @@ class _AdSlotState extends State<AdSlot> {
   }
 
   void _onPro() {
-    if (PurchaseService.instance.isPro.value) {
+    if (AdFree.adsHidden) {
       _ad?.dispose();
+      _loaded = false;
       _ad = null;
     }
     if (mounted) setState(() {});
@@ -93,6 +97,7 @@ class _AdSlotState extends State<AdSlot> {
   void dispose() {
     _retryTimer?.cancel();
     PurchaseService.instance.isPro.removeListener(_onPro);
+    AdFree.rewardedActive.removeListener(_onPro);
     AdConfig.ready.removeListener(_maybeLoad);
     _ad?.dispose();
     super.dispose();
@@ -101,7 +106,7 @@ class _AdSlotState extends State<AdSlot> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (PurchaseService.instance.isPro.value || !_loaded || ad == null) {
+    if (AdFree.adsHidden || !_loaded || ad == null) {
       return const SizedBox.shrink();
     }
     return SizedBox(

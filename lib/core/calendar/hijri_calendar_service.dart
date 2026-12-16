@@ -20,6 +20,23 @@ class HijriCal {
   /// (December 2026). QA also flagged Shawwal 1485; left as-is because no
   /// official source contradicts the package there.
   static final Map<int, _YearTable> _yearOverrides = {
+    // Package table gives Sha'ban 1364 only 28 days. ICU islamic-umalqura
+    // (and published Umm al-Qura tables): 1 Muharram 1364 = 1944-12-17,
+    // Sha'ban 29 days, Ramadan starts 1945-08-09.
+    1364: _YearTable(1364, DateTime.utc(1944, 12, 17), const [
+      29, 30, 29, 30, 29, 29, 30, 29, 30, 29, 30, 30,
+    ]),
+    // Same package-table defects, corrected from ICU islamic-umalqura:
+    // 1356 totalled 353, 1363 Dhul-Hijjah ran 31, 1401 totalled 353.
+    1356: _YearTable(1356, DateTime.utc(1937, 3, 14), const [
+      29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 30, 30,
+    ]),
+    1363: _YearTable(1363, DateTime.utc(1943, 12, 28), const [
+      30, 29, 30, 29, 30, 29, 30, 29, 30, 29, 30, 30,
+    ]),
+    1401: _YearTable(1401, DateTime.utc(1980, 11, 9), const [
+      30, 30, 29, 30, 29, 29, 30, 29, 29, 30, 29, 30,
+    ]),
     1427: _YearTable(1427, DateTime.utc(2006, 1, 31), const [
       29, 29, 30, 29, 30, 29, 30, 30, 29, 30, 30, 29,
     ]),
@@ -28,16 +45,6 @@ class HijriCal {
     ]),
   };
 
-  /// Gregorian date of 1 Muharram for an overridden year, when the
-  /// Gregorian date falls inside it.
-  static _YearTable? _overrideForGregorian(DateTime g, int packageYear) {
-    final table = _yearOverrides[packageYear];
-    if (table == null) return null;
-    final offset = dateOnly(g).difference(table.start).inDays;
-    if (offset < 0 || offset >= table.totalDays) return null;
-    return table;
-  }
-
   static final DateTime _minUmm = DateTime.utc(1937, 3, 14);
   static final DateTime _maxUmm = DateTime.utc(2077, 11, 16);
   static const int _jdnUnixEpoch = 2440588;
@@ -45,7 +52,7 @@ class HijriCal {
   static bool _inUmmRange(DateTime g) =>
       !g.isBefore(_minUmm) && !g.isAfter(_maxUmm);
 
-  static bool _yearInUmmRange(int hy) => hy >= 1357 && hy <= 1499;
+  static bool _yearInUmmRange(int hy) => hy >= 1356 && hy <= 1500;
 
   static int _gToJdn(DateTime g) =>
       dateOnly(g).millisecondsSinceEpoch ~/ 86400000 + _jdnUnixEpoch;
@@ -83,9 +90,24 @@ class HijriCal {
   static Ymd _base(DateTime g) {
     final day = dateOnly(g);
     if (_inUmmRange(day)) {
+      // Override tables win, including their boundaries: the package
+      // can start an overridden year a day early/late, so a date just
+      // before a table start is the end of the previous year and a
+      // date just after a table end is the start of the next year.
+      for (final table in _yearOverrides.values) {
+        final offset = day.difference(table.start).inDays;
+        if (offset >= 0 && offset < table.totalDays) {
+          return table.fromOffset(offset);
+        }
+        if (offset >= -2 && offset < 0) {
+          final prevLen = monthLength(table.year - 1, 12);
+          return Ymd(table.year - 1, 12, prevLen + offset + 1);
+        }
+        if (offset >= table.totalDays && offset < table.totalDays + 2) {
+          return Ymd(table.year + 1, 1, offset - table.totalDays + 1);
+        }
+      }
       final h = HijriCalendar.fromDate(day);
-      final table = _overrideForGregorian(day, h.hYear);
-      if (table != null) return table.fromOffset(day.difference(table.start).inDays);
       return Ymd(h.hYear, h.hMonth, h.hDay);
     }
     return _tabFromJdn(_gToJdn(day));
@@ -113,7 +135,17 @@ class HijriCal {
   static int monthLength(int y, int m) {
     final override = _yearOverrides[y];
     if (override != null) return override.lengths[m - 1];
-    if (_yearInUmmRange(y)) return HijriCalendar.now().getDaysInMonth(y, m);
+    if (_yearInUmmRange(y)) {
+      // Derive from the conversion itself: the package's getDaysInMonth
+      // returns 28 for 1364/8 (and cannot be trusted), while its
+      // hijriToGregorian table is the same source fromGregorian uses,
+      // so the difference is always the true 29/30.
+      final first = _baseToGregorian(Ymd(y, m, 1));
+      final next = m == 12
+          ? _baseToGregorian(Ymd(y + 1, 1, 1))
+          : _baseToGregorian(Ymd(y, m + 1, 1));
+      return next.difference(first).inDays;
+    }
     return _tabMonthLength(y, m);
   }
 

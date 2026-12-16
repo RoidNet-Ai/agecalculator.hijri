@@ -1,7 +1,7 @@
 name: age_calculator_hijri
 description: "Age calculator in Hijri and Gregorian calendars, with birthdays, date converter and countdowns. Offline."
 publish_to: 'none'
-version: 1.0.0+3
+version: 1.0.1+4
 
 environment:
   sdk: ^3.14.0
@@ -31,6 +31,8 @@ dependencies:
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4

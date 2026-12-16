@@ -64,6 +64,28 @@ class PurchaseService {
     }
   }
 
+  /// The real discount package from any offering (product id contains
+  /// 'discount'), or null when the stores/RevenueCat have none yet.
+  Future<Package?> discountPackage() async {
+    if (!_configured) return null;
+    try {
+      final offerings = await Purchases.getOfferings();
+      for (final offering in offerings.all.values) {
+        for (final p in offering.availablePackages) {
+          if (p.storeProduct.identifier ==
+                  IAPConfig.proLifetimeDiscountId ||
+              p.storeProduct.identifier.contains('discount')) {
+            return p;
+          }
+        }
+      }
+      return null;
+    } catch (e) {
+      debugPrint('Discount offering unavailable: $e');
+      return null;
+    }
+  }
+
   /// Returns true when the purchase finished and pro is active.
   Future<bool> buy(Package package) async {
     try {

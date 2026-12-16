@@ -6,6 +6,7 @@ import '../../core/calendar/age_calculator.dart';
 import '../../core/calendar/ymd.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/state/app_store.dart';
+import '../../core/widgets/native_ad_tile.dart';
 
 enum _Sort { next, name, age }
 
@@ -99,10 +100,14 @@ class _PeoplePageState extends ConsumerState<PeoplePage> {
               )
             : ListView.separated(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                itemCount: entries.length,
+                // One labelled native ad in the list (after the 2nd
+                // person); collapses to nothing when unfilled/Pro.
+                itemCount: entries.length + 1,
                 separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemBuilder: (context, i) {
-                  final e = entries[i];
+                  final adIndex = entries.length < 2 ? entries.length : 2;
+                  if (i == adIndex) return const NativeAdTile();
+                  final e = entries[i > adIndex ? i - 1 : i];
                   return _PersonTile(person: e.person, report: e.report);
                 },
               ),
@@ -111,13 +116,13 @@ class _PeoplePageState extends ConsumerState<PeoplePage> {
   }
 }
 
-class _PersonTile extends StatelessWidget {
+class _PersonTile extends ConsumerWidget {
   const _PersonTile({required this.person, required this.report});
   final Person person;
   final AgeReport report;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = context.s;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -128,7 +133,10 @@ class _PersonTile extends StatelessWidget {
         onTap: () => context.push('/person/${person.id}'),
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
             children: [
               CircleAvatar(
                 backgroundColor: scheme.primaryContainer,
@@ -178,6 +186,46 @@ class _PersonTile extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+              ),
+              ],
+              ),
+              // Clear text actions, never icon-only.
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => context.push('/person/${person.id}'),
+                    child: Text(s.t('edit')),
+                  ),
+                  TextButton(
+                    onPressed: () async {
+                      final ok = await showDialog<bool>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          content: Text(
+                            s.t('deleteConfirmNamed', {'name': person.name}),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              child: Text(s.t('cancel')),
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, true),
+                              child: Text(s.t('delete')),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (ok == true) {
+                        ref
+                            .read(appProvider.notifier)
+                            .deletePerson(person.id);
+                      }
+                    },
+                    child: Text(s.t('delete')),
+                  ),
+                ],
               ),
             ],
           ),

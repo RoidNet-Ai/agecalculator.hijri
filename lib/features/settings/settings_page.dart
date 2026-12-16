@@ -56,6 +56,7 @@ class SettingsPage extends ConsumerWidget {
     try {
       if (choice == 'copy') {
         await Clipboard.setData(ClipboardData(text: exportBackup(app)));
+        if (!context.mounted) return;
         messenger.showSnackBar(
           SnackBar(content: Text(context.tr('backupCopied'))),
         );
@@ -549,6 +550,7 @@ class SettingsPage extends ConsumerWidget {
                   await Clipboard.setData(
                     const ClipboardData(text: AppConfig.supportEmail),
                   );
+                  if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(

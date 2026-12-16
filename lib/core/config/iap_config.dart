@@ -12,6 +12,13 @@ class IAPConfig {
   static const String removeAdsId = 'com.roidnet.agecalculator.remove_ads';
   static const String proLifetimeId = 'com.roidnet.agecalculator.pro_lifetime';
 
+  /// Real discount product shown when the first paywall is closed
+  /// (owner rule). Must exist in both stores + the RevenueCat offering
+  /// at a lower price than [proLifetimeId]; until it does, the discount
+  /// sheet simply does not show (never a fake price).
+  static const String proLifetimeDiscountId =
+      'com.roidnet.agecalculator.pro_lifetime_discount';
+
   /// Entitlements: "remove_ads" holds the remove_ads products, "pro" holds
   /// pro_lifetime. Both turn ads off in this app.
   static const String entitlement = 'pro';

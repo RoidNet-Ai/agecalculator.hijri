@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'package:age_calculator_hijri/core/calendar/hijri_calendar_service.dart';
 import 'package:age_calculator_hijri/core/calendar/age_calculator.dart';
 import 'package:age_calculator_hijri/core/calendar/ymd.dart';
