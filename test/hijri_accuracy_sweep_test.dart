@@ -33,15 +33,17 @@ void main() {
   });
 
   test('every Hijri month length is 29 or 30, years 354 or 355', () {
-    for (var y = 1357; y <= 1499; y++) {
+    final bad = <String>[];
+    for (var y = 1356; y <= 1500; y++) {
       var total = 0;
       for (var m = 1; m <= 12; m++) {
         final len = HijriCal.monthLength(y, m);
-        expect(len, anyOf(29, 30), reason: '$y/$m');
+        if (len != 29 && len != 30) bad.add('$y/$m=$len');
         total += len;
       }
-      expect(total, anyOf(354, 355), reason: '$y');
+      if (total != 354 && total != 355) bad.add('$y total=$total');
     }
+    expect(bad, isEmpty, reason: 'bad months: ${bad.join(', ')}');
   });
 
   test('adjust shifts by whole days and back', () {
