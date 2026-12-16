@@ -8,6 +8,7 @@ import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'app.dart';
+import 'core/ads/ad_free.dart';
 import 'core/config/ad_config.dart';
 import 'core/purchases/purchase_service.dart';
 import 'core/notifications/reminder_service.dart';
@@ -62,6 +63,7 @@ Future<void> main() async {
   ReminderService.instance.sync(initial);
 
   // Purchases first (so pro users never see ads), then consent, then ads.
+  await AdFree.init();
   _startMonetisation();
 
   runApp(
