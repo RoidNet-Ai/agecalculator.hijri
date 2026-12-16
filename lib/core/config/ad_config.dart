@@ -2,11 +2,11 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 
-/// AdMob configuration. Only the banner format is used by the app.
-///
-/// Debug and profile builds always use Google's public sample unit ids, so
-/// development never serves or clicks real ads. Release builds use the real
-/// ids. The AdMob app ids live in the Android manifest placeholders
+/// AdMob configuration: all five formats (banner, interstitial, rewarded,
+/// native, app-open) with the real unit ids from his AdMob file
+/// (6 Dec 2026). Debug/profile builds use Google's public sample ids so
+/// development never serves or clicks real ads; release uses the real ids.
+/// The AdMob app ids live in the Android manifest placeholders
 /// (android/app/build.gradle.kts) and ios/Flutter/*.xcconfig.
 class AdConfig {
   /// True when iOS tracking permission was not granted: request non-personalized ads.
@@ -14,32 +14,62 @@ class AdConfig {
 
   static const bool adsEnabled = true;
 
-  static const String _bannerAndroidReal =
-      'ca-app-pub-1953373847953177/2338713015';
-  static const String _bannerIosReal = 'ca-app-pub-1953373847953177/4812348482';
-  // Declared from his AdMob file (6 Dec 2026). These formats are not
-  // served by this app today; the IDs are recorded so nothing is lost.
-  static const String interstitialAndroid =
-      'ca-app-pub-1953373847953177/8507042253';
-  static const String interstitialIos =
-      'ca-app-pub-1953373847953177/7246940135';
-  static const String rewardedAndroid =
-      'ca-app-pub-1953373847953177/6305878184';
-  static const String rewardedIos = 'ca-app-pub-1953373847953177/9085626751';
-  static const String nativeAndroid = 'ca-app-pub-1953373847953177/3254715577';
-  static const String nativeIos = 'ca-app-pub-1953373847953177/7602997509';
-  static const String appOpenAndroid = 'ca-app-pub-1953373847953177/1222293652';
-  static const String appOpenIos = 'ca-app-pub-1953373847953177/7772545085';
+  static const _real = <String, List<String>>{
+    // format: [android, ios]
+    'banner': [
+      'ca-app-pub-1953373847953177/2338713015',
+      'ca-app-pub-1953373847953177/4812348482',
+    ],
+    'interstitial': [
+      'ca-app-pub-1953373847953177/8507042253',
+      'ca-app-pub-1953373847953177/7246940135',
+    ],
+    'rewarded': [
+      'ca-app-pub-1953373847953177/6305878184',
+      'ca-app-pub-1953373847953177/9085626751',
+    ],
+    'native': [
+      'ca-app-pub-1953373847953177/3254715577',
+      'ca-app-pub-1953373847953177/7602997509',
+    ],
+    'appOpen': [
+      'ca-app-pub-1953373847953177/1222293652',
+      'ca-app-pub-1953373847953177/7772545085',
+    ],
+  };
 
-  // Google sample banner ids (public, for testing).
-  static const String _bannerAndroidTest =
-      'ca-app-pub-3940256099942544/6300978111';
-  static const String _bannerIosTest = 'ca-app-pub-3940256099942544/2934735716';
+  // Google sample ids (public, for testing only).
+  static const _test = <String, List<String>>{
+    'banner': [
+      'ca-app-pub-3940256099942544/6300978111',
+      'ca-app-pub-3940256099942544/2934735716',
+    ],
+    'interstitial': [
+      'ca-app-pub-3940256099942544/1033173712',
+      'ca-app-pub-3940256099942544/4411468910',
+    ],
+    'rewarded': [
+      'ca-app-pub-3940256099942544/5224354917',
+      'ca-app-pub-3940256099942544/1712485313',
+    ],
+    'native': [
+      'ca-app-pub-3940256099942544/2247696110',
+      'ca-app-pub-3940256099942544/3986624511',
+    ],
+    'appOpen': [
+      'ca-app-pub-3940256099942544/9257395921',
+      'ca-app-pub-3940256099942544/5575463023',
+    ],
+  };
 
-  static String get bannerUnitId {
-    if (Platform.isIOS) return kReleaseMode ? _bannerIosReal : _bannerIosTest;
-    return kReleaseMode ? _bannerAndroidReal : _bannerAndroidTest;
-  }
+  static String _unit(String format) =>
+      (kReleaseMode ? _real : _test)[format]![Platform.isIOS ? 1 : 0];
+
+  static String get bannerUnitId => _unit('banner');
+  static String get interstitialUnitId => _unit('interstitial');
+  static String get rewardedUnitId => _unit('rewarded');
+  static String get nativeUnitId => _unit('native');
+  static String get appOpenUnitId => _unit('appOpen');
 
   static const String maxAdContentRating = 'G';
 
