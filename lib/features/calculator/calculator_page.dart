@@ -12,7 +12,9 @@ import '../../core/l10n/strings.dart';
 import '../../core/review_prompt.dart';
 import '../../core/share/age_card.dart';
 import '../../core/state/app_store.dart';
-import '../../core/widgets/ad_slot.dart';
+import '../../core/ads/ad_free.dart';
+import '../../core/ads/fullscreen_ads.dart';
+import '../../core/ads/rewarded_ads.dart';
 import '../../core/widgets/calendar_toggle.dart';
 import '../../core/widgets/date_field.dart';
 import '../../core/widgets/date_pickers.dart';
@@ -81,6 +83,8 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(context.tr('saved'))));
     maybeAskForReview();
+    // Natural break: birthday saved.
+    FullScreenAds.maybeShowInterstitial();
   }
 
   void _share(AgeReport report) {
@@ -224,7 +228,7 @@ class _CalculatorPageState extends ConsumerState<CalculatorPage> {
                 ],
               ),
               const SizedBox(height: 12),
-              const AdSlot(),
+              const _RewardedCard(),
             ],
           ],
         ),
@@ -422,6 +426,78 @@ class _NameDialogState extends State<_NameDialog> {
           child: Text(s.t('save')),
         ),
       ],
+    );
+  }
+}
+
+/// Visible rewarded entry: watch a short video, no ads for 24 hours.
+/// Hidden for Pro and while the ad-free day is already running.
+class _RewardedCard extends StatefulWidget {
+  const _RewardedCard();
+
+  @override
+  State<_RewardedCard> createState() => _RewardedCardState();
+}
+
+class _RewardedCardState extends State<_RewardedCard> {
+  bool _busy = false;
+
+  Future<void> _watch() async {
+    setState(() => _busy = true);
+    final ok = await RewardedAds.show();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.tr(ok ? 'rewardedDone' : 'rewardedFailed'))),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: AdFree.rewardedActive,
+      builder: (context, active, _) {
+        if (active || PurchaseService.instance.isPro.value) {
+          return const SizedBox.shrink();
+        }
+        final theme = Theme.of(context);
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.ondemand_video_rounded,
+                  color: theme.colorScheme.primary,
+                  size: 32,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.tr('rewardedTitle'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        context.tr('rewardedBody'),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                FilledButton.tonal(
+                  onPressed: _busy ? null : _watch,
+                  child: Text(context.tr('rewardedWatch')),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
