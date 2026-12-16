@@ -7,6 +7,9 @@ import '../l10n/strings.dart';
 import 'purchase_service.dart';
 
 /// Bottom sheet that offers "Remove ads" once, priced from the store.
+/// Closing it without buying immediately shows the real discount offer
+/// (owner rule); closing that goes back. The discount sheet only shows
+/// when a real, cheaper discount product exists in the store offering.
 Future<void> showPaywall(BuildContext context) async {
   final svc = PurchaseService.instance;
   final package = await svc.removeAdsPackage();
@@ -17,11 +20,25 @@ Future<void> showPaywall(BuildContext context) async {
     isScrollControlled: true,
     builder: (_) => _Paywall(package: package),
   );
+  if (!context.mounted || svc.isPro.value) return;
+  final discount = await svc.discountPackage();
+  if (!context.mounted || discount == null) return;
+  final cheaper =
+      package == null ||
+      discount.storeProduct.price < package.storeProduct.price;
+  if (!cheaper) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (_) => _Paywall(package: discount, discount: true),
+  );
 }
 
 class _Paywall extends StatefulWidget {
-  const _Paywall({required this.package});
+  const _Paywall({required this.package, this.discount = false});
   final Package? package;
+  final bool discount;
 
   @override
   State<_Paywall> createState() => _PaywallState();
@@ -69,7 +86,7 @@ class _PaywallState extends State<_Paywall> {
             ),
             const SizedBox(height: 12),
             Text(
-              context.tr('removeAds'),
+              context.tr(widget.discount ? 'discountTitle' : 'removeAds'),
               textAlign: TextAlign.center,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
@@ -77,7 +94,9 @@ class _PaywallState extends State<_Paywall> {
             ),
             const SizedBox(height: 8),
             Text(
-              context.tr('removeAdsBody'),
+              context.tr(
+                widget.discount ? 'discountBody' : 'removeAdsBody',
+              ),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge,
             ),
