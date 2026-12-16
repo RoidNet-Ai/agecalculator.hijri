@@ -45,7 +45,7 @@ class HijriCal {
   static bool _inUmmRange(DateTime g) =>
       !g.isBefore(_minUmm) && !g.isAfter(_maxUmm);
 
-  static bool _yearInUmmRange(int hy) => hy >= 1357 && hy <= 1499;
+  static bool _yearInUmmRange(int hy) => hy >= 1356 && hy <= 1500;
 
   static int _gToJdn(DateTime g) =>
       dateOnly(g).millisecondsSinceEpoch ~/ 86400000 + _jdnUnixEpoch;
@@ -113,7 +113,17 @@ class HijriCal {
   static int monthLength(int y, int m) {
     final override = _yearOverrides[y];
     if (override != null) return override.lengths[m - 1];
-    if (_yearInUmmRange(y)) return HijriCalendar.now().getDaysInMonth(y, m);
+    if (_yearInUmmRange(y)) {
+      // Derive from the conversion itself: the package's getDaysInMonth
+      // returns 28 for 1364/8 (and cannot be trusted), while its
+      // hijriToGregorian table is the same source fromGregorian uses,
+      // so the difference is always the true 29/30.
+      final first = _baseToGregorian(Ymd(y, m, 1));
+      final next = m == 12
+          ? _baseToGregorian(Ymd(y + 1, 1, 1))
+          : _baseToGregorian(Ymd(y, m + 1, 1));
+      return next.difference(first).inDays;
+    }
     return _tabMonthLength(y, m);
   }
 
