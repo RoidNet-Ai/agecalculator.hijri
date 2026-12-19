@@ -62,8 +62,18 @@ class AdConfig {
     ],
   };
 
-  static String _unit(String format) =>
-      (kReleaseMode ? _real : _test)[format]![Platform.isIOS ? 1 : 0];
+  /// Google's public sample units are for proof builds only:
+  /// `--dart-define=ADMOB_PROOF=true`. Both terms are compile-time constants,
+  /// so a release build cannot reach them, and a plain debug build shows no
+  /// ads at all rather than real ones.
+  static const bool proofMode =
+      bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
+
+  static String _unit(String format) {
+    if (kReleaseMode) return _real[format]![Platform.isIOS ? 1 : 0];
+    if (proofMode) return _test[format]![Platform.isIOS ? 1 : 0];
+    return '';
+  }
 
   static String get bannerUnitId => _unit('banner');
   static String get interstitialUnitId => _unit('interstitial');
