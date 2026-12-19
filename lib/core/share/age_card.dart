@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../calendar/age_calculator.dart';
+import '../theme/app_theme.dart';
 import '../l10n/strings.dart';
 
 /// Draws a square age card and returns PNG bytes. Drawn directly on a
@@ -17,8 +18,8 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
 
   final bg = Paint()
     ..shader = ui.Gradient.linear(Offset.zero, const Offset(size, size), const [
-      Color(0xFF0F766E),
-      Color(0xFF063B38),
+      AppColors.accent,
+      AppColors.accentDeep,
     ]);
   canvas.drawRect(const Rect.fromLTWH(0, 0, size, size), bg);
 
@@ -48,7 +49,7 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
 
   const white = Color(0xFFFFFFFF);
   const gold = Color(0xFFFFCD50);
-  text(s.t('cardCaption'), 110, 54, const Color(0xFFD7F3EE));
+  text(s.t('cardCaption'), 110, 54, AppColors.accentMist);
   text(
     s.count('year', report.gregorian.years),
     200,
@@ -69,7 +70,7 @@ Future<Uint8List> renderAgeCard(Strings s, AgeReport report) async {
     ),
     Paint()..color = const Color(0x33FFFFFF),
   );
-  text(s.t('hijriAge'), 570, 46, const Color(0xFFD7F3EE));
+  text(s.t('hijriAge'), 570, 46, AppColors.accentMist);
   text(
     s.ageText(report.hijri.years, report.hijri.months, report.hijri.days),
     640,

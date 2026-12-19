@@ -17,9 +17,6 @@ import 'features/quiz/quiz_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/splash/splash_page.dart';
 
-/// Brand accent: deep teal-green.
-const _accent = Color(0xFF5B3FA6);
-
 final _router = GoRouter(
   initialLocation: '/splash',
   routes: [
@@ -102,8 +99,8 @@ class AgeCalculatorApp extends ConsumerWidget {
       },
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       themeMode: mode,
-      theme: appTheme(Brightness.light, _accent, arabic: arabic, lang: lang),
-      darkTheme: appTheme(Brightness.dark, _accent, arabic: arabic, lang: lang),
+      theme: appTheme(Brightness.light, AppColors.accent, arabic: arabic, lang: lang),
+      darkTheme: appTheme(Brightness.dark, AppColors.accent, arabic: arabic, lang: lang),
     );
   }
 }

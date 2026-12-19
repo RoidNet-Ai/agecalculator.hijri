@@ -13,6 +13,17 @@ class AppColors {
   static const Color deepNight = Color(0xFF14101F);
   static const Color nightText = Color(0xFFF0EDFA);
   static const Color nightTextSoft = Color(0xFFC7C2D6);
+
+  /// The app's single accent (the theme seed). Screens, tests, the screenshot
+  /// harness and the share card all read the accent from here, so a colour
+  /// change is made once; never re-declare it as a literal elsewhere.
+  static const Color accent = violet;
+
+  /// Deep end of the accent gradient (share card, hero surfaces).
+  static const Color accentDeep = Color(0xFF3A2A70);
+
+  /// Pale accent wash for captions that sit on an accent surface.
+  static const Color accentMist = Color(0xFFE3DCFF);
 }
 
 ThemeData appTheme(
@@ -42,9 +53,7 @@ ThemeData appTheme(
         outlineVariant: dark
             ? const Color(0xFF6E6884)
             : const Color(0xFF7C768C),
-        primaryContainer: dark
-            ? const Color(0xFF3A2A70)
-            : const Color(0xFFE3DCFF),
+        primaryContainer: dark ? AppColors.accentDeep : AppColors.accentMist,
         onPrimaryContainer: dark
             ? const Color(0xFFEFE9FF)
             : const Color(0xFF1D1040),
@@ -57,9 +66,15 @@ ThemeData appTheme(
       );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
   // Readex Pro (Arabic + Latin) with Cairo fallback; Noto Sans for tr/fr
-  // Latin Extended. Almarai stays bundled as an Arabic fallback.
+  // Latin Extended. Urdu needs letters Readex Pro does not carry (ٹ ڈ ڑ ھ ہ ے),
+  // so ur uses Cairo, which covers the whole Urdu alphabet and the Arabic
+  // block. test/urdu_glyphs_test.dart fails if any Urdu letter falls back.
   final textTheme = base.textTheme.apply(
-    fontFamily: (lang == 'tr' || lang == 'fr') ? 'NotoSans' : 'ReadexPro',
+    fontFamily: switch (lang) {
+      'ur' => 'Cairo',
+      'tr' || 'fr' => 'NotoSans',
+      _ => 'ReadexPro',
+    },
     fontFamilyFallback: const ['Cairo', 'Almarai', 'NotoSans'],
   );
 

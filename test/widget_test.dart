@@ -23,7 +23,7 @@ Widget host(Widget page, {required bool arabic, AppState? state}) {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: appTheme(
         Brightness.light,
-        const Color(0xFF0F766E),
+        AppColors.accent,
         arabic: arabic,
       ),
       home: page,

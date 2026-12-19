@@ -18,7 +18,7 @@ double ratio(Color a, Color b) {
 void main() {
   for (final b in Brightness.values) {
     test('WCAG AA contrast ${b.name}', () {
-      final s = appTheme(b, const Color(0xFF0F766E)).colorScheme;
+      final s = appTheme(b, AppColors.accent).colorScheme;
       // Text pairs need 4.5:1.
       final text = <String, List<Color>>{
         'onSurface/surface': [s.onSurface, s.surface],
