@@ -105,7 +105,7 @@ void main() {
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: appTheme(
             dark ? Brightness.dark : Brightness.light,
-            const Color(0xFF0F766E),
+            AppColors.accent,
             arabic: lang == 'ar' || lang == 'ur',
             lang: lang,
           ),
