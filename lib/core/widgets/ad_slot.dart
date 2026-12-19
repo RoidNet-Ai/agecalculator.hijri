@@ -59,7 +59,7 @@ class _AdSlotState extends State<AdSlot> {
     final ad = BannerAd(
       adUnitId: AdConfig.bannerUnitId,
       size: size,
-      request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
+      request: AdRequest(nonPersonalizedAds: true),
       listener: BannerAdListener(
         onAdLoaded: (_) {
           debugPrint('ADS: banner loaded');

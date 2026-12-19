@@ -10,9 +10,9 @@ import 'package:flutter/foundation.dart';
 /// (android/app/build.gradle.kts) and ios/Flutter/*.xcconfig.
 class AdConfig {
   /// True when iOS tracking permission was not granted: request non-personalized ads.
-  static bool nonPersonalized = false;
+  static bool nonPersonalized = true;
 
-  static const bool adsEnabled = true;
+  static bool get adsEnabled => isConfigured;
 
   static const _real = <String, List<String>>{
     // format: [android, ios]
