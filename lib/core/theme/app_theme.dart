@@ -66,9 +66,15 @@ ThemeData appTheme(
       );
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
   // Readex Pro (Arabic + Latin) with Cairo fallback; Noto Sans for tr/fr
-  // Latin Extended. Almarai stays bundled as an Arabic fallback.
+  // Latin Extended. Urdu needs letters Readex Pro does not carry (ٹ ڈ ڑ ھ ہ ے),
+  // so ur uses Cairo, which covers the whole Urdu alphabet and the Arabic
+  // block. test/urdu_glyphs_test.dart fails if any Urdu letter falls back.
   final textTheme = base.textTheme.apply(
-    fontFamily: (lang == 'tr' || lang == 'fr') ? 'NotoSans' : 'ReadexPro',
+    fontFamily: switch (lang) {
+      'ur' => 'Cairo',
+      'tr' || 'fr' => 'NotoSans',
+      _ => 'ReadexPro',
+    },
     fontFamilyFallback: const ['Cairo', 'Almarai', 'NotoSans'],
   );
 
