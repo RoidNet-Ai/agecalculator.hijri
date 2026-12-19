@@ -75,4 +75,8 @@ class AdConfig {
 
   /// Set true once the Mobile Ads SDK finished initialising (see main.dart).
   static final ValueNotifier<bool> ready = ValueNotifier(false);
+  /// True only when a real unit id is configured for this build. There is no
+  /// test-id fallback: without a real unit the app shows no ads at all.
+  static bool get isConfigured => bannerUnitId.isNotEmpty;
+
 }
