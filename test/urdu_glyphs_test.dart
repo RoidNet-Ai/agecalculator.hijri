@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:age_calculator_hijri/core/theme/app_theme.dart';
@@ -76,7 +75,7 @@ void main() {
     final boundary =
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image =
-        await tester.runAsync(() => boundary.toImage()) as ui.Image?;
+        await tester.runAsync(() => boundary.toImage());
     final data = await tester.runAsync(
       () => image!.toByteData(format: ui.ImageByteFormat.rawRgba),
     );
