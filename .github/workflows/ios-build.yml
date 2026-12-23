@@ -96,6 +96,11 @@ jobs:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: flutter build ipa --release --dart-define=RC_IOS_KEY=$RC_IOS_KEY --export-options-plist=ExportOptions.plist
       - name: Verify RevenueCat key is in the binary
+        # grep -c IS the check: it exits 1 when the count is zero, so a binary
+        # with no RevenueCat key fails here. Do not replace it with head, tail,
+        # sed, awk or cat - those exit 0 having read nothing, and the step would
+        # pass with the key missing. There is no pipefail on purpose: the status
+        # that decides this step is grep's, and grep is already the last command.
         run: |
           unzip -p build/ios/ipa/*.ipa 'Payload/Runner.app/Frameworks/App.framework/App' | strings | grep -c 'appl_' 
       - uses: actions/upload-artifact@v4
