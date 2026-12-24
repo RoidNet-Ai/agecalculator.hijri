@@ -466,10 +466,14 @@ class _MilestoneRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Stacked, the first line is the row's title, so the weight goes on
+          // the milestone and not on the date. Bold on the date made
+          // "29 October 2020 (passed)" read as the subject and "10,000 Days"
+          // as its caption, which is the wrong way round.
           Text(
             label,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 2),
@@ -477,7 +481,7 @@ class _MilestoneRow extends StatelessWidget {
             value,
             textAlign: TextAlign.end,
             style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
         ],
