@@ -192,6 +192,13 @@ void main() {
         'person $l',
         (t) => shot(t, 'person', const PersonPage(personId: 'p0'), lang: lang),
       );
+      // The empty add form. The store frame that promises "add a birthday"
+      // showed the edit screen with a saved record in it, so the picture said
+      // one thing and showed another.
+      testWidgets(
+        'person_new $l',
+        (t) => shot(t, 'person_new', const PersonPage(), lang: lang),
+      );
     }
   });
 }

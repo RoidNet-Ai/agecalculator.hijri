@@ -30,6 +30,7 @@ BEZEL = (24, 17, 46)
 
 LATIN = os.path.join(ROOT, "assets", "fonts", "readex", "ReadexPro-%s.ttf")
 ARABIC = os.path.join(ROOT, "assets", "fonts", "cairo", "Cairo-%s.ttf")
+URDU = os.path.join(ROOT, "assets", "fonts", "almarai", "Almarai-%s.ttf")
 RTL = {"ar", "ur"}
 # The store directory names a locale by its full tag; the capture writes the
 # short code the app's own Strings table uses.
@@ -41,7 +42,15 @@ WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
 
 
 def face(locale, weight, size):
-    path = (ARABIC if locale in RTL else LATIN) % weight
+    # Urdu draws in Almarai, not Cairo: Cairo renders ہ followed by ی as two
+    # pieces, so سالگرہیں reads as if a space had been typed into it. ReadexPro
+    # is not an option for Urdu at all - it has no ہ or ں and draws boxes.
+    if locale == "ur":
+        path = URDU % weight
+    elif locale == "ar":
+        path = ARABIC % weight
+    else:
+        path = LATIN % weight
     font = ImageFont.truetype(path, size)
     try:
         font.set_variation_by_axes([WEIGHTS[weight]])
