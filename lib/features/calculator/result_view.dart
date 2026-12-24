@@ -191,14 +191,13 @@ class ResultView extends StatelessWidget {
           child: Column(
             children: [
               for (final m in [...ms.past, ...ms.upcoming])
-                _Fact(
-                  // The label column is shared with the date, and a billion
-                  // seconds is the one label long enough to wrap in it while
-                  // every other row sits on one line. The milestones get an
-                  // even split; the birth rows keep 4/6, where the Hijri date
-                  // needs the wider value column.
-                  labelFlex: 5,
-                  valueFlex: 5,
+                // One line for the milestone and one for its date, rather than
+                // two columns sharing a width neither can hold: '1,000,000,000
+                // Seconds' wrapped alone at 4/6, and giving the label half the
+                // row only moved the wrap onto every date ('29 October 2020
+                // (passed)' broke into two lines). Stacked, every row has the
+                // same rhythm in every language.
+                _MilestoneRow(
                   '${s.group(m.amount)} ${s.t(_unitKey(m.unit))}',
                   m.date.isBefore(report.target)
                       ? s.t('tenThousandPassed', {
@@ -416,11 +415,9 @@ class _Stat extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact(this.label, this.value, {this.labelFlex = 4, this.valueFlex = 6});
+  const _Fact(this.label, this.value);
   final String label;
   final String value;
-  final int labelFlex;
-  final int valueFlex;
 
   @override
   Widget build(BuildContext context) {
@@ -431,7 +428,7 @@ class _Fact extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            flex: labelFlex,
+            flex: 4,
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -440,13 +437,47 @@ class _Fact extends StatelessWidget {
             ),
           ),
           Expanded(
-            flex: valueFlex,
+            flex: 6,
             child: Text(
               value,
               textAlign: TextAlign.end,
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A milestone row: the amount and its unit on one line, the date under it.
+class _MilestoneRow extends StatelessWidget {
+  const _MilestoneRow(this.label, this.value);
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            textAlign: TextAlign.end,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
