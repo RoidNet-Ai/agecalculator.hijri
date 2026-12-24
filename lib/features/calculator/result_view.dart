@@ -192,6 +192,13 @@ class ResultView extends StatelessWidget {
             children: [
               for (final m in [...ms.past, ...ms.upcoming])
                 _Fact(
+                  // The label column is shared with the date, and a billion
+                  // seconds is the one label long enough to wrap in it while
+                  // every other row sits on one line. The milestones get an
+                  // even split; the birth rows keep 4/6, where the Hijri date
+                  // needs the wider value column.
+                  labelFlex: 5,
+                  valueFlex: 5,
                   '${s.group(m.amount)} ${s.t(_unitKey(m.unit))}',
                   m.date.isBefore(report.target)
                       ? s.t('tenThousandPassed', {
@@ -409,9 +416,11 @@ class _Stat extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact(this.label, this.value);
+  const _Fact(this.label, this.value, {this.labelFlex = 4, this.valueFlex = 6});
   final String label;
   final String value;
+  final int labelFlex;
+  final int valueFlex;
 
   @override
   Widget build(BuildContext context) {
@@ -422,7 +431,7 @@ class _Fact extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            flex: 4,
+            flex: labelFlex,
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
@@ -431,7 +440,7 @@ class _Fact extends StatelessWidget {
             ),
           ),
           Expanded(
-            flex: 6,
+            flex: valueFlex,
             child: Text(
               value,
               textAlign: TextAlign.end,
