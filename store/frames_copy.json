@@ -8,7 +8,7 @@
       "capture": "calculator"
     },
     {
-      "label": "BIRTH DETAILS",
+      "label": "LIFE IN NUMBERS",
       "headline": "Every Milestone Counted",
       "sub": "Days, hours and special dates",
       "capture": "calculator_lower"
@@ -32,7 +32,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "BIRTHDAY REMINDERS",
+      "label": "BIRTHDAY RECORD",
       "headline": "One Birthday, Two Calendars",
       "sub": "Ages in Hijri and Gregorian",
       "capture": "person"
@@ -52,7 +52,7 @@
       "capture": "calculator"
     },
     {
-      "label": "تفاصيل الميلاد",
+      "label": "عمرك بالأرقام",
       "headline": "كل مناسبة في عمرك",
       "sub": "أيام وساعات وتواريخ مميزة",
       "capture": "calculator_lower"
@@ -76,7 +76,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "تذكير الميلاد",
+      "label": "سجل الميلاد",
       "headline": "عيد ميلاد واحد وتقويمان",
       "sub": "العمر بالهجري والميلادي معاً",
       "capture": "person"
@@ -96,7 +96,7 @@
       "capture": "calculator"
     },
     {
-      "label": "DÉTAILS DE NAISSANCE",
+      "label": "LA VIE EN CHIFFRES",
       "headline": "Chaque Étape Comptée",
       "sub": "Jours, heures et dates clés",
       "capture": "calculator_lower"
@@ -120,7 +120,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "RAPPELS",
+      "label": "FICHE ANNIVERSAIRE",
       "headline": "Un Anniversaire, Deux Calendriers",
       "sub": "Âge hégirien et grégorien",
       "capture": "person"
@@ -140,7 +140,7 @@
       "capture": "calculator"
     },
     {
-      "label": "DETAIL KELAHIRAN",
+      "label": "HIDUP DALAM ANGKA",
       "headline": "Setiap Tonggak Terhitung",
       "sub": "Hari, jam, tanggal istimewa",
       "capture": "calculator_lower"
@@ -164,7 +164,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "PENGINGAT",
+      "label": "CATATAN ULANG TAHUN",
       "headline": "Satu Ulang Tahun, Dua Kalender",
       "sub": "Usia Hijriah dan Masehi sekaligus",
       "capture": "person"
@@ -184,7 +184,7 @@
       "capture": "calculator"
     },
     {
-      "label": "DOĞUM DETAYI",
+      "label": "RAKAMLARLA ÖMÜR",
       "headline": "Her Dönüm Noktası",
       "sub": "Gün, saat ve özel tarihler",
       "capture": "calculator_lower"
@@ -208,7 +208,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "HATIRLATICI",
+      "label": "DOĞUM GÜNÜ KAYDI",
       "headline": "Bir Doğum Günü, İki Takvim",
       "sub": "Hicri ve miladi yaş birlikte",
       "capture": "person"
@@ -228,7 +228,7 @@
       "capture": "calculator"
     },
     {
-      "label": "پیدائش کی تفصیل",
+      "label": "اعداد میں عمر",
       "headline": "ہر سنگِ میل شمار",
       "sub": "دن، گھنٹے اور خاص تاریخیں",
       "capture": "calculator_lower"
@@ -252,7 +252,7 @@
       "capture": "convert_events"
     },
     {
-      "label": "سالگرہ یاد دہانی",
+      "label": "سالگرہ ریکارڈ",
       "headline": "ایک سالگرہ، دو تقویم",
       "sub": "ہجری اور عیسوی عمر ایک ساتھ",
       "capture": "person"
