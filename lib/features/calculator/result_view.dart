@@ -191,7 +191,13 @@ class ResultView extends StatelessWidget {
           child: Column(
             children: [
               for (final m in [...ms.past, ...ms.upcoming])
-                _Fact(
+                // One line for the milestone and one for its date, rather than
+                // two columns sharing a width neither can hold: '1,000,000,000
+                // Seconds' wrapped alone at 4/6, and giving the label half the
+                // row only moved the wrap onto every date ('29 October 2020
+                // (passed)' broke into two lines). Stacked, every row has the
+                // same rhythm in every language.
+                _MilestoneRow(
                   '${s.group(m.amount)} ${s.t(_unitKey(m.unit))}',
                   m.date.isBefore(report.target)
                       ? s.t('tenThousandPassed', {
@@ -438,6 +444,40 @@ class _Fact extends StatelessWidget {
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A milestone row: the amount and its unit on one line, the date under it.
+class _MilestoneRow extends StatelessWidget {
+  const _MilestoneRow(this.label, this.value);
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            textAlign: TextAlign.end,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
