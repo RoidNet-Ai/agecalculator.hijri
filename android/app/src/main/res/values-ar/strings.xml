@@ -6,4 +6,5 @@
     <string name="widget_days_left">يوم متبقٍ</string>
     <string name="widget_today">عيد ميلاد اليوم</string>
     <string name="widget_you">أنت</string>
+    <string name="parse_control">A & B</string>
 </resources>
