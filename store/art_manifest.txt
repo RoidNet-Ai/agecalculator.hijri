@@ -1,10 +1,11 @@
 # Shipping graphics the store uploads, and the sha256 of each.
-# Written by scripts/art_manifest.py --write; checked by --check.
+# Written by RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py --write; checked by --check.
+# The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
 fastlane/metadata/android/ar/images/featureGraphic.png	a941c204c05c44213f74028bd9516b244738e07631e76e5f55666755ea2eff60
 fastlane/metadata/android/ar/images/phoneScreenshots/1.png	112c02ac00dd743166a30b70cea8e3e83a4f93477efa1584ed5b859ddafeaa96
-fastlane/metadata/android/ar/images/phoneScreenshots/2.png	de3b96fca0661fd020f79f8d76064b771a92a76f26d7c37f0149a9f7009db630
+fastlane/metadata/android/ar/images/phoneScreenshots/2.png	571ea8f26b4bc2d35ccec65f3afd52fc6c67be3371e2b5f2f85be539a64bf1c5
 fastlane/metadata/android/ar/images/phoneScreenshots/3.png	f5965c87a8cf6f3dfe74ed8f36dbb5ccb4d3edf641b3402635b6eec57ebed562
 fastlane/metadata/android/ar/images/phoneScreenshots/4.png	1e2afa463a502a2ae32110b8147a46c017f27d6d4091eafa69ff7f6b17bf6a31
 fastlane/metadata/android/ar/images/phoneScreenshots/5.png	cb73ff0e99d533a864ff16a1918a1cf3a4eb0f8f77e40b1b15bb7a755e6d0b4d
@@ -12,7 +13,7 @@ fastlane/metadata/android/ar/images/phoneScreenshots/6.png	eb622d225a40e4872bd1f
 fastlane/metadata/android/ar/images/phoneScreenshots/7.png	7ecd57cbc6f8ac846ba6607c0b77b1cf2fd45ef3c45ba12eecd4a5dff5ff4443
 fastlane/metadata/android/en-US/images/featureGraphic.png	c0320ab3349516d1f37e46772c2432828dcba439d5c78190b84d47212694cefb
 fastlane/metadata/android/en-US/images/phoneScreenshots/1.png	d1c7ba397d6dd3ace0e01b518a6404d36dce2c5cfde29fda5804bf8eef49d59b
-fastlane/metadata/android/en-US/images/phoneScreenshots/2.png	e2e0efb972ff948d542b6a3af7eba55bde9d35c725762d6307da6a660019e120
+fastlane/metadata/android/en-US/images/phoneScreenshots/2.png	323d8810fbd91be5d473919c423213d2cdef9e27c31d9fcb464ae816082bca3a
 fastlane/metadata/android/en-US/images/phoneScreenshots/3.png	436c45147b7008f4c6b14e017ccea5f610adb08c0759f130a574ac757b36de6a
 fastlane/metadata/android/en-US/images/phoneScreenshots/4.png	3c662bf4d9660884e61c25f48c7ab3a37b5586d9890527f3ff4701a802bbb919
 fastlane/metadata/android/en-US/images/phoneScreenshots/5.png	b4bca8e19479062eaa2774c9a9440cec8a963cd7e1b5054068626b08a5c5eb76
@@ -20,7 +21,7 @@ fastlane/metadata/android/en-US/images/phoneScreenshots/6.png	5d66b220610e53fc23
 fastlane/metadata/android/en-US/images/phoneScreenshots/7.png	acc17f5255f9c967d95ad312081d7a9b9cde1d9a7bddcd70d9d3e378fa7cfc92
 fastlane/metadata/android/fr-FR/images/featureGraphic.png	e976a8afad3205f07334cc0581a04cf4621e72bb34892398d777c592ac0a669e
 fastlane/metadata/android/fr-FR/images/phoneScreenshots/1.png	215a0b22d92974b2a2a6cf2fca176d5c2c032bf0ffa3df4aea04260389743fdf
-fastlane/metadata/android/fr-FR/images/phoneScreenshots/2.png	b9b64276ee9e7c5c9a17f8a62ceaf598fc61f6e9f8b029cdf8c66a1bbc97a701
+fastlane/metadata/android/fr-FR/images/phoneScreenshots/2.png	50ba1eb92fd84555a2d2423aefe6ac0d85b2a8876ca1b2a77483819f9ec385a7
 fastlane/metadata/android/fr-FR/images/phoneScreenshots/3.png	4b5bade64ed56abe5f925a7c0b9522b4cd43f5450eaa2addc14ad6e0a39fd21a
 fastlane/metadata/android/fr-FR/images/phoneScreenshots/4.png	dc2c5fdb4cc3b292474d17eb54da31fd5e49204270040b9c1b5a65ef496aa454
 fastlane/metadata/android/fr-FR/images/phoneScreenshots/5.png	e144f195ff7a5e72e328c03b0ceb06ec6660d62f924d126cd955357dfa72e08a
@@ -28,7 +29,7 @@ fastlane/metadata/android/fr-FR/images/phoneScreenshots/6.png	95392bb55ea6832b8f
 fastlane/metadata/android/fr-FR/images/phoneScreenshots/7.png	cb6238dacfef6b2a9bdcd35414ba4d462397aa51c1c9d8b14b50cd53cd13e812
 fastlane/metadata/android/id/images/featureGraphic.png	9e9cb6dc80451d21627340f9696a374893b438475191dc8e29eddecd0593257c
 fastlane/metadata/android/id/images/phoneScreenshots/1.png	77fdf6e9565436821af43fdb3a9104d5165093694ed80b3c5ed740118316a359
-fastlane/metadata/android/id/images/phoneScreenshots/2.png	215050be41d4622efff19ca5845737fec6c301ce1a964ada453abeac1136fbf3
+fastlane/metadata/android/id/images/phoneScreenshots/2.png	b6d81ac7104d61664551d28dd73f4610564453f78b3a7f18b94a0b354f3766d2
 fastlane/metadata/android/id/images/phoneScreenshots/3.png	2daa00c5cb3a68e917f8fe71d3c0ab62ea7f81d2475b23d8ca5ca6ec0fc18a19
 fastlane/metadata/android/id/images/phoneScreenshots/4.png	715ba4ed509318a1206a6daedae58b6303b27d877169fdc2316cbb8ea522d2a7
 fastlane/metadata/android/id/images/phoneScreenshots/5.png	bd0423cfe7e0a033f773f9474ded77ce0543047df8b7fbbd4a23b29e980bf30d
@@ -36,7 +37,7 @@ fastlane/metadata/android/id/images/phoneScreenshots/6.png	abd7760c12e583ffa31ac
 fastlane/metadata/android/id/images/phoneScreenshots/7.png	c3bd105422c38de4dde7578be7a405acdf6db0bbe75767ecf62246a76d927b25
 fastlane/metadata/android/tr/images/featureGraphic.png	def5353727ec1a42e1ed7f8d147573b4316eb133573730071c2a891ba0ae2492
 fastlane/metadata/android/tr/images/phoneScreenshots/1.png	9abad61c2a3e49a44b1187ed704c36336ac26ea87ee04c67a24f58ad20a8d21d
-fastlane/metadata/android/tr/images/phoneScreenshots/2.png	978d4eaec4d9d357e90411365f2027c9a5731cc10601a35759104aadb0a7f4c1
+fastlane/metadata/android/tr/images/phoneScreenshots/2.png	7a4a671e2713c4921dd7d3ca558a3458d69cd69dd582cf44b1cc04f28d203b67
 fastlane/metadata/android/tr/images/phoneScreenshots/3.png	24218cc05be61dd21b6db2d0536183a2cf5433cd93a5e0c0fa62472526fbbbca
 fastlane/metadata/android/tr/images/phoneScreenshots/4.png	48d5697a5217cbd6c1014faa1b17a41087106a8756e1b4a70ea42510ffa53870
 fastlane/metadata/android/tr/images/phoneScreenshots/5.png	810df1be44f5df069f9dcf98f8e0acc48a2c7de7d028c6e9a31e42f9cdd5cc9c
@@ -44,7 +45,7 @@ fastlane/metadata/android/tr/images/phoneScreenshots/6.png	e42413d3238d5d8ae1834
 fastlane/metadata/android/tr/images/phoneScreenshots/7.png	f359a3c74306e267039f7a10c474bf0dbfc8dfa6cf79f89fcb9267300f8ed123
 fastlane/metadata/android/ur/images/featureGraphic.png	08362a9bbadb09e87124108190cd03fd65c05d9c9c2021d180d2b47ac5390da3
 fastlane/metadata/android/ur/images/phoneScreenshots/1.png	3e7d17c252a7d8b90b84865ce41ef9230b85bb68d7a7faf2997bfb210aadfcc8
-fastlane/metadata/android/ur/images/phoneScreenshots/2.png	4ae101c3fd0fb7eb64a14f33f32c66618299e99ba3aef7792552dd69acec5e69
+fastlane/metadata/android/ur/images/phoneScreenshots/2.png	f991bd99e61edee7d85abc05945f0a2201003b1245a02c6e832128963cad2499
 fastlane/metadata/android/ur/images/phoneScreenshots/3.png	a21b4260c07e5e36a08bef1f2681fc1f73a25320e1a7066681b666bd08590dc1
 fastlane/metadata/android/ur/images/phoneScreenshots/4.png	c567c22f9d1ce19a6ca41c90e1b31b43e861d0a7718d9e556d5d214939bd9c14
 fastlane/metadata/android/ur/images/phoneScreenshots/5.png	cd06ea8a241771f5325d514f30c0076453a7f59e3cc5f0531baaa5f892e95c28
