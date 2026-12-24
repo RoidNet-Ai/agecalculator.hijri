@@ -33,9 +33,9 @@
     },
     {
       "label": "BIRTHDAY REMINDERS",
-      "headline": "Add A Birthday Fast",
-      "sub": "Hijri or Gregorian dates",
-      "capture": "person_new"
+      "headline": "One Birthday, Two Calendars",
+      "sub": "Ages in Hijri and Gregorian",
+      "capture": "person"
     },
     {
       "label": "HIJRI CALENDAR",
@@ -77,9 +77,9 @@
     },
     {
       "label": "تذكير الميلاد",
-      "headline": "أضف عيد ميلاد بسرعة",
-      "sub": "تاريخ هجري أو ميلادي",
-      "capture": "person_new"
+      "headline": "عيد ميلاد واحد وتقويمان",
+      "sub": "العمر بالهجري والميلادي معاً",
+      "capture": "person"
     },
     {
       "label": "التقويم الهجري",
@@ -121,9 +121,9 @@
     },
     {
       "label": "RAPPELS",
-      "headline": "Ajoute Un Anniversaire",
-      "sub": "Date hégirienne ou grégorienne",
-      "capture": "person_new"
+      "headline": "Un Anniversaire, Deux Calendriers",
+      "sub": "Âge hégirien et grégorien",
+      "capture": "person"
     },
     {
       "label": "CALENDRIER HÉGIRIEN",
@@ -165,9 +165,9 @@
     },
     {
       "label": "PENGINGAT",
-      "headline": "Tambah Ulang Tahun Cepat",
-      "sub": "Tanggal Hijriah atau Masehi",
-      "capture": "person_new"
+      "headline": "Satu Ulang Tahun, Dua Kalender",
+      "sub": "Usia Hijriah dan Masehi sekaligus",
+      "capture": "person"
     },
     {
       "label": "KALENDER HIJRIAH",
@@ -209,9 +209,9 @@
     },
     {
       "label": "HATIRLATICI",
-      "headline": "Doğum Günü Ekle",
-      "sub": "Hicri veya miladi tarih",
-      "capture": "person_new"
+      "headline": "Bir Doğum Günü, İki Takvim",
+      "sub": "Hicri ve miladi yaş birlikte",
+      "capture": "person"
     },
     {
       "label": "HİCRİ TAKVİM",
@@ -253,9 +253,9 @@
     },
     {
       "label": "سالگرہ یاد دہانی",
-      "headline": "سالگرہ فوراً شامل کریں",
-      "sub": "ہجری یا عیسوی تاریخ",
-      "capture": "person_new"
+      "headline": "ایک سالگرہ، دو تقویم",
+      "sub": "ہجری اور عیسوی عمر ایک ساتھ",
+      "capture": "person"
     },
     {
       "label": "ہجری کیلنڈر",
