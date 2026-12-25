@@ -16,7 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPTURES = os.path.join(ROOT, "test", "goldens")
-COPY = os.path.join(ROOT, "store", "frames_copy.json")
+# The copy is read from store/sheet_config.py, the same file the copy gates read.
+CONFIG_PATH = os.path.join(ROOT, "store", "sheet_config.py")
 OUT = os.path.join(ROOT, "fastlane", "metadata", "android")
 
 W, H = 1080, 1920
@@ -35,7 +36,7 @@ RTL = {"ar", "ur"}
 # The store directory names a locale by its full tag; the capture writes the
 # short code the app's own Strings table uses.
 CAPTURE_CODE = {"en-US": "en", "fr-FR": "fr", "ar": "ar", "id": "id",
-                "tr": "tr", "ur": "ur"}
+                "tr-TR": "tr", "ur": "ur"}
 # Cairo's files are variable faces whose default is 400, so a face called -Bold
 # draws regular unless the axis is set. Same trap as the Nunito kit files.
 WEIGHTS = {"Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}
@@ -139,8 +140,24 @@ def draw_phone(img, capture_path, top):
     img.paste(body, ((W - body.size[0]) // 2, top), mask)
 
 
+def load_config():
+    """CONFIG from store/sheet_config.py, loaded by path so no package is needed."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sheet_config", CONFIG_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.CONFIG
+
+
+def as_frame(f):
+    """A config frame in the shape draw_copy() reads: one plain headline line."""
+    lines = f["lines"]
+    assert len(lines) == 1 and len(lines[0]) == 1, "draw_copy() draws one plain headline line"
+    return {"capture": f["capture"], "label": f["pill"], "headline": lines[0][0][0], "sub": f["sub"]}
+
+
 def main():
-    frames = json.load(open(COPY, encoding="utf-8"))
+    frames = {loc: [as_frame(f) for f in block] for loc, block in load_config()["frames"].items()}
     written = 0
     for locale, block in frames.items():
         if locale.startswith("_"):
